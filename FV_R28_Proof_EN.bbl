@@ -1,0 +1,184 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{{Pom}26}
+
+\bibitem[AI01]{AI}
+Bogdan Alexandrov and Stefan Ivanov, \emph{{Vanishing theorems on Hermitian
+  manifolds}}, Differential Geom. Appl. \textbf{14} (2001), 251--265,
+  \href{https://doi.org/10.1016/S0926-2245(01)00044-4}{DOI},
+  \href{https://arxiv.org/abs/math/9901090}{\mbox{arXiv:math/9901090}}.
+
+\bibitem[AN54]{AK}
+Yasuo Akizuki and Shigeo Nakano, \emph{{Note on Kodaira-Spencer's proof of
+  Lefschetz theorems}}, Proc. Japan Acad. \textbf{30} (1954), no.~4, 266--272,
+  \href{https://doi.org/10.3792/pja/1195526105}{DOI}.
+
+\bibitem[AN22]{ANil}
+Romina~M. Arroyo and Marina Nicolini, \emph{{SKT structures on nilmanifolds}},
+  Math. Z. \textbf{302} (2022), no.~2, 1307--1320,
+  \href{https://doi.org/10.1007/s00209-022-03107-3}{DOI},
+  \href{https://arxiv.org/abs/2201.12167}{\mbox{arXiv:2201.12167}}.
+
+\bibitem[BBM01]{BBM}
+Jean Bourgain, Haim Brezis, and Petru Mironescu, \emph{{Another look at Sobolev
+  spaces}}, {Optimal Control and Partial Differential Equations} (J.~L.
+  Menaldi, E.~Rofman, and A.~Sulem, eds.), IOS Press, 2001,
+  \href{https://mat.ufpb.br/jmbo/papers/Brezis/brezis/boubremir01.pdf}{Full
+  text}, pp.~439--455.
+
+\bibitem[BEGZ10]{BEGZ}
+S{\'e}bastien Boucksom, Philippe Eyssidieux, Vincent Guedj, and Ahmed Zeriahi,
+  \emph{{Monge--Amp\`ere equations in big cohomology classes}}, Acta Math.
+  \textbf{205} (2010), no.~2, 199--262,
+  \href{https://doi.org/10.1007/s11511-010-0054-7}{DOI},
+  \href{https://arxiv.org/abs/0812.3674}{\mbox{arXiv:0812.3674}}.
+
+\bibitem[BGL25]{BGL}
+S{\'e}bastien Boucksom, Vincent Guedj, and Chinh~H. Lu, \emph{{Volumes of
+  Bott--Chern Classes}}, Peking Math. J., published online June~24, 2025,
+  \href{https://doi.org/10.1007/s42543-025-00105-2}{DOI}.
+
+\bibitem[Bre67]{Breg}
+L.~M. Bregman, \emph{{The relaxation method of finding the common point of
+  convex sets and its application to the solution of problems in convex
+  programming}}, USSR Comput. Math. Math. Phys. 7, no. \textbf{3} (1967),
+  200--217, \href{https://doi.org/10.1016/0041-5553(67)90040-7}{DOI}.
+
+\bibitem[Bre11]{Brezis}
+Haim Brezis, \emph{{Functional Analysis, Sobolev Spaces and Partial
+  Differential Equations}}, Springer, 2011,
+  \href{https://doi.org/10.1007/978-0-387-70914-7}{DOI}.
+
+\bibitem[Bro66]{Browder}
+Felix~E. Browder, \emph{{On the unification of the calculus of variations and
+  the theory of monotone nonlinear operators in Banach spaces}}, Proc. Natl.
+  Acad. Sci. USA \textbf{56} (1966), 419--425,
+  \href{https://doi.org/10.1073/pnas.56.2.419}{DOI}.
+
+\bibitem[BT82]{BT}
+Eric Bedford and B.~A. Taylor, \emph{{A new capacity for plurisubharmonic
+  functions}}, Acta Math. \textbf{149} (1982), 1--40,
+  \href{https://doi.org/10.1007/BF02392348}{DOI}.
+
+\bibitem[BT87]{BT87}
+\bysame, \emph{{Fine topology, \v{S}ilov boundary, and $(dd^c)^n$}}, J. Funct.
+  Anal. \textbf{72} (1987), 225--251,
+  \href{https://doi.org/10.1016/0022-1236(87)90087-5}{DOI}.
+
+\bibitem[Chi14]{Chi}
+Ionu\c{t} Chiose, \emph{{Obstructions to the existence of K\"ahler structures
+  on compact complex manifolds}}, Proc. Amer. Math. Soc. \textbf{142} (2014),
+  3561--3568, \href{https://doi.org/10.1090/S0002-9939-2014-12128-9}{DOI}.
+
+\bibitem[CZ26]{CZ}
+Shuwen Chen and Fangyang Zheng, \emph{{Hermitian connections with parallel
+  torsion and the Fino--Vezzoni conjecture}}, Preprint, 2026,
+  \href{https://arxiv.org/abs/2609.27809}{\mbox{arXiv:2609.27809}}.
+
+\bibitem[Dem12]{Dem}
+Jean-Pierre Demailly, \emph{{Complex Analytic and Differential Geometry}},
+  \href{https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf}{Online
+  book, June 21 edition}, 2012.
+
+\bibitem[DP21]{DP1}
+S{\l}awomir Dinew and Dan Popovici, \emph{{A generalised volume invariant for
+  Aeppli cohomology classes of Hermitian-symplectic metrics}}, Adv. Math.
+  \textbf{393} (2021), Paper No. 108056,
+  \href{https://doi.org/10.1016/j.aim.2021.108056}{DOI},
+  \href{https://arxiv.org/abs/2007.10647}{\mbox{arXiv:2007.10647}}.
+
+\bibitem[DP23]{DP2}
+\bysame, \emph{{A variational approach to SKT and balanced metrics}}, J. Math.
+  Pures Appl. \textbf{175} (2023), 237--268,
+  \href{https://doi.org/10.1016/j.matpur.2023.05.008}{DOI},
+  \href{https://arxiv.org/abs/2209.12813}{\mbox{arXiv:2209.12813}}.
+
+\bibitem[dR84]{dR}
+Georges de~Rham, \emph{{Differentiable Manifolds. Forms, Currents, Harmonic
+  Forms}}, Springer, 1984,
+  \href{https://doi.org/10.1007/978-3-642-61752-2}{DOI}.
+
+\bibitem[FV15]{FV15}
+Anna Fino and Luigi Vezzoni, \emph{{Special Hermitian metrics on compact
+  solvmanifolds}}, J. Geom. Phys. \textbf{91} (2015), 40--53,
+  \href{https://doi.org/10.1016/j.geomphys.2014.12.010}{DOI},
+  \href{https://arxiv.org/abs/1502.03476}{\mbox{arXiv:1502.03476}}.
+
+\bibitem[FV16]{FV16}
+\bysame, \emph{{On the existence of balanced and SKT metrics on nilmanifolds}},
+  Proc. Amer. Math. Soc. \textbf{144} (2016), 2455--2459,
+  \href{https://doi.org/10.1090/proc/12954}{DOI},
+  \href{https://arxiv.org/abs/1506.05273}{\mbox{arXiv:1506.05273}}.
+
+\bibitem[Gau77]{Gau}
+Paul Gauduchon, \emph{{Fibr\'es hermitiens \`a endomorphisme de Ricci non
+  n\'egatif}}, Bull. Soc. Math. France \textbf{105} (1977), 113--140,
+  \href{https://doi.org/10.24033/bsmf.1846}{DOI}.
+
+\bibitem[GL22]{GL}
+Vincent Guedj and Chinh~H. Lu, \emph{{Quasi-plurisubharmonic envelopes 2.
+  Bounds on Monge--Amp\`ere volumes}}, Algebraic Geometry \textbf{9} (2022),
+  no.~6, 688--713, \href{https://doi.org/10.14231/AG-2022-021}{DOI},
+  \href{https://arxiv.org/abs/2106.04272}{\mbox{arXiv:2106.04272}}.
+
+\bibitem[IP13]{IP}
+Stefan Ivanov and George Papadopoulos, \emph{{Vanishing theorems on ($\ell\mid
+  k$)-strong K\"ahler manifolds with torsion}}, Adv. Math. \textbf{237} (2013),
+  147--164, \href{https://doi.org/10.1016/j.aim.2012.12.019}{DOI},
+  \href{https://arxiv.org/abs/1202.6470}{\mbox{arXiv:1202.6470}}.
+
+\bibitem[Kwo26]{Kw}
+Joseph Kwong, \emph{{The Fino--Vezzoni conjecture on homogeneous spaces}},
+  Preprint, 2026,
+  \href{https://arxiv.org/abs/2608.08665}{\mbox{arXiv:2608.08665}}.
+
+\bibitem[Mic82]{Mic}
+M.~L. Michelsohn, \emph{{On the existence of special metrics in complex
+  geometry}}, Acta Math. \textbf{149} (1982), 261--295,
+  \href{https://doi.org/10.1007/BF02392356}{DOI}.
+
+\bibitem[Min67]{Minty}
+George~J. Minty, \emph{{On the generalization of a direct method of the
+  calculus of variations}}, Bull. Amer. Math. Soc. \textbf{73} (1967),
+  315--321, \href{https://doi.org/10.1090/S0002-9904-1967-11732-4}{DOI}.
+
+\bibitem[{Pom}26]{Pome}
+{Pome contributors}, \emph{{Absolutely continuous mass and non-pluripolar
+  mass}}, \href{https://mingchenxia.github.io/Pome/tag/C7894CAD8593/}{Pome,
+  Lemma~13.31.1, tag C7894CAD8593}, accessed December~13, 2026.
+
+\bibitem[Rud87]{Rudin}
+Walter Rudin, \emph{{Real and Complex Analysis}}, 3rd ed., McGraw-Hill, 1987.
+
+\bibitem[Sch07]{Sch}
+Michel Schweitzer, \emph{{Autour de la cohomologie de Bott-Chern}}, Preprint,
+  2007, \href{https://arxiv.org/abs/0709.3528}{\mbox{arXiv:0709.3528}}.
+
+\bibitem[Sul76]{Sull}
+Dennis Sullivan, \emph{{Cycles for the dynamical study of foliated manifolds
+  and complex manifolds}}, Invent. Math. \textbf{36} (1976), 225--255,
+  \href{https://doi.org/10.1007/BF01390011}{DOI}.
+
+\bibitem[Voi02]{Voi}
+Claire Voisin, \emph{{Hodge Theory and Complex Algebraic Geometry I}},
+  Cambridge University Press, 2002,
+  \href{https://www.cambridge.org/core/books/hodge-theory-and-complex-algebraic-geometry-i/A6E52939BA107FFCB5A901D5B5D88025}{Publisher
+  record}.
+
+\bibitem[Wei58]{Weil}
+Andr{\'e} Weil, \emph{{Introduction \`a l'\'etude des vari\'et\'es
+  k\"ahl\'eriennes}}, Hermann, 1958,
+  \href{https://berndt-schwerdtfeger.de/wp-content/uploads/pdf/vk.pdf}{Typeset
+  edition by B.~E. Schwerdtfeger}.
+
+\bibitem[XZ26]{XZ}
+Mingchen Xia and Kewei Zhang, \emph{{A counterexample to the bounded mass
+  property}}, Preprint, 2026,
+  \href{https://arxiv.org/abs/2608.21053}{\mbox{arXiv:2608.21053}}.
+
+\end{thebibliography}

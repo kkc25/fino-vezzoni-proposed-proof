@@ -1,0 +1,18 @@
+{
+  "checked_on": "2026-12-14",
+  "manuscript_version": "R28 English review manuscript, December 13, 2026",
+  "reference_pdf_pages": 29,
+  "rebuilt_pdf_pages": 29,
+  "build": "pdfLaTeX, three passes with the supplied .bbl",
+  "normalized_text_equal_on_all_29_pages": true,
+  "final_compilation_warnings": 0,
+  "source_files_identical_to_original_archive": true,
+  "pdf_identical_to_original_signed_manuscript": true,
+  "sha256": {
+    "FV_R28_Proof_EN.pdf": "39a04a0ea97423db6c72449de8a06689df8b905c5abb38a4172b8b697750fa0a",
+    "FV_R28_Proof_EN.tex": "3a34f79623aafaaef9bed866e62cf84c59ad83f398a3b5f17d13692595b13492",
+    "FV_R28_Proof_EN.bbl": "dc79c08b1665db624a23c65c4c74a3ac68bd6f76081939d025c900114ecd1df1",
+    "FV_R28_References.bib": "70cf6dd9bd51b0e5afd40ed8478b10d07b0b3b6780b7f6c3bdf7865e0229db29"
+  },
+  "scope": "Compilation and file correspondence only. This does not establish the validity of the mathematical proof or independently verify the analytical estimates."
+}
