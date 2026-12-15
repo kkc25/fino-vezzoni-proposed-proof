@@ -1,0 +1,840 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array}
+\usepackage[a4paper,margin=27mm,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\dd^{\mathrm c}}
+\newcommand{\ddc}{\dd\dc}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bp}{\bar\partial}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ac}{\mathrm{ac}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Lo}{\Pi_{\mathrm{lo}}}
+\newcommand{\Up}{\Pi_{\mathrm{up}}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ha}{\widehat A}
+\newcommand{\hn}{\widehat N}
+\newcommand{\HH}{\widehat H}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\dV}{\,\dd V}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\dy}{\,\dd y}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[Quantitative regularization for R28]{Quantitative regularization, noncommuting matrix estimates, and measure multipliers\\A supplement to Section 3 of the R28 manuscript}
+\date{December 15, 2026}
+\subjclass[2020]{Primary 32Q15; Secondary 32U40, 35J60, 49J40}
+\keywords{Hermitian form, pluriclosed metric, variational inequality, positive current, matrix measure, Sobolev regularity}
+\begin{document}
+\begin{abstract}
+We give complete proofs of the assertions labelled (P1)--(P9) in the December 13, 2026 R28 review manuscript of Chow and Xiao, and justify their consequences (3.8)--(3.10). The hypotheses include the capped field, the two specified scalar laws, the closed signed current supplied by separation, and its mass bounds. The regularization error is bounded by \(CKh^2\), with \(C\) independent of the cap \(K\). The proof uses a two-endpoint matrix inequality without a commutativity assumption, an integrated commutator cancellation, and distinct estimates for the lower and upper measure multipliers. The subsequent comparison with directed determinant divergences is only a fixed-\(K\) estimate. We specify the meaning of localized closedness and give counterexamples to two stronger shortcuts. The complete proposed proof additionally uses the global estimates and geometric criteria stated in the accompanying rewritten manuscript.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction and statements of the results}
+\subsection{The question being checked}
+The R28 manuscript \cite{CX2026} studies a compact complex manifold carrying a balanced metric and a pluriclosed metric. Its Section 3 passes from a bounded measurable field and measure-valued multipliers to weak differentiability and a localized Euler equation. This passage has to preserve the cap dependence of the multiplier estimates. An error \(C_Kh^2\) would suffice for fixed-cap regularity but would not provide the uniform estimate required later.
+
+We prove the quantitative estimate with \(CKh^2\). All matrix products are ordinary products. We never diagonalize two unrelated matrices simultaneously, and never assign values to an \(L^\infty\) field on the support of a singular measure. Precise hypotheses and main results are followed by numbered lemmas and proofs. References are numbered, as in the requested model article \cite{LXYZ}, using the AMS \texttt{amsplain} style. No mathematical result of that article is used.
+
+\subsection{Geometric conventions and admissible data}
+Let \(X\) be a compact complex manifold of dimension \(n\ge3\). Fix a smooth Hermitian form \(\omega\) with \(\ddc\omega=0\), and a smooth strictly positive \(\dd\)-closed \((n-1,n-1)\)-form \(\Theta_0\). Put
+\[
+ m=n-1,\qquad \dc=\frac{\ii}{2}(\bp-\partial),\qquad
+ \ddc=\ii\partial\bp,\qquad \dd V=\frac{\omega^n}{n!}.
+\]
+For a measurable Hermitian \((1,1)\)-form \(H\), set
+\[
+ Q=\tr_\omega H,\quad \Delta=\det_\omega H,\quad
+ \kappa(H)=Q+\abs H_\omega,\qquad |Z|^2=\tr(Z^*Z).
+\]
+The cap uses the Hilbert--Schmidt norm, not the operator norm. In a holomorphic chart write \(H=\ii\sum H_{i\bar j}\dd z_i\wedge\dd\bar z_j\), \(g=(\omega_{i\bar j})\), and
+\begin{equation}\label{eq:coordinates}
+ \dd x=\bigwedge_{j=1}^n\ii\dd z_j\wedge\dd\bar z_j,\qquad
+ \dd V=(\det g)\dd x,\qquad
+ \Box_0=\sum_j\partial_j\bar\partial_j=\tfrac14\Delta_{\R^{2n}}.
+\end{equation}
+Thus \(\dd x=2^n\) times real Lebesgue measure. The pairing is the reversed trace pairing \(A:U=\tr(AU)=\sum A_{ji}U_{i\bar j}\). If \(A=NH^{-1}\) in an \(\omega\)-unitary coframe, the complementary form \(\Theta_A\) has coordinate density
+\begin{equation}\label{eq:density}
+ U\wedge\Theta_A=(A:U)\dd V=(\ha:U)\dd x,\qquad
+ \hn=(\det g)N,\qquad \ha=\hn H^{-1}.
+\end{equation}
+The same convention represents positive \((n-1,n-1)\)-currents by positive matrix measures.
+
+Choose a finite buffered holomorphic atlas and a smooth square partition \(\sum_j\psi_j=1\). Let \(G_j\) be the flat inverse metric of its chart, expressed in an \(\omega\)-unitary coframe and uniformly comparable to \(\Id\). Define
+\[
+ q_j=G_j:H,\qquad
+ \tau(H)=\exp\left(\sum_j\psi_j\log(4+q_j)\right)\asymp4+Q.
+\]
+The fields \(G_j\) are used only on the supports of their partitions. Let \(J=\log K\), fix \(\mathfrak b>2\), assume \(J\ge4\mathfrak b\), and set
+\begin{equation}\label{eq:scalar-law}
+ p_*=1-\frac{\mathfrak b}{J},\quad
+ F_K(t)=t^{p_*}(1+t/K^{1/4})^{1/2-p_*},\quad
+ a(t)=\frac{tF'_K(t)}{F_K(t)}
+ =\frac12+\frac{p_*-1/2}{1+t/K^{1/4}}.
+\end{equation}
+The scalar laws are
+\begin{equation}\label{eq:laws}
+ \begin{array}{c|cc}
+ &N_1&N_2\\ \hline
+ \mathrm I&0&r^{n-1}\Delta^{-(n-2)}\\[2pt]
+ \mathrm{II}&F_K(\tau)^2\Delta^{-1}&\Delta^{-(n-2)},
+ \end{array}\qquad N=N_1+N_2,
+\end{equation}
+where \(r\) is fixed, smooth, strictly positive, and \(\int_Xr\dd V=1\).
+
+\begin{definition}[Admissible capped data]\label{def:data}
+For every sufficiently large \(K\), suppose that the following data are given.
+\begin{enumerate}
+\item A bounded measurable real \((1,1)\)-form \(H\), positive definite almost everywhere, with \(\kappa(H)\le K\), satisfying
+\begin{equation}\label{eq:affine}
+ \int_X(H-\omega)\wedge\Psi=0
+ \quad\text{for all smooth real \(\dd\)-closed \((n-1,n-1)\)-forms \(\Psi\)}.
+\end{equation}
+\item The objects \(N,A,\Theta_A\) defined above, with \(A,N\in L^1\).
+\item Positive Radon \((n-1,n-1)\)-currents \(\Lo,\Up\) such that
+\begin{equation}\label{eq:closed-B}
+ \B=\Theta_A+\Lo-\Up,\qquad \dd\B=0.
+\end{equation}
+\item The dual inequality and uniform mass bound
+\begin{align}
+ s_K&:=n\int_XN\dd V-\int_X\omega\wedge\B
+                -K\int_X\rho(\Up)\ge0,\label{eq:slack}\\
+ \int_X(Q+N+\tr_\omega A)\dd V+\norm{\Lo}+K\norm{\Up}
+ &\le C_0.\label{eq:mass}
+\end{align}
+Here \(\rho_x(W)=\max\{W:V:V\ge0,\ \kappa_x(V)\le1\}\); the integral against \(\Up\) uses this positively homogeneous function on its measure polar. Masses are taken in a fixed smooth background metric; \(\norm{\B}\) denotes the total variation of the signed current \(\B\).
+\end{enumerate}
+\end{definition}
+
+These are the outputs of the variational inequality and separation argument preceding Section 3 of R28. They do not assume complementarity between \(H\) and a singular multiplier. Testing \eqref{eq:affine} with \(\Psi=\ddc\Phi\) gives \(\ddc H=0\) in distributions.
+
+\subsection{The quantitative theorem}
+Let \(\sum_j\theta_j=1\) be a second smooth square partition, subordinate to the buffered atlas, with \(\theta_j=\eta_j^2\). In a chart put \(U=H_x\), \(V=H_y\), \(Z=U-V\). In \(\ha_y(U)\) only the spatial point is frozen at \(y\); the matrix dependence is retained. Set
+\begin{equation}\label{eq:M}
+ \MM_y(x,y)=(\ha_y(V)-\ha_y(U)):(U-V).
+\end{equation}
+Write \(\dd\Up(y)=W_y\dd\sigma_{\rm up}(y)\), \(W_y\ge0\), \(\tr W_y=1\), and define
+\begin{equation}\label{eq:g}
+ \mathfrak g(x,y)=K\rho_x(W_y)-W_y:H_x\ge0.
+\end{equation}
+
+\begin{theorem}[The assertion (P9)]\label{thm:P9}
+For the data of Definition~\ref{def:data}, there are \(c,C,h_0>0\), independent of \(K,h\), and nonnegative even probability kernels \(k_h\) supported in \(\{|z|\le h\}\), such that
+\begin{equation}\label{eq:P9}
+ s_K+c(I_{\MM,h}+I_{{\rm lo},h}+I_{{\rm up},h})\le CKh^2
+ \qquad(0<h<h_0),
+\end{equation}
+where
+\begin{align*}
+ I_{\MM,h}&=\sum_j\iint k_h(x-y)(\theta_j(x)+\theta_j(y))
+                       \MM_y(x,y)\dx\dy,\\
+ I_{{\rm lo},h}&=\sum_j\int\!\int k_h(x-y)\theta_j(x)
+                                    H_x:\dd\Lo(y)\dx,\\
+ I_{{\rm up},h}&=\sum_j\int\!\int k_h(x-y)\theta_j(x)
+                    \mathfrak g(x,y)\dx\dd\sigma_{\rm up}(y).
+\end{align*}
+All integrals are taken in their buffered coordinate charts. In particular \(s_K=0\) at each fixed \(K\).
+\end{theorem}
+
+Constants depend on fixed geometry, atlas and cutoffs, and, in Law I, on \(r\) and its logarithmic derivatives. They remain bounded as an eigenvalue of \(H\) approaches zero. The proof does not use Sobolev regularity of \(H\).
+
+\begin{theorem}[The assertions (3.8)--(3.10)]\label{thm:regularity}
+Let \(\Omega_0\Subset\Omega_1\) be buffered coordinate subdomains. Put \(W_\ell(H)=(\det H)^{-\mu_\ell}\), \(\mu_1=1,\mu_2=n-2\), and write \(\hn=\sum_\ell c_\ell(x,H)W_\ell(H)\), omitting a zero summand. Define
+\begin{equation}\label{eq:D}
+ \begin{split}
+ D(x,y)&=\sum_\ell c_{\ell,x}W_{\ell,x}
+ \left(\tr Z_{xy}+\frac{(\det Z_{xy})^{-\mu_\ell}}{\mu_\ell}
+                                      -n-\frac1{\mu_\ell}\right),\\
+ Z_{xy}&=H_x^{-1/2}H_yH_x^{-1/2},\qquad c_{\ell,x}=c_\ell(x,H_x).
+ \end{split}
+\end{equation}
+Then:
+\begin{enumerate}
+\item For the heat kernel \(G_t(z)=c_nt^{-n}e^{-|z|^2/t}\) of \(\Box_0\), the localized double integrals of \(G_tD\), \(G_tH_y:\dd\Lo(x)\), and \(G_t\mathfrak g(y,x)\dd\sigma_{\rm up}(x)\) are bounded respectively by \(C_Kt,CKt,CKt\). Either variable may range over \(\Omega_0\), with the other in \(\Omega_1\).
+\item The lower multiplier \(\Lo\) is singular with respect to smooth volume.
+\item At fixed \(K\),
+\begin{equation}\label{eq:W12}
+ H,\sqrt{W_\ell}\in W^{1,2}_{\loc},\qquad
+ \int_{\Omega_0}\hn\sum_j
+ |H^{-1/2}(\partial_jH)H^{-1/2}|^2\dx<\infty.
+\end{equation}
+\item At almost every point of \(\{H>0,\ \kappa(H)<K\}\),
+\begin{equation}\label{eq:localclosed}
+ \dd\Theta_A=0,\qquad
+ \dd\HH\wedge\frac{\HH^{n-2}}{(n-2)!}=0,\qquad
+ \HH=e^TH,\quad (n-1)T=\log(N/\Delta).
+\end{equation}
+The derivatives use the localized Sobolev chain rule on compact positive spectral ranges. This is not an assertion of global distributional closedness of \(\Theta_A\).
+\end{enumerate}
+\end{theorem}
+\section{Convex geometry and noncommuting matrix estimates}
+\subsection{Two derivative inequalities}
+For a Hermitian increment \(Z\), put \(Y=H^{-1/2}ZH^{-1/2}\) and \(L=\tr Y\). For Law II define
+\[
+ t_j=\frac{q_j}{4+q_j},\quad w=\sum_j\psi_jt_j,\quad
+ P'=\frac1w\sum_j\psi_jt_j\frac{H^{1/2}G_jH^{1/2}}{q_j}.
+\]
+Then \(\tr P'=1\), \(P'\ge0\), and \(P'\ge cH/Q\). Differentiating the determinant and inverse gives
+\begin{equation}\label{eq:derivative}
+ -\mathrm D A_\ell(H)[Z]:Z
+ =N_\ell(|Y|^2+\mu_\ell L^2-2a_\ell DL),\quad
+ D=\tr(P'Y),\quad a_1=a(\tau)w,\quad a_2=0.
+\end{equation}
+A term with \(a_\ell=0\) is independent of the auxiliary \(P'\). The coordinate density obeys the same formula with its fixed positive density factor.
+
+\begin{lemma}[Uniform and fixed-cap coercivity]\label{lem:coercivity}
+For the active summands in \eqref{eq:derivative},
+\begin{align}
+ |Y|^2+\mu L^2-2aDL
+ &\ge c\tr((\Id-H/Q)Y^2),\label{eq:rankcoercive}\\
+ |Y|^2+\mu L^2-2aDL
+ &\ge J^{-1}(|Y|^2+\mu L^2).\label{eq:fixedcoercive}
+\end{align}
+The first constant is independent of \(K\).
+\end{lemma}
+\begin{proof}
+Since \(D^2\le\tr(P'Y^2)\) and \(a\le1\),
+\[
+ |Y|^2+L^2-2aDL
+ =(L-aD)^2+|Y|^2-a^2D^2\ge\tr((\Id-P')Y^2).
+\]
+The map \(B\mapsto(\tr B)\Id-B\) preserves positivity. Apply it to \(P'-cH/Q\ge0\), noting the two unit traces, to get \(\Id-P'\ge c(\Id-H/Q)\). Terms with \(a=0,\mu\ge1\) satisfy the same lower bound. Finally \(2|DL|\le|Y|^2+L^2\) and \(a\le1-1/J\) prove \eqref{eq:fixedcoercive}.
+\end{proof}
+
+\begin{lemma}[The noncommuting two-endpoint estimate, (P7)]\label{lem:twoendpoint}
+Freeze the spatial point and retain either scalar law. If \(H,U>0\), \(\tr H,\tr U\le B_0K\), \(Z=U-H\), and \(\MM=(A(H)-A(U)):Z\), then
+\begin{equation}\label{eq:twoendpoint}
+ |ZA(H)|^2\le CK\tr A(H)\MM,\qquad
+ |ZA(U)|^2\le CK\tr A(U)\MM.
+\end{equation}
+The constant does not depend on the smallest eigenvalues.
+\end{lemma}
+\begin{proof}
+Let \(W=H^{-1/2}ZH^{-1/2}\), and diagonalize \(W\), not \(H\). Denote its eigenvalues by \(w_i\), and in that basis put
+\[
+ s_i=H_{ii}>0,\quad Q=\sum_i s_i,\quad p_i=s_i/Q,\quad
+ \ell=1+\max_i|w_i|,\quad S=\sum_i(1-p_i)w_i^2.
+\]
+Set \(H_t=H^{1/2}(\Id+tW)H^{1/2}\) and \(Y_t=H_t^{-1/2}ZH_t^{-1/2}\). Trace cyclicity, without diagonality of \(H\), gives
+\[
+ \tr(Y_t^2)=\sum_i\frac{w_i^2}{(1+tw_i)^2},\qquad
+ \tr(H_tY_t^2)=\sum_i\frac{s_iw_i^2}{1+tw_i}.
+\]
+Thus
+\[
+ \tr((\Id-H_t/\tr H_t)Y_t^2)
+ =\sum_i\frac{\sum_{j\ne i}s_j(1+tw_j)}{\sum_j s_j(1+tw_j)}
+                         \frac{w_i^2}{(1+tw_i)^2}.
+\]
+For \(0\le t\le(2\ell)^{-1}\), all \(1+tw_i\) are between \(1/2\) and \(3/2\). Determinants, shifted traces and \(N(H_t)/N(H)\) are comparable by fixed constants. The assertion for \(F_K\) follows from its logarithmic slope at most one. Integrating \eqref{eq:rankcoercive} on this part of the segment yields
+\begin{equation}\label{eq:MS}
+ \MM\ge cN(H)S/\ell.
+\end{equation}
+
+Put
+\[
+ B_*=\frac{H^{-1}}{\tr H^{-1}},\qquad
+ b_0=\frac{|ZH^{-1}|^2}{\tr H^{-1}}=\tr(B_*WHW).
+\]
+In an eigenbasis of \(H\), the inequality \(B_*\le\Id-H/Q\) is equivalent in its \(i\)th entry to
+\[
+ 1\le\left(\sum_{j\ne i}h_j\right)\left(\sum_{j\ne i}h_j^{-1}\right).
+\]
+This holds for \(n\ge2\). Pairing positive matrices under the trace gives
+\[
+ b_0\le Q\tr(B_*W^2)\le QS.
+\]
+Also \(B_*\le\Id\), and \(U>0\) gives \(W>-\Id\). Hence
+\[
+ \sum_i s_i|w_i|\le\tr(H+U)\le2B_0K,\qquad
+ b_0\le\tr(HW^2)\le2B_0K\max_i|w_i|.
+\]
+Choose \(k\) with \(|w_k|=\max_i|w_i|\). Then
+\[
+ \begin{split}
+ \ell b_0&=b_0+p_k|w_k|b_0+(1-p_k)|w_k|b_0\\
+ &\le QS+s_k|w_k|S+2B_0K(1-p_k)w_k^2\le5B_0KS.
+ \end{split}
+\]
+Since \(|ZA(H)|^2=N(H)\tr A(H)b_0\), \eqref{eq:MS} proves the first endpoint bound. Interchanging endpoints proves the other. Bounded constant changes of frame only alter \(C\).
+\end{proof}
+
+\begin{lemma}[The lower-multiplier product bound]\label{lem:HW}
+If \(0\le H\le B_0K\Id\), \(W\ge0\), and \(\tr W=1\), then
+\begin{equation}\label{eq:HW}
+ |HW|_{\HS}^2\le B_0K\tr(HW).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \(H^2\le B_0KH\), \(W^2\le W\), and positive trace pairings:
+\[
+ |HW|_{\HS}^2=\tr(H^2W^2)
+ \le B_0K\tr(HW^2)\le B_0K\tr(HW).
+\]
+Neither \(HW\) nor \(H^2W^2\) is asserted to be Hermitian.
+\end{proof}
+
+\subsection{The upper support function}
+\begin{lemma}[Quantitative support deficit]\label{lem:support}
+Let
+\[
+ \rho_0(W)=\max\{W:V:V\ge0,\ \tr V+|V|\le1\}.
+\]
+For \(W\ge0\), \(W\ne0\), its maximizer \(U_0(W)\) is unique, and
+\begin{equation}\label{eq:supportdeficit}
+ \rho_0(W)-W:V\ge c|W|
+                  (1-\kappa(V)+|U_0(W)-V|^2)
+\end{equation}
+for every feasible \(V\). Moreover
+\begin{align}
+ (|W|+|W'|)|U_0(W)-U_0(W')|&\le C|W-W'|,\label{eq:Ulip}\\
+ 0\le\rho_0(W')-\rho_0(W)-U_0(W):(W'-W)
+ &\le C\frac{|W'-W|^2}{|W|+|W'|}.\label{eq:rhoremainder}
+\end{align}
+In the two-point assertions, \(W,W'\ge0\) are both nonzero. Rank deficiency is allowed.
+\end{lemma}
+\begin{proof}
+There is a unique \(\rho>0\) solving \(|(W-\rho\Id)_+|=\rho\). The left side is nonincreasing and continuous, positive at zero, and vanishes for sufficiently large \(\rho\). Put \(P=(W-\rho\Id)_+\), \(R=(\rho\Id-W)_+\), and \(U=P/\kappa(P)\). Then
+\[
+ W=\rho(\Id+U/|U|)-R,\quad R:U=0,\quad W:U=\rho.
+\]
+For feasible \(V\),
+\[
+ \rho-W:V\ge\rho\left(1-\kappa(V)+|V|-\frac{U:V}{|U|}\right).
+\]
+If \(V\ne0\), the last two terms are
+\[
+ \frac{|V|}{2}\left|\frac V{|V|}-\frac U{|U|}\right|^2.
+\]
+When \(\kappa(V)\ge1/2\), \(|V|\) is bounded below; normalization from the unit positive cone to \(\kappa=1\) is Lipschitz. The angular term and \(1-\kappa(V)\) therefore control \(|U-V|^2\). When \(\kappa(V)<1/2\), the radial deficit alone controls this bounded quantity. Finally \(\rho\ge\tr W/(n+\sqrt n)\ge|W|/(n+\sqrt n)\). This proves optimality, uniqueness and \eqref{eq:supportdeficit}.
+
+Apply the deficit estimate to the two maximizers and add; Cauchy--Schwarz gives \eqref{eq:Ulip}. The support-function sandwich bounds the remainder in \eqref{eq:rhoremainder} by \(|U_0(W')-U_0(W)|\,|W'-W|\).
+\end{proof}
+
+\begin{corollary}[Spatial regularity of the support function]\label{cor:spatialsupport}
+For \(W\ge0,\ \tr W=1\), \(U_x(W)\) is uniformly bounded and locally Lipschitz in \(x\). The function \(\rho_x(W)\) has a first-order expansion with a uniform quadratic remainder. For an even probability kernel supported in \(B_h\),
+\begin{equation}\label{eq:supportaverage}
+ \int k_h(x-y)\theta(x)\rho_x(W)\dx
+ =\theta(y)\rho_y(W)+O(h^2).
+\end{equation}
+\end{corollary}
+\begin{proof}
+For \(R_x=g_x^{1/2}\), congruence gives
+\[
+ \rho_x(W)=\rho_0(R_xWR_x),\qquad
+ U_x(W)=R_xU_0(R_xWR_x)R_x.
+\]
+The norms of \(R_xWR_x\) are bounded above and away from zero. Apply \eqref{eq:Ulip}--\eqref{eq:rhoremainder} and smoothness of \(R_x\). Evenness kills the linear term in the expansion of \(\theta\rho\), and the second moment is at most \(h^2\).
+\end{proof}
+\section{Compact regularization and the pairing identity}
+\subsection{A radial potential: (P1)}
+Let \(d=2n\), and let \(b_d\) be the area of the unit sphere for the measure \(\dd x\) in \eqref{eq:coordinates}. Choose a smooth nonincreasing \(\chi\), equal to one on \([0,1/2]\) and zero on \([1,\infty)\). Normalize
+\begin{equation}\label{eq:k}
+ k_h(z)=c\,h^{-1}|z|^{1-d}\chi(|z|/h),\qquad \int k_h\dx=1.
+\end{equation}
+The kernel is even and integrable at zero; it is intentionally not smooth there.
+
+\begin{lemma}[Radial Green potential]\label{lem:kernel}
+There is a nonnegative radial \(w_h\in W^{1,1}(\R^d)\), supported in \(\overline B_h\), satisfying
+\begin{equation}\label{eq:w}
+ \Box_0w_h=k_h-\delta_0,\qquad
+ |\nabla w_h|\le4hk_h,\qquad 0\le w_h\le4h^2k_h.
+\end{equation}
+Furthermore
+\begin{equation}\label{eq:wmass}
+ \int w_h\dx=\frac2d\int |z|^2k_h(z)\dx=O(h^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(r<h\), put \(T_h(r)=\int_r^h k_h(u)b_du^{d-1}\dd u\) and define
+\[
+ w'_h(r)=-\frac{4T_h(r)}{b_dr^{d-1}},\qquad w_h(h)=0.
+\]
+The radial equation gives \(\Delta w_h=4k_h\) off zero, while the flux at zero equals \(-4\). This proves the distributional equation in \eqref{eq:w}. Monotonicity of \(\chi\) gives \(T_h(r)\le cb_d\chi(r/h)\), hence \(|w'_h(r)|\le4hk_h(r)\). Since \(k_h\) is nonincreasing, integration from \(r\) to \(h\) gives \(w_h(r)\le4h^2k_h(r)\). These bounds imply \(w_h\in W^{1,1}\).
+
+Test the equation against a smooth function equal to \(|z|^2\) near \(\overline B_h\), and use \(\Box_0|z|^2=d/2\). This yields \eqref{eq:wmass}. Both the factor four and the sphere constant are fixed by \eqref{eq:coordinates}.
+\end{proof}
+
+\subsection{Closed \texorpdfstring{$L^1$}{L1} forms: (P2)}
+Let \(\Lambda_0=-\ii\sum_j\bar\iota_j\iota_j\) denote flat contraction. On closed pure-bidegree forms,
+\begin{equation}\label{eq:flatidentity}
+ \ddc\Lambda_0D=\Box_0D.
+\end{equation}
+This follows by contracting \(\partial D=\bp D=0\) componentwise. It is the flat instance of the Kähler identities, with convention \eqref{eq:coordinates}; see \cite[Chapter VI]{Dem} for the general identities.
+
+\begin{lemma}[Strong density of closed smooth forms]\label{lem:density}
+Every real \(\dd\)-closed \((n-1,n-1)\)-form with \(L^1\) coefficients is a strong \(L^1\) limit of smooth real \(\dd\)-closed forms of the same bidegree.
+\end{lemma}
+\begin{proof}
+For this proof only, use a smooth radial probability kernel \(\widetilde k_h\) in a buffered chart. Its radial potential satisfies \(\Box_0\widetilde w_h=\widetilde k_h-\delta_0\), with \(\|\nabla\widetilde w_h\|_1=O(h)\) and \(\|\widetilde w_h\|_1=O(h^2)\) by the flux formula. For a compactly supported cutoff \(\theta\), let
+\[
+ R_{\theta,h}D=D+\ddc[\theta\Lambda_0(\widetilde w_h*D)].
+\]
+It is closed. The principal part is \((1-\theta)D+\theta\widetilde k_h*D\), and the remaining first- and second-order cutoff terms have \(L^1\) norm at most \(C(h+h^2)\|D\|_1\). Thus \(R_{\theta,h}D\to D\) in \(L^1\).
+
+On the interior of \(\{\theta=1\}\), the new form is smooth. Smoothness already present on any other open set is preserved: the potential kernel is smooth away from the diagonal; near the diagonal it is convolved with smooth coefficients, and away from it derivatives fall on a smooth kernel. Apply finitely many such operations with inner open sets covering \(X\). Choose successive scales small enough to respect all buffers and to make the total \(L^1\) change less than a given tolerance. Their corrections are globally \(\ddc\)-exact, and the resulting form is smooth everywhere. Let the tolerance tend to zero.
+\end{proof}
+
+\subsection{The regularized closed density: (P3)--(P4)}
+Return to \eqref{eq:k} and set
+\begin{equation}\label{eq:Bh}
+ \B_h=\B+\sum_j\ddc[\theta_j\Lambda_{0,j}(w_h*\B)].
+\end{equation}
+Each convolution uses a larger chart and an auxiliary cutoff equal to one on the entire required buffer. Extension by zero need not be closed outside that buffer; \eqref{eq:flatidentity} is used only where closedness holds. The added potentials are compactly supported.
+
+\begin{proposition}[Cancellation of singular coefficients]\label{prop:Bh}
+The form \(\B_h\) is closed and has \(L^1\) coefficients. Moreover
+\begin{equation}\label{eq:pairing}
+ \int_XH\wedge\B_h=\int_X\omega\wedge\B_h=\int_X\omega\wedge\B.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The principal contribution of the \(j\)th correction is \(\theta_j(k_h*\B-\B)\). The identity \(\sum_j\theta_j=1\) cancels the unsmoothed current. All remaining coefficients convolve finite measures with \(k_h,\nabla w_h,w_h\in L^1\), so are in \(L^1\). Closedness follows from \eqref{eq:Bh}.
+
+Apply Lemma~\ref{lem:density} to \(\B_h\). Because \(H-\omega\in L^\infty\), its affine pairing passes to the strong \(L^1\) limit and gives the first equality. Distributional integration by parts against smooth \(\omega\), using \(\ddc\omega=0\), gives the second. The expression \(\int H\wedge\B\) is never introduced.
+\end{proof}
+
+\subsection{First-order terms: (P5)--(P6)}
+For a cutoff \(\theta\) define
+\begin{equation}\label{eq:L}
+ D'_{ik}(x,y)=(\partial_i\theta)(x)(\bar\partial_kw_h)(x-y),
+ \qquad L_h(x,y)=\overline{\tr D'(x,y)}\Id-D'(x,y)^*.
+\end{equation}
+The symbol \(D'\) denotes a matrix of cutoff factors, unrelated to the directed divergence \(D(x,y)\).
+
+\begin{lemma}[The exact commutator matrix]\label{lem:commutator}
+With the reversed trace convention, the first-order terms in \(\ddc[\theta\Lambda_0(w_h*\B)]\) act on a coefficient or measure polar \(W\) as
+\begin{equation}\label{eq:Laction}
+ W\longmapsto L_hW+WL_h^*,\qquad
+ |L_h(x,y)|\le Ch|\nabla\theta(x)|k_h(x-y).
+\end{equation}
+With \(\operatorname{Hess}_{\C}\theta=(\partial_i\bar\partial_k\theta)_{ik}\), their integrated coefficient is exactly
+\begin{equation}\label{eq:Laverage}
+ \int L_h(x,y)\dx=
+ \bigl(w_h*[\operatorname{Hess}_{\C}\theta-(\Box_0\theta)\Id]\bigr)(y).
+\end{equation}
+Consequently \(\sup_y|\int L_h(x,y)\dx|\le Ch^2\).
+\end{lemma}
+\begin{proof}
+Expand the two mixed terms in \(\ii\partial\bp(\theta\Lambda_0D)\). Contraction in the reversed trace pairing gives
+\[
+ (\overline{\tr D'}\Id-D'^*)W+W((\tr D')\Id-D').
+\]
+Equivalently, the \(a b\) entry is
+\[
+ (\overline{\tr D'}+\tr D')W_{ab}
+ -\sum_k\overline{D'_{ka}}W_{kb}-\sum_kW_{ak}D'_{kb}.
+\]
+This entrywise computation is linear in \(W\), so it applies to measure coefficients. The bound follows from \eqref{eq:w}.
+
+Since \(w_h\in W^{1,1}\), integration by parts gives
+\[
+ \int(\partial_i\theta)(x)(\bar\partial_kw_h)(x-y)\dx
+ =-\int(\partial_i\bar\partial_k\theta)(x)w_h(x-y)\dx.
+\]
+Take the trace and adjoint in \eqref{eq:L}. The complex Hessian of a real function is Hermitian, giving \eqref{eq:Laverage}. Use \eqref{eq:wmass} for the bound. Crucially, the \(x\)-integral is taken before estimating its absolute value.
+\end{proof}
+
+The terms with two derivatives of \(\theta\), paired with \(H\), have absolute integral at most
+\begin{equation}\label{eq:secondcutoff}
+ CKh^2\|\B\|,
+\end{equation}
+by \(H\le CK\Id\), \(w_h\le4h^2k_h\), and bounded cutoff coefficients.
+\section{The complete error estimate}
+\subsection{Uniform spatial freezing: (P8)}
+\begin{lemma}[Freezing the spatial argument]\label{lem:freezing}
+For a fixed positive definite coordinate matrix \(U\), and \(|x-y|\le h\),
+\begin{equation}\label{eq:freezing}
+ \ha_x(U)=(1+\varepsilon_{xy}(U))\ha_y(U),\qquad
+ |\varepsilon_{xy}(U)|\le Ch.
+\end{equation}
+This is scalar proportionality of matrices, uniform in \(K\) and the eigenvalues of \(U\).
+\end{lemma}
+\begin{proof}
+In coordinates,
+\[
+ \hn_x(U)=
+ \begin{cases}
+ (r_x\det g_x)^m(\det U)^{-(n-2)},&\mathrm I,\\
+ (\det g_x)^2F_K(\tau_x(U))^2(\det U)^{-1}
+       +(\det g_x)^m(\det U)^{-(n-2)},&\mathrm{II}.
+ \end{cases}
+\]
+While \(U\) is fixed, its determinant has no spatial derivative. Background factors have bounded logarithmic derivatives. Each differentiated shifted trace contributes \(O(Q)/(4+Q)=O(1)\). In terms containing \(\partial\psi_j\), subtract a reference logarithm using \(\sum_j\partial\psi_j=0\); ratios of shifted traces are bounded. Hence \(|\nabla_x\log\tau_x(U)|\le C\). Since \(|tF'_K/F_K|\le1\), each positive summand of \(\hn_x(U)\), and their sum, has bounded logarithmic derivative. Now \(\ha_x(U)=\hn_x(U)U^{-1}\).
+\end{proof}
+
+\subsection{The density contribution}
+Use \(k=k_h(x-y)\), \(\theta_x=\theta(x)\), \(U=H_x\), \(V=H_y\), \(Z=U-V\). The square partition satisfies
+\begin{equation}\label{eq:squarepartition}
+ |\nabla\theta_x|\le C\sqrt{\theta_x},\qquad
+ |\theta_x-\theta_y|\le Ch\sqrt{\theta_x+\theta_y}.
+\end{equation}
+After subtracting \(n\int N\dd V\), the principal density term is
+\[
+ I_A=\iint k\theta_x\ha_y(V):Z\dx\dy
+\]
+up to \(Ch^2\int N\dd V\). Indeed \(\ha_y(V):V=n\hn_y\), and \(k_h*\theta=\theta+O(h^2)\). All cross terms are integrable by bounded \(H\), integrable \(A\), and \eqref{eq:freezing}. Exchanging \(x,y\) and averaging gives exactly
+\begin{equation}\label{eq:average}
+ \begin{split}
+ I_A={}&\frac14\iint k(\theta_x+\theta_y)\MM_y\dx\dy\\
+ &+\frac14\iint k(\theta_x-\theta_y)
+                    (\ha_y(V)+\ha_y(U)):Z\dx\dy\\
+ &+\frac12\iint k\theta_y(\ha_y(U)-\ha_x(U)):Z\dx\dy.
+ \end{split}
+\end{equation}
+The factor \(1/4\) and signs are retained.
+
+Lemma~\ref{lem:twoendpoint}, \eqref{eq:squarepartition}, and Young's inequality bound each last term by
+\begin{equation}\label{eq:densityerrors}
+ \delta\iint k(\theta_x+\theta_y)\MM_y\dx\dy
+                  +C_\delta Kh^2\int\tr\ha\dx.
+\end{equation}
+For the spatial term, use scalar proportionality in \eqref{eq:freezing}, the inequality \(\theta_y^2/(\theta_x+\theta_y)\le1\), and \(\tr\ha_y(U)\le C\tr\ha_x(U)\).
+
+For the first-order density commutator split \(H_x=H_y+Z\). The frozen part is
+\[
+ H_y:(L_h\ha_y+\ha_yL_h^*)=2\hn_y\operatorname{Re}\tr L_h,
+\]
+since \(H_y\ha_y=\hn_y\Id\). Its integrated size is \(O(h^2)\int\hn\) by \eqref{eq:Laverage}. For the remainder,
+\[
+ \begin{split}
+ |Z:(L_h\ha_y+\ha_yL_h^*)|
+ &\le2|L_h|\,|Z\ha_y|\\
+ &\le Chk\sqrt{\theta_x}\sqrt{K\tr\ha_y\MM_y}\\
+ &\le\delta k(\theta_x+\theta_y)\MM_y+C_\delta Kh^2k\tr\ha_y.
+ \end{split}
+\]
+A fixed positive portion of the leading deficit survives.
+
+\subsection{The lower measure multiplier}
+Write \(\dd\Lo(y)=W_y\dd\sigma_{\rm lo}(y)\), with \(W_y\ge0,\tr W_y=1\). The principal term \(\theta_xkH_x:W_y\) is nonnegative. Lemmas~\ref{lem:HW} and \ref{lem:commutator} imply
+\begin{equation}\label{eq:lowerabsorption}
+ \begin{split}
+ |H_x:(L_hW_y+W_yL_h^*)|
+ &\le Ch\sqrt{\theta_x}k\sqrt{K(H_x:W_y)}\\
+ &\le\delta\theta_xkH_x:W_y+C_\delta Kh^2k.
+ \end{split}
+\end{equation}
+The error integrates to \(C_\delta Kh^2\|\Lo\|\). Here \(H\) is evaluated at the Lebesgue variable \(x\), while the measure is in \(y\).
+
+\subsection{The upper measure multiplier}
+Corollary~\ref{cor:spatialsupport} replaces \(K\theta_y\rho_y(W_y)\) by its \(k\)-average \(K\theta_x\rho_x(W_y)\), at cost \(CKh^2\dd\sigma_{\rm up}(y)\). Subtracting the negative upper principal term leaves
+\[
+ \theta_xk\mathfrak g(x,y)\ge0.
+\]
+Apply the support deficit to \(H_x/K\), then the Lipschitz bound for the maximizer:
+\begin{equation}\label{eq:upperdistance}
+ |H_x-KU_y(W_y)|\le C\sqrt{K\mathfrak g(x,y)}+CKh.
+\end{equation}
+Split \(H_x=KU_y(W_y)+(H_x-KU_y(W_y))\). The first part is independent of \(x\); \eqref{eq:Laverage} controls its integrated commutator by \(CKh^2\) for each \(y\). The second part satisfies
+\begin{equation}\label{eq:upperabsorption}
+ \begin{split}
+ |(H_x-KU_y):(L_hW_y+W_yL_h^*)|
+ &\le Ch\sqrt{\theta_x}k(\sqrt{K\mathfrak g(x,y)}+Kh)\\
+ &\le\delta\theta_xk\mathfrak g(x,y)+C_\delta Kh^2k.
+ \end{split}
+\end{equation}
+All upper errors are bounded by \(CKh^2\|\Up\|=O(h^2)\), by \eqref{eq:mass}. The smooth cap and the polar define \(U_y(W_y)\); no value of \(H_y\) on a singular support is used.
+
+\subsection{Proof of the quantitative theorem}
+Before applying the mass estimate, the full error budget is:
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.43\textwidth}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.28\textwidth}}
+\toprule
+Term&Absorbed quantity&Remaining bound\\
+\midrule
+Density diagonal and frozen density commutator&none&\(Ch^2\int N\)\\
+Density partition, spatial freezing, commutator remainder&\(\delta I_{\MM,h}\)&\(C_\delta Kh^2\int\tr A\)\\
+Lower first-order commutator&\(\delta I_{{\rm lo},h}\)&\(C_\delta Kh^2\|\Lo\|\)\\
+Upper support averaging and frozen commutator&none&\(CKh^2\|\Up\|\)\\
+Upper commutator remainder&\(\delta I_{{\rm up},h}\)&\(C_\delta Kh^2\|\Up\|\)\\
+Second derivatives of the partition&none&\(CKh^2\|\B\|\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+All finite chart sums are included in the constants. Positivity gives \(\|\B\|\le C(\int\tr A+\|\Lo\|+\|\Up\|)\le C\). From \eqref{eq:slack} and \eqref{eq:pairing},
+\[
+ 0=s_K+\int_XH\wedge\B_h-n\int_XN\dd V+K\int_X\rho(\Up).
+\]
+Insert the bounds above and choose the finitely many \(\delta\)'s as fixed small numbers. The density coefficient \(1/4\) and both multiplier coefficients retain positive fractions. The uniform mass estimate gives \eqref{eq:P9}. Let \(h\downarrow0\) with \(K\) fixed to obtain \(s_K=0\).
+\section{Directed divergences and downstream conclusions}
+\subsection{Which coefficients are frozen}
+In coordinate matrices the coefficients in \(\hn=\sum_\ell c_\ell W_\ell\) are
+\[
+ \begin{array}{c|cc}
+ &c_1&c_2\\ \hline
+ \mathrm I&0&(r\det g)^m\\[2pt]
+ \mathrm{II}&(\det g)^2F_K(\tau(H))^2&(\det g)^m.
+ \end{array}
+\]
+At fixed cap every active coefficient lies between positive constants \(c_K,C_K\) on the bounded positive cone. Thus \(W_\ell\in L^1\). In dimension three the powers coincide; keeping two positive summands is harmless.
+
+In \eqref{eq:D}, \(c_{\ell,x}\) is frozen in both its spatial and matrix dependence, unlike the operator \(\ha_y(U)\) in \eqref{eq:M}. Let
+\[
+ \phi_\ell(V)=\frac{(\det V)^{-\mu_\ell}}{\mu_\ell}.
+\]
+Its Hessian is
+\begin{equation}\label{eq:detHessian}
+ \mathrm D^2\phi_\ell(V)[Z,Z]
+ =W_\ell(V)\bigl(|V^{-1/2}ZV^{-1/2}|^2
+                       +\mu_\ell|\tr(V^{-1}Z)|^2\bigr).
+\end{equation}
+Consequently \(D(x,y)\) is the sum, weighted by \(c_{\ell,x}\), of
+\[
+ \phi_\ell(H_y)-\phi_\ell(H_x)
+                    -\mathrm D\phi_\ell(H_x)[H_y-H_x],
+\]
+and is nonnegative. This is a directed convexity deficit, or Bregman divergence; see \cite{Breg} for the terminology.
+
+\begin{lemma}[Comparison and integrable tails]\label{lem:Dcomparison}
+At fixed \(K\),
+\begin{align}
+ D(x,y)+D(y,x)&\le C_K\MM_y(x,y),\label{eq:Dcomparison}\\
+ D(x,y)&\le CK\tr\ha_x+C_K\sum_\ell W_{\ell,y}.\label{eq:Dtail}
+\end{align}
+No cap-independent comparison constant is asserted.
+\end{lemma}
+\begin{proof}
+For \(H_t=H_y+t(H_x-H_y)\), the Taylor weights of \(D(x,y)\) and \(D(y,x)\) are \(t\) and \(1-t\). Integrate \eqref{eq:fixedcoercive} on the same segment. Its coefficients \(c_\ell(y,H_t)\) are comparable to the two frozen endpoint coefficients at fixed cap. This proves \eqref{eq:Dcomparison}.
+
+Expansion gives
+\[
+ D(x,y)=\ha_x:H_y+\sum_\ell\frac{c_{\ell,x}}{\mu_\ell}W_{\ell,y}
+ -\sum_\ell\left(n+\frac1{\mu_\ell}\right)c_{\ell,x}W_{\ell,x}.
+\]
+Drop the last, nonpositive term and use \(H_y\le CK\Id\). This proves \eqref{eq:Dtail} and product integrability on compact subcharts.
+\end{proof}
+
+\subsection{From compact kernels to Gaussian kernels}
+For \(|z|\le r\), the explicit kernel satisfies \(k_{2r}(z)\ge cr^{-d}\). On a small inner chart some partition member is bounded below. Theorem~\ref{thm:P9} and \eqref{eq:Dcomparison} imply
+\begin{align*}
+ \iint_{|x-y|\le r}D(x,y)\dx\dy&\le C_Kr^{d+2},\\
+ \int\!\int_{|x-y|\le r}H_y:\dd\Lo(x)\dy&\le CKr^{d+2},\\
+ \int\!\int_{|x-y|\le r}\mathfrak g(y,x)\dy\dd\sigma_{\rm up}(x)
+ &\le CKr^{d+2}.
+\end{align*}
+Nested subcharts permit either variable in the inner domain. For the multiplier terms the partition must be bounded below at the Lebesgue variable; shrinking the subcharts gives this in both arrangements. A finite cover handles the general case.
+
+Split the diagonal neighborhood into the ball of radius \(\sqrt t\) and shells of radii \(2^j\sqrt t\). The shell bounds sum to a constant times
+\[
+ t\sum_{j\ge0}2^{j(d+2)}e^{-c4^j},
+\]
+with constants \(C_K\), \(CK\), \(CK\) respectively. Away from the diagonal, \(G_t\le Ct^{-d/2}e^{-c/t}\). Formula \eqref{eq:Dtail} supplies integrability for \(D\); the other tails use \(H\le CK\Id\), \(\mathfrak g\le CK\), and the mass bounds. These tails have the required orders. This proves the Gaussian statements.
+
+\subsection{Singularity of the lower multiplier}
+Write \(\Lo=M(x)\dd x+\Lo^s\), with \(M\ge0\). The lower Gaussian bound gives
+\[
+ 0\le\int_{\Omega_0}(G_t*H)(x):M(x)\dx\le CKt,
+\]
+up to an exponentially small buffer error. At almost every Lebesgue point of \(H\), \(G_t*H\to H\). Fatou's lemma gives \(\int H:M=0\). Since
+\[
+ H:M\ge\lambda_{\min}(H)\tr M
+\]
+and \(H>0\) almost everywhere, \(M=0\) almost everywhere. No limit against the singular part is used.
+
+\subsection{Ordinary and weighted Sobolev regularity}
+\begin{lemma}[Increment control]\label{lem:increments}
+At fixed \(K\), \(D(x,y)+D(y,x)\) bounds from below a positive constant depending on \(K\) times
+\[
+ |H_y-H_x|^2+
+ \sum_\ell|\sqrt{W_\ell(H_y)}-\sqrt{W_\ell(H_x)}|^2.
+\]
+\end{lemma}
+\begin{proof}
+Add the two Taylor formulas for each fixed determinant power. The two weights \(t,1-t\) and positive lower bounds for the endpoint coefficients give a positive multiple of
+\[
+ \sum_\ell\int_0^1W_\ell(H_t)
+ \left(|H_t^{-1/2}ZH_t^{-1/2}|^2
+                 +\mu_\ell|\tr(H_t^{-1}Z)|^2\right)\dd t.
+\]
+Since \(H_t\le CK\Id\), this controls \(|Z|^2\). Also
+\[
+ \frac{\dd}{\dd t}\sqrt{W_\ell(H_t)}
+ =-\frac{\mu_\ell}{2}\sqrt{W_\ell(H_t)}\tr(H_t^{-1}Z).
+\]
+Integrate and apply Cauchy--Schwarz on \([0,1]\).
+\end{proof}
+
+The Gaussian bounds now give
+\[
+ \iint G_t(x-y)|u_y-u_x|^2\dx\dy\le C_Kt
+\]
+for \(u=H\) and \(u=\sqrt{W_\ell}\). Multiply by an interior smooth cutoff and extend by zero. The cutoff contributes only \(Ct\|u\|_2^2\) and an exponentially small tail. Because \(\int\nabla G_t=0\),
+\[
+ \nabla(G_t*u)(x)=\int\nabla G_t(x-y)(u_y-u_x)\dy.
+\]
+Cauchy--Schwarz and \(\int|\nabla G_t|^2/G_t=2d/t\) give uniform local \(L^2\) gradient bounds. Weak compactness and convergence in \(L^2\) prove \(u\in W^{1,2}_{\loc}\). This directly proves the needed implication, related to the general nonlocal criteria of \cite{BBM}.
+
+For the weighted estimate put \(\varepsilon=\sqrt t\). Local Sobolev difference quotients of \(H\) converge strongly in \(L^2(\dx G_1(z)\dd z)\) to \(D_zH\): use the segment formula and continuity of translations of \(\nabla H\) in \(L^2\). Select an almost-everywhere convergent subsequence. At \(H_x>0\), Taylor expansion of the fully frozen deficit gives
+\[
+ \frac{D(x,x+\varepsilon z)}{\varepsilon^2}\longrightarrow
+ \frac12\sum_\ell c_{\ell,x}W_{\ell,x}
+ \left(|H_x^{-1/2}(D_zH)H_x^{-1/2}|^2
+                  +\mu_\ell|\tr(H_x^{-1}D_zH)|^2\right).
+\]
+Fatou's lemma applies to this nonnegative expression. Each real coordinate of \(G_1\) has variance \(1/2\). Together with the Taylor factor \(1/2\), this gives exactly the complex derivative sum:
+\begin{equation}\label{eq:fullenergy}
+ \int_{\Omega_0}\sum_\ell\hn_\ell\sum_j
+              (|Y_j|^2+\mu_\ell|\tr Y_j|^2)\dx<\infty,\qquad
+ Y_j=H^{-1/2}(\partial_jH)H^{-1/2}.
+\end{equation}
+The matrices \(Y_j\) need not be Hermitian; their norms are complex Hilbert--Schmidt norms. This proves \eqref{eq:W12}, with constants allowed to depend on \(K\).
+\subsection{Localized closedness and the orientation of \texorpdfstring{$D$}{D}}
+For almost every \(x\) let
+\begin{equation}\label{eq:Ih}
+ \begin{split}
+ I_h(x)=h^{-d}\bigg(&\int_{B_h(x)}D(y,x)\dy
+                  +\int_{B_h(x)}H_x:\dd\Lo(y)\\
+                  &+\int_{B_h(x)}\mathfrak g(x,y)\dd\sigma_{\rm up}(y)\bigg).
+ \end{split}
+\end{equation}
+The ball estimates imply \(\int_{\Omega_0}I_h(x)\dx\le C_Kh^2\). For \(h_j=2^{-j}\), Tonelli gives, almost everywhere,
+\begin{equation}\label{eq:dyadic}
+ \sum_j I_{h_j}(x)/h_j<\infty,\qquad I_{h_j}(x)/h_j\longrightarrow0.
+\end{equation}
+
+Fix such a point with \(H_x>0\), \(\kappa_x(H_x)<K\). Then for \(W\ge0\),
+\begin{align}
+ H_x:W&\ge\lambda_{\min}(H_x)\tr W,\label{eq:lowerlocal}\\
+ K\rho_x(W)-W:H_x
+ &\ge(K-\kappa_x(H_x))\rho_x(W)\ge c_x\tr W.\label{eq:upperlocal}
+\end{align}
+The normalized lower and upper measure masses in \(B_h(x)\) are therefore bounded by \(C_xI_h(x)\).
+
+Choose smooth spectral cutoffs \(\ha^{(l)}=F_l(x,H)\), equal to \(\ha\) for \(H\ge l^{-1}\Id\), zero for \(\lambda_{\min}(H)\le(2l)^{-1}\), and between zero and \(\ha\) by scalar multiplication. Such cutoffs may be built as products of smooth spectral functions of the eigenvalues. On the capped range their first derivatives are bounded. Thus \(\ha^{(l)}\in W^{1,2}_{\loc}\).
+
+For all sufficiently large \(l\), depending on the fixed \(x\), if the cutoff modifies \(\ha_y\), then
+\[
+ D(y,x)\ge\lambda_{\min}(H_x)\tr\ha_y-(n+1)\hn_y,\qquad
+ \tr\ha_y=\hn_y\tr H_y^{-1},\qquad \tr H_y^{-1}\ge l.
+\]
+Hence
+\begin{equation}\label{eq:truncerror}
+ |\ha_y-\ha_y^{(l)}|\le C_xD(y,x).
+\end{equation}
+This explains the direction \(D(y,x)\): the inverse matrix requiring control is at the integration variable \(y\).
+
+Let \(\rho_h\) be a smooth compactly supported approximate identity with \(|\nabla\rho_h|\le Ch^{-d-1}\). Closedness of \(\B\) gives, on an inner chart,
+\[
+ \dd(\rho_h*\Theta_A)=\dd\rho_h*(\Up-\Lo).
+\]
+Replace \(\ha\) by \(\ha^{(l)}\) using \eqref{eq:truncerror}, and control the right side with \eqref{eq:lowerlocal}--\eqref{eq:upperlocal}. Thus
+\[
+ |\dd(\rho_{h_j}*\ha^{(l)})(x)|
+       \le C_xI_{h_j}(x)/h_j\longrightarrow0.
+\]
+For every integer \(l\), remove the null set where the weak derivative of \(\ha^{(l)}\) is not a Lebesgue point and the exceptional set for the Sobolev chain rule of \(F_l(x,H)\); remove this countable union before choosing \(l\) at \(x\). The left side then converges to \(|\dd\ha^{(l)}(x)|\). In a neighborhood of the positive matrix \(H_x\), the truncated and full nonlinear maps agree. The localized chain-rule derivative of \(\Theta_A\) therefore vanishes at \(x\).
+
+Finally,
+\[
+ \Theta_A=\HH^{n-1}/(n-1)!
+\]
+is the elementary positive-root identity, consistent with Michelsohn's construction \cite{Mic}. On compact positive spectral ranges all coefficients of this root are smooth functions of \(x,H\). Applying its chain rule proves \eqref{eq:localclosed} and completes Theorem~\ref{thm:regularity}.
+
+\section{Scope, counterexamples to shortcuts, and the global endpoint}
+\subsection{Two invalid shortcuts}
+\begin{example}[The average in (P6) must be used after freezing]\label{ex:commutator}
+Work near \(0\in\C^n\), \(n\ge2\), and choose a square cutoff equal to \(\theta_0+a\operatorname{Re}z_1\) near zero, with \(0<\theta_0<1\) and \(a>0\). Take \(W=E_{22}\), the multiplier \(W\delta_0\), and the bounded positive field
+\[
+ H_x=\Id+\varepsilon\operatorname{sgn}(\operatorname{Re}z_1)E_{22},
+ \qquad 0<\varepsilon<1.
+\]
+For sufficiently small \(h\), formula \eqref{eq:L} gives
+\[
+ L_h(x,0)W+WL_h(x,0)^*
+          =\frac a2(\partial_{x_1}w_h(x))E_{22}.
+\]
+Oddness kills the constant part of \(H_x\), so
+\[
+ \begin{split}
+ \int H_x:(L_h(x,0)W+WL_h(x,0)^*)\dx
+ &=\frac{a\varepsilon}{2}
+          \int\operatorname{sgn}(x_1)\partial_{x_1}w_h(x)\dx\\
+ &=-c_\chi a\varepsilon h,\qquad c_\chi>0.
+ \end{split}
+\]
+The constant is \(c_\chi=\frac12\int|\partial_{x_1}w_1|\dx>0\). The last equality uses radial monotonicity and \(w_h(x)=h^{2-d}w_1(x/h)\). Thus a general \(H_x\)-weighted commutator is only \(O(h)\), despite \(\int L_h\dx=O(h^2)\). This is a counterexample to a consequence drawn from (P6) alone, not to Theorem~\ref{thm:P9}: the Dirac complementary current is not closed, and this \(H\) is not asserted to satisfy the affine or pluriclosed conditions.
+\end{example}
+
+\begin{example}[\(L^\infty\) classes cannot be multiplied by a Dirac measure]\label{ex:representative}
+Two bounded matrix fields differing only at the origin define the same \(L^\infty\) class and distribution. Their integrals against \(W\delta_0\) can differ. Therefore \(\int H:\dd\Pi\) is not defined from that class when \(\Pi\) is singular. Our argument pairs \(H\) either with the closed \(L^1\) density \(\B_h\), or at a Lebesgue variable in a two-variable integral.
+\end{example}
+
+The \(K\) dependence in \eqref{eq:HW} is sharp even without commutativity. For
+\[
+ H=\begin{pmatrix}K&0\\0&0\end{pmatrix},\qquad
+ W=vv^*,\qquad v=(\sqrt t,\sqrt{1-t})^{\mathsf T},\quad0<t<1,
+\]
+one has \(HW\ne WH\) and \(|HW|_{\HS}^2=K^2t=K\tr(HW)\). Positive definite approximations give the same limiting sharpness.
+
+\subsection{Constant regimes and remaining dependencies}
+The conclusions proved here have the following exact scope.
+\begin{enumerate}
+\item The error in \eqref{eq:P9} is \(CKh^2\) with \(C\) independent of \(K\); the multiplier Gaussian bounds retain \(CKt\).
+\item The comparison with fully frozen \(D\), its Gaussian estimate, and the Sobolev bounds use constants \(C_K\). They give no uniform Sobolev compactness as \(K\to\infty\).
+\item The lower multiplier is singular, not necessarily zero. Equation \eqref{eq:localclosed} is a localized derivative identity, not global distributional closedness.
+\item Existence of the admissible data is a preceding variational/separation theorem. R28 (4.1), (5.1), (6.1), and the final current construction are additional statements. Merely writing down (P9) does not prove them.
+\end{enumerate}
+
+No counterexample to (P1)--(P9) or their precisely stated consequences was found; complete proofs are supplied above. There is consequently no unproved local estimate left in this supplement under Definition~\ref{def:data}. The accompanying independent notes prove the subsequent global estimates with their prerequisites and order of limits stated explicitly. The rewritten article combines these components into a proposed full proof. This is a mathematical audit conclusion, separate from external acceptance or peer review.
+
+\subsection{The geometric endpoint and credit}
+The global argument separates two tasks: a uniform upper bound for Monge--Ampère masses, and a closed positive \((1,1)\)-current with positive top non-pluripolar mass. The criterion turning these two properties into membership in Fujiki's class is due to Boucksom, Guedj and Lu \cite[Corollary 3.23]{BGL}. Chiose's theorem \cite[Theorem 0.2]{Chi} then uses the original pluriclosed metric to obtain Kählerness. These are external inputs, not new results of the R28 construction. The convention \(\ddc=\ii\partial\bp\) differs by a factor of two from that of \cite{BGL}; rescaling the potential makes the statements identical.
+
+The source of the proposed capped construction, its two scalar laws, and the particular defects is the Chow--Xiao R28 manuscript \cite{CX2026}. The starting observations supplied in the audit request were the integration-by-parts proof of (P6) and the trace-order bound \eqref{eq:HW}; they have been included for self-containment. The present supplement supplies the complete absorption and weak-regularity arguments around them. The classical convexity, Kähler commutation, and positive-root ingredients are attributed at their points of use.
+
+\appendix
+\section{Correspondence with the reviewed source}
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+R28 label&Statement proved here\\
+\midrule
+(P1)&Lemma~\ref{lem:kernel}\\
+(P2)&Lemma~\ref{lem:density}\\
+(P3), (P4)&Proposition~\ref{prop:Bh}\\
+(P5), (P6)&Lemma~\ref{lem:commutator}\\
+(P7)&Lemma~\ref{lem:twoendpoint}\\
+(P8)&Lemma~\ref{lem:freezing}\\
+(P9)&Theorem~\ref{thm:P9} and its error budget\\
+(3.8)&Theorem~\ref{thm:regularity}(1)\\
+(3.9)&Theorem~\ref{thm:regularity}(3), \eqref{eq:fullenergy}\\
+(3.10)&Theorem~\ref{thm:regularity}(4)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The reviewed file is \texttt{FV\_R28\_Proof\_EN.tex}, dated December 13, 2026:
+\[
+ \text{\url{https://github.com/kkc25/fino-vezzoni-proposed-proof}}.
+\]
+Its Git blob identifier is
+\begin{center}\small\ttfamily d94e7020195de8a56be2492e0939a68f560855bc.\end{center}
+The exact source URL is recorded in \cite{CX2026}. New files are separate deliverables; this audit does not modify the repository. The archive contains the English source and PDF, Chinese checkpoint, detailed independent notes, and source checksums.
+
+\bibliographystyle{amsplain}
+\bibliography{FV_R28_Rewritten_References}
+\end{document}

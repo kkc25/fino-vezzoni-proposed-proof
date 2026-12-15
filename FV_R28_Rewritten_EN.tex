@@ -1,0 +1,2495 @@
+% English edition of the R28 review manuscript. Compile with pdfLaTeX and BibTeX.
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,array,tabularx,needspace}
+\usepackage[a4paper,textwidth=160mm,textheight=241mm,centering,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{linkink}{HTML}{005B67}
+\definecolor{slate}{HTML}{33495B}
+\usepackage[unicode,colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={A proposed proof of the Fino--Vezzoni conjecture via capped variational inequalities},
+ pdfsubject={Complex geometry. Rewritten review manuscript and proof audit, December 15, 2026.}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=8500
+\widowpenalty=8500
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\dd^{\mathrm c}}
+\newcommand{\ddc}{\dd\dc}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bp}{\bar\partial}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\om}{\omega}
+\newcommand{\ob}{\omega_{\mathrm b}}
+\newcommand{\dV}{\,\dd V}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\dy}{\,\dd y}
+\newcommand{\dz}{\,\dd z}
+\newcommand{\dt}{\,\dd t}
+\newcommand{\Lo}{\Pi_{\rm lo}}
+\newcommand{\Up}{\Pi_{\rm up}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\ha}{\widehat A}
+\newcommand{\hn}{\widehat N}
+\newcommand{\HH}{\widehat H}
+\newcommand{\Cpl}{\Theta_A}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\G}{\mathcal G}
+\newcommand{\I}{\mathcal I}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mean}{\mathbb E}
+\newcommand{\ba}{\mathfrak b}
+\newcommand{\trunc}{\mathcal K_K}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ac}{\mathrm{ac}}
+\newcommand{\mass}{\mathcal M}
+\newcommand{\Hs}{\lvert H\rvert_\om}
+\newcommand{\T}{\mathcal T}
+\newcommand{\scal}{\operatorname{Re}}
+\newcommand{\bk}[1]{\left\langle #1\right\rangle}
+\newcommand{\eqn}[1]{\label{e:#1}}
+\newcommand{\eq}[1]{\eqref{e:#1}}
+
+\title[The Fino--Vezzoni conjecture]{The Fino--Vezzoni conjecture\\ via capped variational inequalities}
+% Author and affiliation information retained from R28.
+\author[Ke-kuk Chow]{Ke-kuk Chow\textsuperscript{1,2}}
+\author[Bo Xiao]{Bo Xiao\textsuperscript{1}}
+\hypersetup{pdfauthor={Ke-kuk Chow and Bo Xiao}}
+% Compact author/affiliation block for the AMS title page.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip16\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep18\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@13.73\p@}{}{}
+\apptocmd{\@setauthors}{%
+  \par\noindent\hbox to\textwidth{\hss\footnotesize
+  \textsuperscript{1}\,School of Mathematical Sciences, University of Chinese Academy of Sciences\hss}\par
+  \noindent\hbox to\textwidth{\hss\footnotesize
+  \textsuperscript{2}\,Academy of Mathematics and Systems Science, Chinese Academy of Sciences\hss}\par
+}{}{}
+\makeatother
+\date{December 15, 2026. Revised from the December 13 R28 review manuscript}
+\keywords{Balanced metric, pluriclosed metric, positive current, variational inequality, bounded mass property, non-pluripolar product}
+\begin{document}
+\begin{abstract}
+The Fino--Vezzoni conjecture asks whether a compact complex manifold
+carrying both a balanced metric and a pluriclosed metric admits a
+K\"ahler metric. This review manuscript presents a proposed proof through
+two capped variational inequalities on the same affine class of
+measurable Hermitian forms. The first inequality yields a volume bound.
+The second yields positive truncations whose exterior derivatives tend
+to zero in \(L^1\), while a linear lower bound survives in the
+absolutely continuous part of a weak limit. We give the local
+regularization, multiplier, Sobolev, and weighted estimates as separate
+numbered results and state the final geometric implication with its
+precise analytic hypotheses. The argument is presented for independent
+mathematical review.
+\end{abstract}
+\maketitle
+\enlargethispage{4pt}
+\tableofcontents
+\medskip
+\section{Introduction}\label{sec:introduction}
+\subsection{Background and the geometric problem}\label{sec:background}
+
+Fino and Vezzoni asked whether one complex structure on a compact
+non-K\"ahler manifold can support a balanced metric and an SKT metric
+simultaneously \cite[\S6, Problem~3]{FV15}. They subsequently stated
+the conjecture explicitly in \cite[p.~2 of the preprint]{FV16}.
+Each hypothesis concerns a different differential equation, and the
+forms satisfying them may be unrelated. The problem is to construct
+a closed positive definite form from this pair of data.
+
+The two metrics play different roles.
+The closed power of the balanced metric bounds a first moment.
+The pluriclosed metric fixes the affine constraint and supplies
+the integration by parts identity. An upper bound, or \emph{cap},
+keeps the approximating fields bounded but introduces two measure
+multipliers. Sections~\ref{sec:variational}--\ref{sec:trace} develop the estimates needed to remove the cap.
+
+There is a further difficulty at the limit. Weak convergence of positive
+forms alone does not imply convergence of their determinants.
+We use the first variational problem to bound volumes before passing
+to a limit. In the second problem we retain a pointwise lower bound on
+sets of uniformly positive volume. This splits the two hypotheses of
+the Fujiki class criterion of Boucksom, Guedj and Lu
+\cite[Corollary~3.23]{BGL} into separate tasks.
+Chiose's theorem \cite[Theorem~0.2]{Chi} then applies to the original
+pluriclosed metric.
+
+
+\subsection{Main results and review status}\label{sec:main-results}
+\begin{theorem}[Main assertion]\label{thm:main}
+
+Let $(X,J_X)$ be a compact complex manifold of complex dimension $n$. Suppose that $X$ carries a balanced Hermitian metric $\ob$ and a pluriclosed (SKT) Hermitian metric $\om$, so that
+\[
+ \dd(\ob^{n-1})=0,\qquad \ddc\om=0.
+\]
+Then $X$ admits a K\"ahler metric $\om_{\rm K}$, i.e., a positive Hermitian form with $\dd\om_{\rm K}=0$.
+
+\end{theorem}
+
+
+All three metrics are compatible with the same complex structure. The two given forms need not coincide or even be conformally equivalent. Gauduchon used the term \emph{semi-k\"ahl\'erienne}. Michelsohn developed the theory of balanced metrics and their characterization by positive forms \cite{Gau,Mic}.
+
+We may work on each connected component separately. In complex dimension one all real three-forms vanish. In dimension two the balanced condition gives $\dd\ob=0$. Henceforth $X$ is connected and $n\ge3$. If $\ob=\om$, the common metric is K\"ahler by Alexandrov and Ivanov \cite[Remark~1]{AI}. For the conformal case see Ivanov and Papadopoulos \cite[Theorem~1.3]{IP}.
+
+
+\begin{remark}[Status and logical structure]\label{rem:review-status}
+Theorem~\ref{thm:main} is the main assertion of this proposed proof.
+The theorem--proof organization records the mathematical claims of the
+review manuscript; it does not assert acceptance of the conjecture's
+resolution. The quantitative regularization estimate is isolated in
+Theorem~\ref{thm:quantitative-deficit}; its Gaussian, Sobolev, and localized
+closedness consequences are stated in Theorem~\ref{thm:local-regularity}.
+The weighted first variation and trace estimates appear in
+Proposition~\ref{prop:weighted-variation} and
+Theorem~\ref{thm:trace-estimate}. Theorem~\ref{thm:conditional-global}
+records exactly the analytic conclusions used by the final geometric
+argument. These statements distinguish fixed-cap regularity from
+estimates that remain uniform as the cap increases.
+\end{remark}
+
+\subsection{Notation, pairings, and densities}\label{sec:notation}
+We identify a Hermitian metric with its fundamental form. Our conventions are
+\[
+ \dd=\partial+\bp,\quad \dc=\tfrac{\ii}{2}(\bp-\partial),\quad
+ \ddc=\ii\partial\bp,\quad m=n-1,\quad
+ \dd V=\om^n/n!,\quad \Theta_0=\ob^m/m!.
+\]
+Write $\mathcal A^{p,q}(X)$ for the smooth $(p,q)$-forms and use a subscript $\R$ for real forms. In an $\om$-unitary coframe we identify a real $(1,1)$-form with a Hermitian matrix. The relations $H\ge0$ and $H>0$ denote positive semidefiniteness and positive definiteness, respectively. Put
+\[
+ Q=\tr_\om H,\quad \Delta=\det_\om H=H^n/\om^n,\quad
+ \kappa(H)=Q+\Hs,\qquad |U|^2=\tr(U^*U).
+\]
+Here $\Hs$ is the Hilbert--Schmidt norm with respect to $\om$. Write $h_1\ge\cdots\ge h_n$ for the eigenvalues of $H$ relative to $\om$ and $\sigma_j(H)$ for their $j$th elementary symmetric function. The unadorned symbol $\Delta$ always denotes a determinant. To $A\ge0$ we associate a form $\Cpl$ of complementary bidegree $(m,m)$ and a pairing on covectors by
+\[
+\begin{gathered}
+ U\wedge\Cpl=(A:U)\dd V,\qquad A:U=\tr(AU),\\
+|\alpha|_A^2=\alpha^*A\alpha,\qquad
+(\alpha,\zeta)_A=\scal(\alpha^*A\zeta).
+\end{gathered}
+\]
+The columns $\alpha,\zeta$ represent $(1,0)$-covectors. For a matrix-valued measure we interpret the first identity by pairing with smooth $U$. In particular, positive $(m,m)$-currents are locally represented by positive semidefinite matrix-valued measures.
+
+In holomorphic coordinates write $H=\ii\sum H_{i\bar j}\dd z_i\wedge\dd\bar z_j$ and $g=(\om_{i\bar j})$. Set
+\[
+ \dd x=\bigwedge_{j=1}^n(\ii\,\dd z_j\wedge\dd\bar z_j),\quad
+ \dd V=(\det g)\dd x,\qquad
+ \Box_0=\sum_j\partial_j\bar\partial_j=\tfrac14\Delta_{\R^{2n}} .
+\]
+The indices in the trace pairing are reversed, so $\tr(AU)=\sum A_{ji}U_{i\bar j}$. When $A=NH^{-1}$ in a unitary coframe, its coordinate density satisfies
+\[
+ \hn=(\det g)N,\qquad \ha=\hn(H_{i\bar j})^{-1},\qquad
+ U\wedge\Cpl=(\ha:U)\dd x.
+\]
+Thus $\tr(g\ha)=(\det g)\tr A$. While $N$ is a global scalar, $\hn$ is the coefficient of a coordinate density. A different positive normalization of $\ddc$ in a reference entails a rescaling of local potentials and preserves the conditions of vanishing, finiteness and strict positivity. Positive constants $C,c$ may change from line to line. We write $a\lesssim b$ if $a\le Cb$ and $a\asymp b$ if both comparisons hold. Constants indexed by $K$ are used with the cap held fixed.
+
+\subsection{The affine constraint and the positive root}\label{sec:affine-root}
+\begin{definition}[Affine constraint]\label{def:affine}
+For an essentially bounded field $H\ge0$, impose
+\begin{equation}
+ \int_X(H-\om)\wedge\Psi=0
+ \quad\bigl(\Psi\in\mathcal A^{m,m}_{\R}(X),\ \dd\Psi=0\bigr).
+ \eqn{1.1}
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Pluriclosedness and the first moment]\label{lem:first-moment}
+A bounded nonnegative field satisfying \eq{1.1} is pluriclosed in the
+distributional sense and obeys \(\int_XQ\,dV\le C\), where \(C\) depends
+only on the two background metrics.
+\end{lemma}
+\begin{proof}
+Testing with $\Psi=\ddc\Phi$ for any smooth real $(n-2,n-2)$-form $\Phi$ gives $\ddc H=0$ in distributions, by Stokes' theorem and $\ddc\om=0$. Since $\ob$ is balanced, we can also take $\Psi=\Theta_0$. Compactness and positivity then give
+\[
+ c\int_X Q\dV\le\int_X H\wedge\Theta_0=\int_X\om\wedge\Theta_0 .
+\]
+This proves the first moment bound. We shall use only the pairing condition, which avoids having to construct a smooth global primitive for $H-\om$.
+\end{proof}
+
+The pairing in \eq{1.1} is the pairing between Aeppli and Bott--Chern cohomology in complementary bidegrees. See Schweitzer \cite{Sch}. For volume variations of smooth forms see Dinew and Popovici \cite[proof of Corollary~3.7]{DP1}. Our variational inequality imposes a cap and allows degenerate competitors.
+
+
+\begin{definition}[Positive root]\label{def:positive-root}
+For $H>0$ and $N>0$ put
+\[
+ mT=\log(N/\Delta),\quad \HH=\ee^T H,\quad
+ \det_\om\HH=N\ee^T,\qquad
+ \Cpl=\frac{\HH^m}{m!},\quad A=NH^{-1}.
+\]
+\end{definition}
+In a diagonal coframe one verifies the identity for $\Cpl$ component by component. This is the matrix form of Michelsohn's positive root construction \cite[pp.~279--280]{Mic}. In the smooth positive definite case, $\dd\Cpl=0$ implies that $\partial\HH$ is primitive with respect to $\HH$, i.e.,
+$\partial\HH\wedge\HH^{n-2}=0$. Section~\ref{sec:primitive} exploits this condition to control $\partial H$. We apply inversion and the positive root construction only to densities that are positive definite almost everywhere.
+
+\subsection{The two scalar laws}\label{sec:scalar-laws}
+Take $K$ large and put $J=\log K$. Fix a finite holomorphic atlas and a subordinate smooth partition of unity $\sum_j\psi_j=1$. Each $\psi_j$ is the square of a smooth real function compactly supported in the corresponding chart. By smoothness and compactness we may take the charts small and apply constant linear changes of coordinates so that the inverse flat metric $G_j$ in each chart satisfies $|G_j-I|\le\eps$ in an $\om$-unitary coframe. Set
+\[
+ q_j=G_j:H,\qquad
+ \tau=\exp\Big(\sum_j\psi_j\log(4+q_j)\Big)\asymp4+Q .
+\]
+Fix $\ba>2$, require $J\ge4\ba$, and put
+\[
+ p_*=1-\ba/J,\quad\beta=1-1/J,\quad
+ F_K(x)=x^{p_*}(1+x/K^{1/4})^{1/2-p_*}.
+\]
+Let $r>0$ be smooth with $\int_Xr\dV=1$. In both laws we set $N=N_1+N_2$.
+\begin{equation}
+\begin{array}{c|cc|l}
+\text{Law}&N_1&N_2&\text{Purpose}\\ \hline
+\mathrm I &0&r^m\Delta^{-(n-2)}&\text{volume bound}\\[2pt]
+ \mathrm{II}&F_K(\tau)^2/\Delta&\Delta^{-(n-2)}
+&\text{approximate closedness}
+\end{array}\eqn{1.2}
+\end{equation}
+Law~I links the determinant to the prescribed density $r$ and gives a volume bound for all bounded competitors. Law~II yields $N\gtrsim1+Q$ on the region retained by the cutoffs. Section~\ref{sec:geometry} needs this growth to convert weighted estimates into an unweighted $L^1$ bound for the exterior derivative of positive forms. The logarithmic slope of $F_K$ is
+\begin{equation}
+ a(x)=xF'_K(x)/F_K(x)=\tfrac12+(p_*-\tfrac12)/(1+x/K^{1/4}).
+ \eqn{1.3}
+\end{equation}
+Hence $\sqrt{x}\le F_K(x)\le x$ for $x\ge4$. On $4\le x\le K^{1/5}$ we also have
+$F_K(x)\ge 2^{-1/2}\ee^{-\ba/5}x$. With the coordinate matrix held fixed, $\partial_x\log\tau=O(1)$. Indeed, $\partial_x q_j=O(Q)$, and we may subtract $\log(4+Q)$ from each logarithm multiplying $\partial\psi_j$.
+
+For $H>0$ and a Hermitian increment $Z$, let $Y=H^{-1/2}ZH^{-1/2}$ and set
+\[
+ t_j=\frac{q_j}{4+q_j},\quad w=\sum_j\psi_jt_j,\quad
+ P'=\frac1w\sum_j\psi_jt_j\frac{H^{1/2}G_j H^{1/2}}{q_j}.
+\]
+Differentiating term by term gives $\mathrm D_H\log\tau[Z]=w\tr(P'Y)$. Moreover, $\tr P'=1$ and $P'\ge cH/Q$ by $G_j\asymp I$.
+
+The two laws, the choice of $\kappa$, the shifted traces and the two exponents enter the local construction here. The smooth critical point criteria cited above leave the existence of capped solutions, passage to weak limits and uniform bounds to be proved.
+
+
+\subsection{Organization of the proof}\label{sec:organization}
+Section~\ref{sec:variational} constructs the capped fields and two dual
+measures. Section~\ref{sec:regularization} proves the quantitative
+regularization estimate and extracts weak derivatives without assigning
+values of a bounded field on a singular measure. Section~\ref{sec:weighted}
+establishes the weighted first variation.
+Sections~\ref{sec:primitive} and \ref{sec:trace} combine the primitive
+identity with a trace estimate. Section~\ref{sec:geometry} applies the
+two laws separately: the first gives bounded mass, and the second gives
+a closed positive current with positive non-pluripolar mass.
+Appendix~\ref{app:crosswalk} identifies the original local-regularization
+labels in the automatic numbering of this version.
+
+\section{The capped variational inequality and two measure multipliers}
+\label{sec:variational}
+The results of this section provide a unique almost everywhere
+invertible capped field, a closed signed dual current, and uniform
+mass bounds for the two positive constraint multipliers.
+
+\subsection{Existence and uniqueness of an almost everywhere invertible field}
+Let $\trunc$ be the set of measurable real $(1,1)$-forms satisfying \eq{1.1} and the pointwise constraints $H\ge0$ and $\kappa(H)\le K$ almost everywhere. For $K>n+\sqrt n$ the form $\om$ is strictly feasible. Fix either law in \eq{1.2}.
+
+\begin{lemma}[Existence and uniqueness at fixed cap]\label{lem:vi-existence}
+There is a unique $H\in\trunc$ such that $H>0$ almost everywhere, $A=A(H)=N(H)H^{-1}\in L^1$, and
+\begin{equation}
+        \int_X A:(U-H)\dV\le0\qquad(U\in\trunc).
+        \eqn{2.1}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the nonzero summands $A_\ell=N_\ell H^{-1}$ use the parameters $\mu_1=1$, $\mu_2=n-2$, $a_1=a(\tau)w$ and $a_2=0$. With $Z,Y$ as in Section~\ref{sec:introduction}, put $L=\tr Y$ and $D_0=\tr(P'Y)$. Differentiating the inverse and the determinant gives
+\begin{equation}
+ -\mathrm D A_\ell(H)[Z]:Z
+    =N_\ell\bigl(|Y|^2+\mu_\ell L^2-2a_\ell D_0L\bigr).
+ \eqn{2.2}
+\end{equation}
+Since $|D_0|\le |Y|$ and $a_\ell\le1-1/J$, the map $-A$ is strictly monotone. The set $\trunc$ is bounded, norm closed and convex in the real Hilbert space $L^2$, hence weakly compact. For each uniformly positive definite $U\in\trunc$, first impose the inequality
+$\int_X A(U):(U-H)\dV\le0$. This defines a weakly closed half-space in the variable $H$.
+
+Suppose that some finite family of these half-spaces has empty intersection with $\trunc$. The vectors of left-hand sides, as $H$ varies over $\trunc$, form a compact convex set disjoint from the nonpositive orthant. Strict separation gives nonnegative weights $\theta_i$ summing to one such that the weighted sum is strictly positive for every $H\in\trunc$. With $H=\sum_i\theta_i U_i$, the terms involving $A(H)$ cancel. The sum therefore equals
+\[
+ \sum_i\theta_i\int_X(A(U_i)-A(H)):(U_i-H)\dV\le0,
+\]
+a contradiction. Weak compactness now gives an $H$ satisfying all the half-space constraints.
+
+Take $U_t=(1-t)H+t\om$ for $0<t<1/2$ and divide the corresponding inequality by $t$. In a unitary coframe,
+\[
+ A(U_t):(I-H)=\frac{N(U_t)}{1-t}\bigl(\tr U_t^{-1}-n\bigr).
+\]
+Wherever the expression is negative, $U_t>n^{-1}I$, so its negative part is bounded by a constant depending on $K$. Wherever $H$ is singular, the right-hand side tends to $+\infty$ as $t\downarrow0$. Fatou's lemma shows that $H>0$ almost everywhere and $N(H)(\tr H^{-1}-n)_+\in L^1$. On $\{\tr H^{-1}\ge2n\}$ this function dominates $\tr A/2$. Elsewhere $A$ is bounded. Hence $A,N\in L^1$.
+
+For a uniformly positive definite $U\in\trunc$, repeat the argument with $(1-t)H+tU$. After division by $t$ the integrand increases as $t\downarrow0$ by \eq{2.2}. Subtract its integrable value at $t=1/2$ and apply monotone convergence. For general $U\in\trunc$, first take a convex combination with $\om$ and then let the weight of $\om$ tend to zero. This gives \eq{2.1}. Testing each of two solutions against the other proves uniqueness by strict monotonicity.
+\end{proof}
+
+For the finite intersection argument and its extension to compact convex sets see Minty \cite[Theorems~2 and~3]{Minty}. The segment argument that moves the operator from the test field to the solution appears in Browder \cite[Lemma~1]{Browder} and in Minty's Lemma~1. Here the Fatou argument first establishes invertibility at the boundary of the feasible set. We cannot assume $A(H)\in L^2$ a priori.
+
+
+\subsection{A quantitative bound for the support deficit}
+In a unitary coframe, for $W\ge0$ set $\rho(W)=\max\{W:V\mid V\ge0,\ \kappa(V)\le1\}$. Testing with $V=I/(n+\sqrt n)$ gives $\rho(W)\ge\tr W/(n+\sqrt n)$. 
+
+\begin{proposition}[Quantitative support deficit]\label{prop:support-deficit}
+For each nonzero positive semidefinite matrix \(W\), the support
+maximizer \(U(W)\) is unique. For all feasible \(V\), it satisfies
+\eq{2.3}; the support function satisfies the first-order expansion
+\eq{2.4}. The constants depend only on the dimension.
+\end{proposition}
+\begin{proof}
+For $W\ne0$, let $\rho>0$ be the unique solution of $|(W-\rho I)_+|=\rho$, where the positive part is taken spectrally. Put
+$U=U(W)=(W-\rho I)_+/\kappa((W-\rho I)_+)$. The identities
+\[
+ W=\rho(I+U/|U|)-(\rho I-W)_+,\qquad
+ (\rho I-W)_+:U=0,
+\]
+imply $W:U=\rho$ and, for every feasible $V$,
+\[
+ \rho-W:V\ge\rho\bigl(1-\kappa(V)+|V|-U:V/|U|\bigr).
+\]
+If $V\ne0$, the last two terms in parentheses sum to
+$\tfrac12|V|\,\bigl|V/|V|-U/|U|\bigr|^2$.
+When $\kappa(V)\ge1/2$, the norm $|V|$ is bounded below and the map taking a unit positive semidefinite matrix to its $\kappa$-normalization is Lipschitz. Thus the angular term and $1-\kappa(V)$ together control $|U-V|^2$. If $\kappa(V)<1/2$, the first term alone suffices. Consequently $\rho=\rho(W)$, the maximizer is unique and
+\begin{equation}
+ \rho(W)-W:V\ge c|W|\bigl(1-\kappa(V)+|U(W)-V|^2\bigr).
+ \eqn{2.3}
+\end{equation}
+Adding the estimates for $W$ tested at $U(W')$ and $W'$ tested at $U(W)$ gives
+$(|W|+|W'|)|U(W)-U(W')|\le C|W-W'|$. Bounding the increment of the support function between the two corresponding linear forms yields
+\begin{equation}
+ \rho(W')=\rho(W)+U(W):(W'-W)+O(|W'-W|^2/|W|).
+ \eqn{2.4}
+\end{equation}
+No full-rank assumption on $W$ is needed.
+\end{proof}
+
+For a positive measure $\Pi=W\dd\sigma$ we use the convention $\int\rho(\Pi)=\int \rho_x(W)\dd\sigma$. Positive homogeneity makes this independent of the choice of dominating measure.
+
+\subsection{Separation and mass bounds}
+\begin{lemma}[Closed dual current and multiplier masses]\label{lem:dual-masses}
+There exist two positive $(m,m)$-currents of order zero, $\Lo$ and $\Up$, such that
+\begin{equation}
+ \calB=\Cpl+\Lo-\Up,\quad \dd\calB=0,\qquad
+ \int_X\om\wedge\calB+K\int_X\rho(\Up)\le n\int_X N\dV .
+ \eqn{2.5}
+\end{equation}
+The current $\calB$ may be signed. The lower and upper multipliers $\Lo,\Up$ correspond to the lower and upper constraints, respectively. For all sufficiently large $K$,
+\begin{equation}
+ \int_X (Q+N+\tr A)\dV+\|\Lo\|+K\|\Up\|\le C .
+ \eqn{2.6}
+\end{equation}
+The norm of a positive measure is its pairing with $\om$. For Law~I, $C$ may depend on $r$, but the first moment bound is independent of $r$.
+\end{lemma}
+
+\begin{proof}
+In the Banach space of continuous real $(1,1)$-forms with the supremum norm, let $\mathcal L$ be the subspace annihilating all smooth closed forms of complementary bidegree. Denote by $\mathcal Q$ the set of continuous forms satisfying just the pointwise lower and upper constraints. Set $F(V)=\int_X A:V\dV$ and $M_0=n\int_X N\dV$. By \eq{2.1} the open convex set
+$\{(V,b)\mid V\in\operatorname{int}\mathcal Q,\ b<F(V)\}$ is disjoint from $(\om+\mathcal L)\times\{M_0\}$. Separate the two sets with the open set on the lower side. The coefficient of $b$ is nonnegative and cannot vanish because $\om\in\operatorname{int}\mathcal Q$. After normalization, the separating functional has the form $b-\calB(V)$. By the measure representation theorem, $\calB$ is a matrix-valued measure annihilating $\mathcal L$. Testing with $(\dd\alpha)^{1,1}\in\mathcal L$ for every smooth real one-form $\alpha$ gives $\dd\calB=0$. The interior of $\mathcal Q$ is dense in $\mathcal Q$, so
+\[
+       \sup_{V\in\mathcal Q}(F-\calB)(V)
+                       \le M_0-\int_X\om\wedge\calB .
+\]
+Decompose the Hermitian polar of $F-\calB$ into its positive and negative parts and write $\Up,\Lo$ for the resulting measures. The two polar matrices have orthogonal ranges. By the formula for $U(W)$, the maximizing matrix for the positive part annihilates the negative part. Where the positive part vanishes, we use the zero matrix. Thus the pointwise supremum is given by the support function of the positive part multiplied by $K$. The supremum of the integral is therefore at most $K\int_X\rho(\Up)$.
+
+For the reverse inequality, use local unitary coframes, cutoffs and countable dense families of matrices to construct a countable family in $\mathcal Q$ that is dense in each feasible fiber and contains zero. For a finite subfamily choose a maximizer pointwise, breaking ties by index. Shrink the pieces of this measurable partition to disjoint compact subsets with arbitrarily small loss in the dominating measure. Continuous cutoffs with disjoint supports then realize the selection on these compact subsets. Taking an increasing sequence of finite subfamilies and applying monotone convergence proves the asserted equality of suprema and yields \eq{2.5}.
+
+Fix $\delta>0$. On $\{\tr H^{-1}\ge1/\delta\}$ we have $N\le\delta\tr A$. Elsewhere $H>\delta I$, whence
+$\Delta\ge\max(\delta^n,Q\delta^{n-1}/n)$. Since $F_K(\tau)\lesssim4+Q$, we obtain
+$N\le\delta\tr A+C_\delta(1+Q)$. Substitute this bound into \eq{2.5}. Its left-hand side is at least
+\[
+ \int_X\tr A\dV+\|\Lo\|+\left(\frac{K}{n+\sqrt n}-1\right)\|\Up\|.
+\]
+Choose $n\delta<1/2$ and then take $K$ sufficiently large. The first moment bound gives \eq{2.6}.
+\end{proof}
+
+For Hahn--Banach separation and Riesz--Markov--Kakutani representation see \cite[Theorem~1.6]{Brezis} and \cite[Theorem~6.19]{Rudin}. Apply the latter componentwise in local frames and use a partition of unity. For precedents involving separation of cones of forms and currents see Sullivan and Michelsohn \cite{Sull,Mic}. The signed closed current, the two multipliers and estimates \eq{2.3}--\eq{2.6} require the argument above.
+
+
+\section{Local regularization of closed currents and directed deficits}
+\label{sec:regularization}
+We prove an \(O(Kh^2)\) estimate that keeps the density, lower
+multiplier, and upper multiplier contributions separate. The resulting
+Gaussian estimates yield fixed-cap Sobolev regularity and localized
+closedness at strictly feasible points.
+
+\subsection{A two-point estimate uniform near rank one}
+\begin{proposition}[Noncommuting two-point estimate]\label{prop:two-point}
+For positive definite matrices \(H,U\) with traces bounded by \(K\),
+the monotonicity deficit \(\mass=(A(H)-A(U)):(U-H)\) controls the
+matrix product as in \eq{3.3}, at either endpoint. The constant is
+independent of the least eigenvalues and of \(K\).
+\end{proposition}
+\begin{proof}
+At a fixed point let $H,U$ be positive definite matrices with traces at most $K$. Put $Z=U-H$, $H_t=H+tZ$,
+$Y_t=H_t^{-1/2}ZH_t^{-1/2}$ and $P_t^0=H_t/\tr H_t$. Set $\mass=(A(H)-A(U)):Z$. Completing the square in \eq{2.2} and using $|\tr(P'Y)|^2\le\tr(P'Y^2)$ gives
+\begin{equation}
+ \mass\ge c\int_0^1N(H_t)\tr((I-P_t^0)Y_t^2)\dt .
+ \eqn{3.1}
+\end{equation}
+Indeed, applying the positive map $B\mapsto(\tr B)I-B$ to $P'\ge cP_t^0$ yields $I-P'\ge c(I-P_t^0)$. The bound in \eq{3.1} thus avoids a factor of $1/J$.
+
+Choose an orthonormal eigenbasis of $W=H^{-1/2}ZH^{-1/2}$, with eigenvalues $w_i$. In this basis set $s_i=H_{ii}$, $p_i=s_i/Q$, $\ell_0=1+\max_i|w_i|$ and $S=\sum_i(1-p_i)w_i^2$. The argument does not require simultaneous diagonalization of $H$ and $U$. The identity $H_t=H^{1/2}(I+tW)H^{1/2}$ and cyclicity of the trace give
+\[
+ \tr((I-P_t^0)Y_t^2)
+ =\sum_i\frac{\sum_{j\ne i}s_j(1+tw_j)}{\sum_j s_j(1+tw_j)}
+              \frac{w_i^2}{(1+tw_i)^2}.
+\]
+For $0\le t\le1/(2\ell_0)$ all $1+tw_i$ lie in $[1/2,3/2]$ and $N(H_t)\asymp N(H)$. It follows that $\mass\ge cN(H)S/\ell_0$.
+
+Put $B_*=H^{-1}/\tr H^{-1}$. In an eigenbasis of $H$, the inequalities
+$(\sum_{j\ne i}h_j)(\sum_{j\ne i}h_j^{-1})\ge1$ give $B_*\le I-H/Q$. Consequently
+\[
+ b_0=\frac{|ZH^{-1}|^2}{\tr H^{-1}}=\tr(B_*WHW)
+ \le Q\tr(B_*W^2)\le QS .
+\]
+Also $B_*\le I$ and $\sum_i s_i|w_i|\le\tr(H+U)\le2K$, so $b_0\le\tr(HW^2)\le2K\max_i|w_i|$. Choose $k$ with $|w_k|=\max_i|w_i|$. Then
+\begin{equation}
+\begin{aligned}
+ \ell_0 b_0&=b_0+p_k|w_k|b_0+(1-p_k)|w_k|b_0\\
+ &\le QS+s_k|w_k|S+2K(1-p_k)w_k^2\le5KS.
+\end{aligned}
+ \eqn{3.2}
+\end{equation}
+Combining these inequalities gives
+\begin{equation}
+                 |ZA(H)|^2\le CK\tr A(H)\,\mass .
+                 \eqn{3.3}
+\end{equation}
+The left-hand side is the squared norm of a matrix product. The estimate also holds after interchanging $H$ and $U$. If the traces are bounded by a fixed multiple of $K$, only the constant changes.
+\end{proof}
+
+\subsection{Two compactly supported radial kernels}
+\begin{lemma}[Compact radial kernels]\label{lem:radial-kernels}
+There are nonnegative compactly supported radial kernels \(k_h,w_h\)
+with \(\int k_h\,dx=1\) satisfying \eq{P1}. In particular,
+\(\|\nabla w_h\|_1=O(h)\), \(\|w_h\|_1=O(h^2)\), and
+\(\nabla w_h\) is odd.
+\end{lemma}
+\begin{proof}
+Write $d_0=2n$ for the real dimension. On a coordinate ball choose a smooth nonincreasing cutoff $\chi$ equal to one on $[0,1/2]$ and zero on $[1,\infty)$. Normalize
+$k_h(z)=c h^{-1}|z|^{1-d_0}\chi(|z|/h)$ to have unit mass with respect to $\dd x$. Denote the radial volume element by $b_{d_0}r^{d_0-1}\dd r$. Set $w_h=0$ for $r\ge h$ and prescribe, for $0<r<h$,
+\[
+ w'_h(r)=\frac{-4}{b_{d_0}r^{d_0-1}}
+             \int_r^h k_h(u)b_{d_0}u^{d_0-1}\dd u .
+\]
+The flux at the origin and the radial Laplace equation give
+\begin{equation}
+ \Box_0w_h=k_h-\delta_0,\qquad
+ |\nabla w_h|\le Ch k_h,\qquad |w_h|\le Ch^2 k_h .
+ \eqn{P1}
+\end{equation}
+Indeed, the tail integral is bounded by $C\chi(r/h)$, yielding the gradient bound. Integrating from $r$ to $h$ gives the last inequality. The gradient $\nabla w_h$ is integrable and odd. The integrable singularity of $k_h$ allows this same positive kernel to dominate the first-order errors.
+\end{proof}
+The radial volume constant here is the one for the coordinate measure
+\(dx=2^n\,d\lambda_{2n}\). All kernels and Dirac masses use this same
+normalization. Choose every convolution radius below the distance
+from the relevant cutoff support to the chart boundary. One may
+insert an auxiliary cutoff equal to one on that neighborhood before
+extension by zero; no closedness is asserted across a chart boundary.
+
+
+\begin{lemma}[Flat identity on closed currents]\label{lem:flat-identity}
+If \(D\) is a closed current of complementary bidegree on a coordinate
+chart, then \(dd^c\Lambda_0D=\Box_0D\) in the chart interior.
+\end{lemma}
+\begin{proof}
+Let $\iota_j,\bar\iota_j$ denote contractions by the coordinate vector fields and set $\Lambda_0=-\ii\sum_j\bar\iota_j\iota_j$. For a closed current $D$ of complementary bidegree, the flat K\"ahler commutation relations give $\ddc\Lambda_0D=\Box_0 D$. In fact,
+\[
+ [\bp,\Lambda_0]=-\ii\sum_k\iota_k\bar\partial_k,\qquad
+[\partial,\Lambda_0]=\ii\sum_k\bar\iota_k\partial_k,
+\]
+and $\partial D=\bp D=0$ gives the assertion. We use this identity only in the interior of a chart.
+\end{proof}
+
+\begin{proposition}[Closed \(L^1\) approximation]\label{prop:closed-l1}
+Every closed \(L^1\) form of complementary bidegree is a strong
+\(L^1\) limit of smooth closed forms of the same bidegree.
+Consequently the affine constraint \eq{1.1} holds for closed
+\(L^1\) test forms.
+\end{proposition}
+\begin{proof}
+We first extend the test class in \eq{1.1} to closed $L^1$ forms of complementary bidegree. Temporarily replace $k_h$ by a smooth radial probability kernel and define $w_h$ by the same radial formula. Then $\|w_h\|_1=O(h^2)$ and $\|\nabla w_h\|_1=O(h)$. For a smooth cutoff $\theta$ compactly supported in a chart, consider the operation
+\begin{equation}
+             D\longmapsto D+\ddc[\theta\Lambda_0(w_h*D)] .
+             \eqn{P2}
+\end{equation}
+Extend the expression in brackets by zero. The principal term is $(1-\theta)D+\theta(k_h*D)$. All terms involving derivatives of $\theta$ tend to zero in $L^1$. The operation preserves closedness and bidegree, smooths $D$ in the interior of $\{\theta=1\}$ and preserves smoothness wherever $D$ is already smooth, since the kernel is smooth off the origin. Cover $X$ by finitely many such interiors. At each successive step choose a radius sufficiently small for the current input to keep the sum of the $L^1$ errors arbitrarily small. The last output is a smooth closed approximation. Boundedness of $H-\om$ permits passage to the limit in \eq{1.1}.
+\end{proof}
+
+For the flat commutation relations see Akizuki and Nakano \cite{AK} and Demailly \cite[Ch.~VI, Lemma~6.3]{Dem}. The general method of smoothing closed currents goes back to de Rham \cite{dR}. Here the local construction must also preserve bidegree, localize the correction and give domination by a common kernel in \eq{P1}.
+
+
+\subsection{The exact pairing and commutator terms}
+Return to the singular kernel of \eq{P1}. Choose a partition of unity $\{\theta_j\}$ consisting of squares of smooth functions, independently of the partition defining $\tau$. For $h$ sufficiently small in all charts set
+\begin{equation}
+ \calB_h=\calB+\sum_j\ddc[\theta_j\Lambda_0(w_h*\calB)] .
+ \eqn{P3}
+\end{equation}
+\begin{lemma}[Exact affine pairing]\label{lem:exact-pairing}
+The current \(\mathcal B_h\) in \eq{P3} is a closed \(L^1\) form and
+satisfies \eq{P4}.
+\end{lemma}
+\begin{proof}
+On expanding the derivatives, the terms $-\sum_j\theta_j\calB$ cancel the original measure. The remaining principal term is $\sum_j\theta_j(k_h*\calB)$, and all terms lie in $L^1$. The approximation in \eq{P2} and $\ddc\om=0$ give
+\begin{equation}
+           \int_X H\wedge\calB_h
+           =\int_X\om\wedge\calB_h=\int_X\om\wedge\calB .
+           \eqn{P4}
+\end{equation}
+This pairing requires no values of $H$ on a singular set.
+\end{proof}
+
+\begin{lemma}[First-order commutator and its average]\label{lem:commutator}
+In one fixed chart, the first-order terms in the regularization act
+on a complementary matrix by \eq{P5}, and their \(x\)-average
+satisfies \eq{P6}. The second-order cutoff terms have total pairing
+bounded by \(CKh^2\|\mathcal B\|\).
+\end{lemma}
+\begin{proof}
+Suppress the chart index and put $D=w_h*\calB$. The first-order terms in the product rule are
+\[
+ \ii\partial\theta\wedge\bp\Lambda_0D-\ii\bp\theta\wedge\partial\Lambda_0D.
+\]
+Apply the commutation relations above. The operator $\dd z_i\wedge\iota_k$ acts by multiplication by $\delta_{ik}$ on the volume form and by left multiplication by $E_{ik}$ on a test matrix. Transferring the action across the trace pairing gives right multiplication by $\delta_{ik}I-E_{ik}$. The conjugate term gives left multiplication by its adjoint. Thus the first-order kernel acts on a complementary matrix $W$ by
+\begin{equation}
+ W\longmapsto L_h(x,y)W+WL_h(x,y)^*,\qquad
+ |L_h(x,y)|\le Ch|\nabla\theta(x)|k_h(x-y).
+ \eqn{P5}
+\end{equation}
+More explicitly, for $D'_{ik}=\partial_i\theta(x)\bar\partial_k w_h(x-y)$ we have
+$L_h=\overline{\tr D'}I-(D')^*$. Subtracting the first derivatives of $\theta$ at $y$ and using oddness yields
+\begin{equation}
+                     \Big|\int L_h(x,y)\dx\Big|\le Ch^2.
+                     \eqn{P6}
+\end{equation}
+Equivalently, integration by parts with \(y\) fixed gives the exact
+formula
+\[
+\int L_h(x,y)\,dx
+=w_h*\bigl[\operatorname{Hess}_{\CC}\theta-(\Box_0\theta)I\bigr](y),
+\]
+which proves the same bound using \(\|w_h\|_1=O(h^2)\).
+By \eq{P1} the pairing of the terms involving second derivatives of the partition is bounded by $CKh^2\|\calB\|$.
+\end{proof}
+
+\subsection{Errors from the matrix density}
+\begin{lemma}[Density comparison and commutator absorption]\label{lem:density-errors}
+With spatial coefficients frozen as indicated below, the two-point
+product estimates \eq{P7} and the scalar density comparison \eq{P8}
+hold uniformly at the cap. The density contribution to the exact
+pairing retains a positive fraction of the monotonicity deficit, with
+an error bounded by \(CKh^2\) times the endpoint \(L^1\) masses.
+\end{lemma}
+\begin{proof}
+Let $\ha_y(V)$ be the coordinate density evaluated at $V$ with all spatial coefficients frozen at $y$, and write $\ha_y=\ha_y(H_y)$. In what follows $U=H_x$, $V=H_y$, $Z=U-V$ and $k=k_h(x-y)$. Put
+$\mass_y=(\ha_y(V)-\ha_y(U)):Z\ge0$. By \eq{3.3} and uniform equivalence of the norms on the fixed charts,
+\begin{equation}
+ |Z\ha_y(V)|^2\le CK\tr\ha_y(V)\mass_y,\qquad
+ |Z\ha_y(U)|^2\le CK\tr\ha_y(U)\mass_y .
+ \eqn{P7}
+\end{equation}
+For $|x-y|\le h$, the densities at the two base points evaluated at the same matrix $U$ are both proportional to $U^{-1}$. The bounds of Section~\ref{sec:introduction} on logarithmic derivatives with the matrix held fixed imply
+\begin{equation}
+                     \ha_x(U)=(1+O(h))\ha_y(U).
+                     \eqn{P8}
+\end{equation}
+Subtract $n\int_X N\dV$ from the principal term for $\Cpl$. Since $k_h*\theta=\theta+O(h^2)$, up to a total error of order $h^2\int_X N\dV$, the contribution of each chart reduces to $\iint k\theta_x\ha_y(V):Z\dx\dy$. Averaging with the expression obtained by interchanging $x,y$ gives, after factoring out $k$,
+\[
+\begin{aligned}
+ &\tfrac14(\theta_x+\theta_y)\mass_y
++\tfrac14(\theta_x-\theta_y)(\ha_y(V)+\ha_y(U)):Z\\
+&\qquad+\tfrac12\theta_y(\ha_y(U)-\ha_x(U)):Z.
+\end{aligned}
+\]
+Because $|\theta_x-\theta_y|\le Ch\sqrt{\theta_x+\theta_y}$, estimates \eq{P7} and \eq{P8} together with Young's inequality bound the sum of the absolute values of the last two terms by
+\[
+   \delta(\theta_x+\theta_y)\mass_y+
+        C_\delta Kh^2(\tr\ha_x+\tr\ha_y).
+\]
+To pair \eq{P5} with $U$, first subtract $V$. The contribution of $V$ is $O(h^2)\int_X N\dV$ by $V\ha_y(V)=\hn_y I$ and \eq{P6}. The remaining terms are bounded by
+$Chk\sqrt{\theta_x}|Z\ha_y(V)|$, to which the preceding estimate applies. Choosing $\delta$ small leaves a fixed positive fraction of the principal term.
+\end{proof}
+
+\subsection{Separate estimates for the two multipliers}
+In coordinates write a positive measure as $W\dd\sigma$ with $\tr W=1$. Write $\rho_x(W)$ for the support function of $\{V\ge0\mid\kappa_x(V)\le1\}$ and $U_x(W)$ for the maximizer. Smooth dependence of local frames on $x$, together with \eq{2.3} and \eq{2.4}, shows that $U_x(W)$ is uniformly Lipschitz in $x$ and $\rho_x(W)$ has a first-order expansion with a uniform quadratic remainder.
+
+
+\begin{theorem}[Quantitative localized deficit]\label{thm:quantitative-deficit}
+Let \(H\) be the capped solution of Lemma~\ref{lem:vi-existence} for
+either law, and let \(\mathcal B,\Pi_{\rm lo},\Pi_{\rm up}\) be the
+currents of Lemma~\ref{lem:dual-masses}. Fix a finite chart system
+with interior support margins and a square partition \(\{\theta_j\}\).
+Use the kernels of Lemma~\ref{lem:radial-kernels}, and in each chart set
+\[
+\mathfrak g(x,y)=K\rho_x(W_y)-W_y:H_x,\qquad
+d\Pi_{\rm up}=W_y\,d\sigma_{\rm up}(y),\quad\operatorname{tr}W_y=1.
+\]
+Define the nonnegative slack
+\[
+ s_K=n\int_X N\dV-\int_X\om\wedge\calB-K\int_X\rho(\Up)\ge0 .
+\]
+There are \(c,C,h_0>0\), independent of \(K\) and \(h\), such that
+for every sufficiently large \(K\) and \(0<h<h_0\),
+\begin{equation}
+\begin{aligned}
+ s_K+c\sum_j\bigg[&
+ \iint k(\theta_x+\theta_y)\mass_y\dx\dy
+ +\iint k\theta_x H_x:\dd\Lo(y)\dx\\
+ &+\iint k\theta_x\mathfrak g(x,y)\dx\,\dd\sigma_{\rm up}(y)\bigg]
+ \le CK h^2 .
+\end{aligned}\eqn{P9}
+\end{equation}
+Each summand is interpreted in its own chart, with
+\(\mass_y=(\widehat A_y(H_y)-\widehat A_y(H_x)):(H_x-H_y)\).
+For Law I the constants may depend on the fixed smooth positive
+density \(r\). In particular \(s_K=0\) for each fixed \(K\).
+\end{theorem}
+\begin{proof}
+For $\Lo$, the principal term is $\theta_x k\,H_x:W_y$. Since $|H_xW_y|^2\le CK(H_x:W_y)$, the absolute value of the first-order term is at most half the principal term plus $CKh^2 k$.
+
+For $\Up$, combine the negative principal term with $K\int_X\rho(\Up)$. Evenness of the kernel gives
+$\int k\theta_x\rho_x(W_y)\dx=\theta_y\rho_y(W_y)+O(h^2)$. Up to this error multiplied by $K$, the combined term has nonnegative integrand
+\[
+   \theta_x k\,\mathfrak g(x,y),\qquad
+   \mathfrak g(x,y)=K\rho_x(W_y)-W_y:H_x .
+\]
+In pairing the first-order term, subtract $K U_y(W_y)$. Its contribution is controlled by \eq{P6}. For the remainder, \eq{2.3} and the Lipschitz bound on the maximizer give
+\[
+ |H_x-KU_y(W_y)|\le C\sqrt{K\mathfrak g(x,y)}+CKh .
+\]
+Thus the absolute value of the remaining term is bounded by half the principal term plus $CKh^2 k$. Integrate these error bounds with respect to $\dd x\,\dd\sigma(y)$ for each multiplier. 
+By \eq{P4},
+\[
+ s_K+\int_X H\wedge\calB_h-n\int_X N\dV+K\int_X\rho(\Up)=0.
+\]
+Summing over all charts and using \eq{2.6} gives \eq{P9}.
+
+Letting $h\downarrow0$ gives $s_K=0$ for fixed $K$.
+\end{proof}
+
+\begin{remark}[Second-order commutator control]
+Using only the total mass of the measures in the first-order commutator would generally give an error of order $Kh$. The difference quotient estimates below require the second-order bound in \eq{P9}.
+\end{remark}
+
+
+
+\subsection{Gaussian estimates, weak derivatives, and localized closedness}
+\label{sec:local-regularity}
+Write \(W_\ell=(\det H)^{-\mu_\ell}\) for the determinant of the
+coordinate matrix. The active coefficients are
+\[
+\widehat N=\sum_\ell c_\ell W_\ell,\qquad
+(c_1,c_2)=
+\begin{cases}
+(0,(r\det g)^m),&\mathrm I,\\
+((\det g)^2F_K(\tau)^2,(\det g)^m),&\mathrm{II}.
+\end{cases}
+\]
+Terms that vanish identically are omitted. At a fixed cap all active
+coefficients have positive lower bounds and finite upper bounds.
+Even when \(n=3\), the two summands are kept separate.
+
+\begin{definition}[Directed frozen deficit]\label{def:directed-deficit}
+Freeze each \(c_\ell\) at \(x\), including its dependence on \(H\).
+For \(Z_{xy}=H_x^{-1/2}H_yH_x^{-1/2}\), set
+\begin{equation}
+D(x,y)=\sum_\ell c_{\ell,x}W_{\ell,x}
+\left(\tr Z_{xy}+\frac{(\det Z_{xy})^{-\mu_\ell}}{\mu_\ell}
+-n-\frac1{\mu_\ell}\right).
+\eqn{3.7}
+\end{equation}
+Thus \(D(x,y)\) is the Bregman divergence of
+\(\Phi_x(V)=\sum_\ell c_{\ell,x}(\det V)^{-\mu_\ell}/\mu_\ell\)
+at \(H_y\), with base point \(H_x\).
+\end{definition}
+
+The convention follows Bregman \cite[(1.4)]{Breg}. The function
+\(\Phi_x\) is convex, so \(D(x,y)\ge0\). Reversing \(x,y\) changes
+both the base point and the frozen coefficients.
+Let \(G_t(z)=c_nt^{-n}e^{-|z|^2/t}\) be the heat kernel of
+\(\Box_0\), normalized relative to \(dx\).
+
+\begin{theorem}[Gaussian bounds and fixed-cap regularity]
+\label{thm:local-regularity}
+Under the hypotheses of Theorem~\ref{thm:quantitative-deficit}, the
+following estimates hold on nested relatively compact subcharts:
+\begin{equation}
+\begin{aligned}
+&\iint G_t(x-y)D(x,y)\,dx\,dy\le C_Kt,\\
+&\iint G_t(x-y)H_y:d\Pi_{\rm lo}(x)\,dy\le CKt,\\
+&\iint G_t(x-y)\mathfrak g(y,x)\,d\sigma_{\rm up}(x)\,dy\le CKt.
+\end{aligned}
+\eqn{3.8}
+\end{equation}
+The lower multiplier is singular with respect to smooth volume.
+Writing \(Y_i=H^{-1/2}(\partial_iH)H^{-1/2}\) and
+\(|Y|^2=\sum_i|Y_i|^2\), one has
+\begin{equation}
+H,\sqrt{W_\ell}\in W^{1,2}_{\loc},\qquad
+\int\widehat N|Y|^2\,dx<\infty.
+\eqn{3.9}
+\end{equation}
+At almost every point where \(H_x>0\) and \(\kappa_x(H_x)<K\),
+the localized weak derivatives satisfy
+\begin{equation}
+d\Theta_A=0,\qquad
+d\widehat H\wedge P_{\widehat H}=0,\qquad
+P_{\widehat H}=\frac{\widehat H^{n-2}}{(n-2)!}.
+\eqn{3.10}
+\end{equation}
+Localized derivatives mean derivatives of smooth matrix functions
+first truncated to a compact subset of the positive cone, evaluated
+where the truncation agrees locally with the original function.
+The constants in the first estimate and in the regularity bounds
+may depend on \(K\); no global distributional closedness of
+\(\Theta_A\) is asserted.
+\end{theorem}
+
+\begin{proof}
+\emph{Comparison with the monotonicity deficit.}
+For \(\phi_\ell(V)=(\det V)^{-\mu_\ell}/\mu_\ell\), direct
+differentiation gives
+\[
+D^2\phi_\ell(H)[Z,Z]
+=W_\ell(H)\bigl(|H^{-1/2}ZH^{-1/2}|^2+
+\mu_\ell|\tr(H^{-1}Z)|^2\bigr).
+\]
+At fixed cap, \eq{2.2} retains \(1/J\) times this positive
+quadratic form for each active summand. Along the segment between
+the endpoint matrices, the coefficient is bounded below by a
+positive constant depending on \(K\) times either frozen endpoint
+coefficient. Integrating with the Taylor weights \(1-s\) and \(s\)
+therefore gives
+\[
+D(x,y)+D(y,x)\le C_K\mass_y.
+\]
+
+\emph{Gaussian conversion.}
+Choose a smaller ball and an intermediate ball on which a
+regularizing partition member has a positive lower bound. For
+\(h=2r\), the kernel satisfies \(k_h(z)\ge cr^{-2n}\) on
+\(|z|\le r\). Theorem~\ref{thm:quantitative-deficit} gives ball
+integrals, without kernels, bounded respectively by
+\(C_Kr^{2n+2}\), \(CKr^{2n+2}\), and \(CKr^{2n+2}\).
+Summing over shells of radii \(2^j\sqrt t\) proves \eq{3.8}, since
+\(\sum_{j\ge0}2^{j(2n+2)}e^{-c4^j}<\infty\).
+The same argument permits the two nested domains to be interchanged
+near the diagonal.
+
+For completeness, the far-diagonal integrability follows from
+\[
+0\le D(x,y)\le CK\tr\widehat A_x+C_K\sum_\ell W_{\ell,y}.
+\]
+Here \(W_\ell\in L^1\) because the active \(c_\ell\) have positive
+lower bounds and \(\widehat N\in L^1\). The multiplier tails are
+bounded using \(H\le CKI\), \(\|\Pi_{\rm lo}\|\le C\), and
+\(K\|\Pi_{\rm up}\|\le C\). Gaussian decay converts these
+integrable tails into the same stated bounds.
+
+\emph{Singularity of the lower multiplier.}
+Write its absolutely continuous part as \(M_0(x)\,dx\), with
+\(M_0\ge0\). The second estimate of \eq{3.8} and Fatou's lemma
+give \(\int H_x:M_0(x)\,dx=0\), because \(G_t*H\to H\) at
+Lebesgue points. Since \(H_x>0\) almost everywhere, \(M_0=0\).
+The pointwise limit is used only against the absolutely continuous
+part; the singular measure is paired only with smooth convolutions.
+
+\emph{Sobolev regularity and weighted energy.}
+Adding the two directed deficits controls, for each active power,
+the integral of its Hessian over the endpoint segment. At fixed
+cap \(H\le CKI\) and \(W_\ell\ge c_K>0\), so it controls
+\(|H_y-H_x|^2\). Also
+\[
+\frac d{ds}\sqrt{W_\ell(H_s)}
+=-\frac{\mu_\ell}{2}\sqrt{W_\ell(H_s)}\tr Y_s,
+\]
+and Cauchy--Schwarz controls the squared increment of
+\(\sqrt{W_\ell}\) by that same Hessian integral.
+Thus each of these functions has a Gaussian squared-increment
+integral bounded by \(C_Kt\).
+
+Multiply by a smooth cutoff on a larger chart and extend by zero.
+The cutoff increments add \(O(t)\|u\|_2^2\), while the separated
+tails are negligible. Subtracting the central value in
+\(\nabla G_t*u\) and using
+\(\int|\nabla G_t|^2/G_t=O(t^{-1})\) gives a uniform local
+\(L^2\) bound for the gradients of the mollifications.
+Weak compactness proves the Sobolev assertions in \eq{3.9};
+this is the ordinary difference-quotient mechanism
+\cite[Theorem~2]{BBM}\cite[Chapter~9]{Brezis}.
+
+Localized Sobolev difference quotients converge strongly in
+\(L^2(dx\,G_1(z)\,dz)\). Along an almost everywhere convergent
+subsequence, put \(y=x+\sqrt t\,z\) in \eq{3.7}. Taylor's
+formula and Fatou's lemma give local integrability of
+\[
+\sum_\ell c_\ell W_\ell\sum_i
+\bigl(|Y_i|^2+\mu_\ell|\tr Y_i|^2\bigr).
+\]
+The real Gaussian variance \(1/2\) and the Taylor factor \(1/2\)
+give exactly the complex derivative norms in this expression.
+In particular the final bound in \eq{3.9} follows.
+
+\emph{Localized closedness.}
+Choose a representative at Lebesgue points. At a strictly feasible
+point \(x\), define
+\[
+I_h(x)=h^{-2n}\left[
+\int_{B_h(x)}D(y,x)\,dy+
+H_x:\Pi_{\rm lo}(B_h(x))+
+\int_{B_h(x)}\mathfrak g(x,y)\,d\sigma_{\rm up}(y)\right].
+\]
+The reversed versions of \eq{3.8} give
+\(\int I_h\,dx\le C_Kh^2\). Therefore
+\(\sum_{j\gg1}2^jI_{2^{-j}}(x)<\infty\) almost everywhere,
+and \(I_h(x)/h\to0\) along dyadic scales.
+Positivity of \(H_x\) controls the normalized lower-multiplier
+mass. The support-function inequality
+\[
+\mathfrak g(x,y)\ge
+\bigl(K-\kappa_x(H_x)\bigr)\rho_x(W_y)
+\]
+controls the normalized upper-multiplier mass. Since
+\(\tr W_y=1\), \(\rho_x(W_y)\ge c>0\) on the fixed chart.
+Both normalized masses are consequently at most \(C_xI_h(x)\).
+
+Choose countably many smooth scalar spectral cutoffs
+\(0\le\chi_l\le1\), equal to one for
+\(l^{-1}I\le H\le CKI\), vanishing for least eigenvalue below
+\((2l)^{-1}\), and supported in a bounded positive spectral range.
+Put \(\widehat A^{(l)}=\chi_l(H)\widehat A\). The upper cutoff
+is identically one on the actual capped range. Thus wherever
+the density is modified, \(\tr H_y^{-1}>l\).
+The reversed deficit has the lower bound
+\[
+D(y,x)\ge\lambda_{\min}(H_x)\tr\widehat A_y-(n+1)\widehat N_y.
+\]
+Choose \(l>2(n+1)/\lambda_{\min}(H_x)\), also large enough that
+\(\chi_l\) is identically one near \(H_x\). Since
+\(\tr\widehat A_y=\widehat N_y\tr H_y^{-1}\), it follows that
+\[
+|\widehat A_y-\widehat A_y^{(l)}|\le C_{K,x}D(y,x).
+\]
+This is the reason the fixed positive definite matrix must occur
+in the second argument of \(D(y,x)\).
+
+Each truncated density is in \(W^{1,2}_{\loc}\) by the full
+Sobolev chain rule, including the spatial dependence of its
+coefficients. For a compactly supported smooth probability
+mollifier \(\rho_h\), closedness of \(\mathcal B\) gives
+\(d(\rho_h*\mathcal B)=0\) in the chart interior. Its difference
+from the derivative of the truncated density is bounded by
+\(C_{K,x}I_h(x)/h\), using
+\(\|\nabla\rho_h\|_\infty\le Ch^{-2n-1}\).
+Before choosing \(l=l(x)\), remove the null sets of
+non-Lebesgue points of the derivatives of all integer-indexed
+truncations and the exceptional sets for each of their Sobolev
+chain rules. At every remaining point the mollified derivatives
+converge to their weak derivatives. The dyadic bound therefore
+gives \(d\Theta_A=0\) in the stated localized sense.
+Finally the smooth positive-root identity
+\(\Theta_A=\widehat H^{n-1}/(n-1)!\), applied on the same
+compact spectral range, gives
+\(d\widehat H\wedge P_{\widehat H}=0\).
+\end{proof}
+
+\section{Weighted first variation and singular terms}\label{sec:weighted}
+The fixed-cap regularity established above permits a weighted
+variation argument. Its main point is to combine a negative square
+with the directed deficit before passing to the limit.
+
+
+\subsection{The integral inequality}
+In each flat chart fixed in Section~\ref{sec:introduction}, suppress the chart index and write
+$\psi=\psi_j$. Set
+\[
+ \begin{gathered}
+ q=\tr H,\qquad p_i=\sum_k\partial_k H_{i\bar k},\qquad
+ L_i=\tr Y_i,\\
+ f(q)=(4+q)^{-\beta},\qquad
+ \varrho(q)=-f'(q)=\frac{\beta f(q)}{4+q},\\
+ \mathcal E=\sum_\ell c_\ell W_\ell(|Y|^2+\mu_\ell |L|^2).
+ \end{gathered}
+\]
+Thus $q$ is the flat trace in the chart, whereas $Q$ always denotes the
+$\om$-trace. Since $q\le CK$ and $J=\log K$, we have
+\[
+ q\varrho\le f,\qquad qf\lesssim1,\qquad
+ f^2/\varrho=(4+q)^{1/J}/\beta\lesssim1.
+\]
+We use the flat metric for the matrix norms of $Y_i$ and for covector
+norms without a subscript.
+
+\begin{proposition}[Weighted first variation]\label{prop:weighted-variation}
+For the atlas and partition of unity of Section~\ref{sec:introduction}, there is a constant
+$C$ independent of $K$ such that
+\begin{equation}
+\begin{aligned}
+ \sum_j\int\bigg[&
+   \psi f\mathcal E+\psi\varrho\big(|p-\partial q|_{\ha}^2-|p|_{\ha}^2\big)
+       +2f(\partial\psi,p-\partial q)_{\ha}\\
+ &+\sum_\ell\frac{1}{\mu_\ell}
+       (\partial(\psi f c_\ell),\partial W_\ell)_I\bigg]\dx\le C .
+\end{aligned}\eqn{4.1}
+\end{equation}
+Here $\partial c_\ell$ includes the derivatives of $H$ through the
+dependence of $c_\ell$ on $H$. The positive square is integrable with
+the indicated weight.
+\end{proposition}
+
+For the preparatory lemmas we fix $K$. The sign of the negative square obstructs a direct
+passage to weak limits in the individual terms. We shall combine that
+square with a directed deficit before taking the limit.
+
+\subsection{A pair of approximate identities}
+Fix an integer $b>n+20$. For $a=0,1,2$ put
+\[
+ \begin{gathered}
+ \dd\mu(s)=\frac{b^{b+1}}{\Gamma(b+1)}s^{-b-2}\ee^{-b/s}\dd s,\\
+ K_{a,t}=\int_0^\infty s^aG_{st}\dd\mu(s),\qquad
+ P_t=K_{0,t},\qquad L_t=K_{1,t}.
+ \end{gathered}
+\]
+The substitution $v=b/s$ gives $\int\dd\mu=\int s\dd\mu=1$ and
+\[
+ K_{a,t}(z)=
+ \frac{c_n t^{-n} b^{b+1}\Gamma(n+b+1-a)}
+      {\Gamma(b+1)(b+|z|^2/t)^{n+b+1-a}} .
+\]
+A dot denotes $\partial_t$. 
+
+\begin{lemma}[Coupled approximate identities]\label{lem:coupled-kernels}
+The kernels just defined satisfy
+\begin{equation}
+\begin{gathered}
+ \dot P_t=\Box_0 L_t,\qquad \dot L_t=\Box_0 K_{2,t},\qquad
+ \partial_j L_t=-\bar z_j P_t/t,\\
+ \bar\partial_i\partial_j K_{2,t}
+ =z_i\bar z_jP_t/t^2-\delta_{ij}L_t/t,\\
+ P_t\le CL_t,\qquad |t\dot K_{a,t}|\le CK_{a,t},\qquad
+ \sqrt t|\nabla L_t|\le CL_t .
+\end{gathered}\eqn{4.2}
+\end{equation}
+The three estimates in \eq{3.8} remain valid with \(P_t\) or \(L_t\)
+in place of \(G_t\), with the same indicated dependence on \(K\).
+\end{lemma}
+\begin{proof}
+Direct differentiation under the Gaussian mixture proves the
+identities. The explicit polynomial formula gives the pointwise
+kernel bounds. Both \(P_t\) and \(L_t\) have mass one, and the
+real second moment of \(P_t\) is \(tI/2\).
+
+Integrating \eq{3.8} in $s$ and using the finite second moment of $\mu$
+gives all three bounds with $P_t$ or $L_t$ in place of $G_t$. For
+$st$ larger than a fixed small time $t_0$, use the mass bounds and
+$1\le st/t_0$.
+\end{proof}
+
+Extend $H$ to the whole coordinate space by taking a convex combination
+of $H$ and $I$ with a smooth cutoff equal to one on an intermediate
+chart. Concavity of $\log\det$ bounds each extended $W_\ell$ by the
+larger of its original value and one. On the support of $\psi$, the
+explicit decay of the kernels makes the contribution from distances
+bounded away from zero $o_K(t^2)$ for the convolutions of the fields,
+their spatial derivatives of order at most two, and their first time
+derivatives. We allow these errors when using $\ddc H=0$ under
+convolution.
+
+Let \(U=L_t*H\), \(u=L_t*q\),
+\(v_i=\sum_j\partial_jU_{i\bar j}\), and
+\(\zeta=\overline{x-y}\).
+
+\begin{lemma}[Pluriclosed convolution identity and matrix Cauchy--Schwarz]
+\label{lem:convolution-quadratic}
+The convolutions satisfy
+\begin{equation}
+ \begin{gathered}
+ B_t(x)=\frac{1}{t^2}\int P_t(x-y)\zeta^*H_y\zeta\dy
+           =\dot u+u/t+o_K(t),\\
+ 0\le B_t(x)\le CK/t .
+ \end{gathered}\eqn{4.3}
+\end{equation}
+For \(A'\ge0\) and \(|\gamma(x,y)|\le1\),
+\begin{equation}
+ \left|\frac1t\int P_t(x-y)\gamma(x,y)H_y\zeta\dy\right|_{A'}^2
+ \le B_t(x)\int P_t(x-y)|\gamma(x,y)|^2(A':H_y)\dy .
+ \eqn{4.4}
+\end{equation}
+The coefficient of \(u/t\) in \eq{4.3} and the leading constant in
+\eq{4.4} are both exactly one.
+\end{lemma}
+\begin{proof}
+Contracting \(dd^cH=0\) twice gives
+\(\sum_{i,j}\bar\partial_i\partial_jH_{i\bar j}=\Box_0q\).
+Convolve with \(K_{2,t}\) and use the second spatial derivative
+identity in \eq{4.2}. This gives \eq{4.3}, including the
+localization error described above. Positivity and \(H\le CKI\)
+give \(0\le B_t\le CK/t\).
+For the second assertion,
+\[
+|H_y\zeta|_{A'}^2\le(A':H_y)\zeta^*H_y\zeta,
+\]
+because the largest eigenvalue of
+\(H_y^{1/2}A'H_y^{1/2}\) is at most its trace.
+Vector-valued Cauchy--Schwarz under the probability measure
+\(P_t(x-y)\,dy\) proves \eq{4.4}.
+\end{proof}
+
+\subsection{Differentiating the integrated deficit}
+Write $\mathfrak A=\ha\,\dd x+\Lo=\calB+\Up$, identifying the
+complementary currents with their local matrix measures. Define
+\[
+ \begin{gathered}
+ D_t^a(x)=\int P_t(x-y)D(x,y)\dy,\qquad
+ \dd D_t=D_t^a\dd x+(P_t*H):\dd\Lo,\\
+ \mathcal F(t)=\sum_j\int\psi f(u)\dd D_t .
+ \end{gathered}
+\]
+\begin{lemma}[Integrated deficit and time variation]\label{lem:time-variation}
+The functional \(\mathcal F\) is nonnegative, satisfies
+\(\mathcal F(t)\le C_Kt\), and has a sequence of times satisfying
+\eq{4.5}. Its derivative is given by \eq{4.6}, and integration
+against the closed dual current yields \eq{4.7}.
+\end{lemma}
+\begin{proof}
+By \eq{3.8}, $0\le\mathcal F(t)\le C_Kt$. The bounds on kernel
+derivatives justify differentiation for every $t>0$. Along a sequence
+of times decreasing to zero,
+\begin{equation}
+               \mathcal F'(t)\ge\mathcal F(t)/t-o(1).
+               \eqn{4.5}
+\end{equation}
+Indeed, failure of this assertion would give
+$(\mathcal F/t)'\le-c/t$ near zero for some $c>0$, contradicting the
+boundedness of the quotient upon integration. We choose the sequence
+after summing over all charts.
+
+For the moment write $\varrho=\varrho(u)$ and
+$\Phi(u)=\int_0^u f(s)\dd s$. By \eq{3.7}, the contribution of a
+single chart to $\mathcal F'(t)$ is
+\begin{equation}
+ \begin{aligned}
+ &-\int\psi\varrho\dot u\,\dd D_t
+       +\int\psi f(u)\Box_0 U:\dd\mathfrak A\\
+ &\hspace{15mm}+\sum_\ell\frac1{\mu_\ell}
+              \int\psi f(u)c_\ell\Box_0(L_t*W_\ell)\dx .
+ \end{aligned}\eqn{4.6}
+\end{equation}
+A single contraction of the pluriclosed equation gives
+\[
+ \Box_0 U_{i\bar j}=\bar\partial_jv_i+\partial_i\bar v_j
+            -\partial_i\bar\partial_j u+o_K(t).
+\]
+Write $\mathfrak A=\calB+\Up$ in the middle term of \eq{4.6}.
+Both coordinate divergences of $\calB$ vanish. Integrating by parts
+against this current gives
+\begin{equation}
+\begin{aligned}
+ \int\psi f(u)\Box_0 U:\dd\mathfrak A
+ ={}&\int\psi\varrho\bigl(|v|_{\mathfrak A}^2
+                        -|v-\partial u|_{\mathfrak A}^2\bigr)\\
+ &-2\int f(u)(\partial\psi,v-\partial u)_{\mathfrak A}\\
+ &+\int\Phi(u)\ddc\psi\wedge\calB+\mathcal R_t+o_K(1).
+\end{aligned}\eqn{4.7}
+\end{equation}
+A measure subscript denotes contraction with its polar matrix followed
+by integration against the trace measure in the positive case, with
+linear extension to signed measures. The difference of squares comes
+from $2(\partial u,v)-|\partial u|^2$. The remaining term
+$-f(u)(\partial\psi,\partial u)_{\calB}$ yields the integral involving
+$\Phi$. The remainder is
+\[
+ \begin{aligned}
+ \mathcal R_t={}&\int\psi f(u)\Box_0 U:\dd\Up
+ -\int\psi\varrho\big(|v|_{\Up}^2-|v-\partial u|_{\Up}^2\big)\\
+ &+2\int f(u)(\partial\psi,v-\partial u)_{\Up}.
+ \end{aligned}
+\]
+
+\end{proof}
+
+\subsection{A uniform bound for the upper multiplier terms}
+\begin{lemma}[Uniform multiplier and partition remainders]
+\label{lem:uniform-remainders}
+The remainder in \eq{4.7} satisfies
+\(\lvert\mathcal R_t\rvert\le C+o_K(1)\). The sum over charts of
+the terms involving \(\Phi(u)\,dd^c\psi\wedge\mathcal B\) is
+also bounded by \(C+o_K(1)\), with \(C\) independent of \(K\).
+\end{lemma}
+\begin{proof}
+
+Write $\Up=W\dd\sigma$ with $\tr W=1$. On a smaller chart we have
+\begin{equation}
+        \int|\nabla U|^2\dd\sigma\le CK^2,\qquad
+        \int|W:\Box_0 U|\dd\sigma\le CK .
+        \eqn{4.8}
+\end{equation}
+Here and below we allow errors tending to zero at fixed $K$.
+In fact, \eq{2.3}, the Lipschitz dependence of the maximizer on the
+base point and \eq{3.8} give
+\[
+ \iint L_t(x-y)|H_y-KU_x(W_x)|^2\dy\,\dd\sigma(x)\le CK^2t .
+\]
+For the first bound in \eq{4.8}, subtract the constant matrix
+$KU_x(W_x)$ inside the convolution with the differentiated kernel
+and apply \eq{4.2} and Cauchy--Schwarz. For the second, use
+$\Box_0 U=\dot P_t*H$ and subtract $K\rho_y(W_x)$ from $W_x:H_y$.
+The gap is controlled by $|t\dot P_t|\le CP_t$ and \eq{3.8}.
+The constant and linear terms in the expansion of the support
+function integrate to zero by the zero mass and evenness of
+$\dot P_t$. Its absolute second moment controls the quadratic
+remainder.
+
+On $\{u\ge c_1K\}$ we have $f\lesssim1/K$ and
+$\varrho\lesssim1/K^2$, so \eq{4.8} gives the desired bound.
+On $\{u<c_1K\}$, Markov's inequality and the tail estimate show
+that at least half the $L_t$-mass lies at points of the intermediate
+chart with $q_y\le3c_1K$. For a sufficiently small fixed $c_1>0$,
+these points satisfy $\mathfrak g(y,x)\ge cK$. By \eq{3.8},
+$\sigma\{u<c_1K\}\le Ct$. Moreover, \eq{4.2} gives
+$|\nabla U|\le Cu/\sqrt t$ and $|\Box_0 U|\le Cu/t$. Since $fu$ and
+$\varrho u^2$ are bounded, we obtain $|\mathcal R_t|\le C+o_K(1)$.
+
+The terms involving $\Phi$ in \eq{4.7} must be estimated together.
+On overlapping supports the two smoothed traces at a common time
+are comparable up to additive errors $o_K(t)$. Indeed, local
+distances, volume densities and traces are comparable on the
+overlap, and the explicit polynomial formula for the kernels gives
+the same comparison for the near parts of the convolutions.
+Since $uf(u)\le C$, the corresponding values of $\Phi(u)$ differ
+by a uniformly bounded amount. At each point select one contributing
+chart measurably and subtract its value of $\Phi(u)$ from every term.
+The identity $\sum_j\ddc\psi_j=0$ and the mass bound \eq{2.6} then
+give the uniform estimate for the sum.
+
+
+\end{proof}
+
+\subsection{Strong convergence in the scalar pairing}
+
+Fix one summand, abbreviate $w_\ell=\sqrt{W_\ell}$ by $w$, and put
+$b_t=\psi f(u)c_\ell$ and $b_*=\psi f(q)c_\ell$. 
+
+\begin{lemma}[Strong scalar pairing]\label{lem:scalar-pairing}
+With the functions \(b_t,b_*\) just defined,
+\begin{equation}
+ \int b_t\Box_0(L_t*W_\ell)\dx
+         \longrightarrow-\int(\partial b_*,\partial W_\ell)_I\dx .
+ \eqn{4.9}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Localize $w,q,c_\ell$ by smooth cutoffs on a slightly larger chart,
+using the square of the localized $w$ for $W_\ell$. The separated
+errors were estimated above. By \eq{3.9},
+$w\nabla q,w\nabla c_\ell\in L^2$. Indeed, at fixed $K$ we have
+$|\nabla H|\le C_K|Y|$, and the derivatives of the coefficient
+functions defining $c_\ell$ are bounded. Truncating $w$ and passing to
+the limit gives $wq,wc_\ell\in W^{1,2}$. For $W_\ell$ we need only
+$W^{1,1}$ regularity. Exhausting the positive definite cone by compact
+spectral ranges gives $\partial W_\ell=-\mu_\ell W_\ell L$ almost
+everywhere.
+
+We first prove $w\nabla u\to w\nabla q$ strongly in $L^2$. We have
+\[
+ w_x\nabla u(x)=\big(\nabla L_t*(wq)\big)(x)
+       -\int\nabla L_t(x-y)(w_y-w_x)q_y\dy .
+\]
+Set $y=x+\sqrt t\,z$. For each fixed $z$, the difference quotients
+of $w$ converge strongly in $L^2$, while the translates of $q$ are
+bounded and converge in measure. The $L^2(\dd x)$ norm of the
+integrand after rescaling is bounded by $C_K|z||\nabla L_1(z)|$.
+Since $\int\nabla L_1(-z)z^{\mathsf t}\dz=I$, the subtracted integral
+converges strongly to $q\nabla w$. The convolution tends to
+$\nabla(wq)$, proving the claim. Consequently $wb_t\to wb_*$ strongly
+in $W^{1,2}$, with $b_t$ uniformly bounded and converging in measure
+to $b_*$.
+
+Write $\delta a=a(x+\sqrt t\,z)-a(x)$. Since $\dot P_t$ is even
+and has zero integral, the left side of \eq{4.9} equals
+\[
+ -\tfrac12\int\dot P_1(z)\int\frac{\delta w}{\sqrt t}\,
+ \frac{2\delta(wb_t)-(b_t(y)+b_t(x))\delta w}{\sqrt t}\dx\dz .
+\]
+The second numerator is $(w_y+w_x)\delta b_t$. For each fixed $z$ the
+two quotients converge strongly in $L^2(\dd x)$ to $D_z w$ and
+$2wD_z b_*$, respectively, where $D_z$ denotes the real directional
+derivative. The error incurred in replacing $wb_t$ by $wb_*$ in its
+difference quotient is at most $|z|\|\nabla(wb_t-wb_*)\|_2$.
+Both quotients have $L^2$ norm at most $C_K|z|$. The kernel
+$\dot P_1$ has finite absolute second moment and real second moment
+matrix $I/2$, as follows by differentiating the corresponding moment
+of $P_t$. The limit is
+$-\frac14\int\nabla W_\ell\cdot\nabla b_*\dx$, as asserted in \eq{4.9}.
+
+\end{proof}
+
+\subsection{Combining the square and the directed deficit}
+
+Define
+\[
+ e_x(y)=\sqrt{\hn_x}\min(1,|Z_{xy}-I|),\qquad
+ \mathfrak q_t(x)=t^{-1}\int P_t(x-y)e_x(y)^2\dy .
+\]
+\begin{lemma}[Deficit control and uniform integrability]
+\label{lem:deficit-square}
+At Lebesgue points \(x\) with \(H_x>0\),
+\begin{equation}
+          |v|_{\ha_x}\le\sqrt{B_tD_t^a}+C_K\sqrt{\mathfrak q_t}.
+          \eqn{4.10}
+\end{equation}
+For every fixed \(K\), the family \(\{\mathfrak q_t\}_{t\downarrow0}\)
+is uniformly integrable on relatively compact subcharts.
+\end{lemma}
+\begin{proof}
+To prove this estimate, use the oddness of the kernel defining $v$
+to subtract $H_x$ and apply
+\begin{equation}
+ |(H_y-H_x)\zeta|_{\ha_x}
+ \le\sqrt{D(x,y)}\sqrt{\zeta^*H_y\zeta}+C_K e_x(y)|\zeta| .
+ \eqn{4.11}
+\end{equation}
+When $|Z_{xy}-I|\le1$, the second term suffices, since
+\[
+ \ha_x^{1/2}(H_y-H_x)
+   =\sqrt{\hn_x}(Z_{xy}-I)H_x^{1/2}.
+\]
+Otherwise, \eq{3.7} gives $\ha_x:H_y\le D(x,y)+(n+1)\hn_x$.
+Use the pointwise inequality preceding \eq{4.4} and $H_x,H_y\le CKI$
+to obtain \eq{4.11}. Integrating against $P_t/t$ and applying
+Cauchy--Schwarz and the second moment bound gives \eq{4.10}, with
+coefficient one on the leading term.
+
+The key point is local uniform integrability of $\mathfrak q_t$ as
+$t\downarrow0$ for fixed $K$. For fixed $H_x>0$, the expression
+$e_x(y)$ is Lipschitz as a function of $H_y$. On $|Z_{xy}-I|<1$ we
+have $H_y\le2H_x$. The determinant powers and the bounds for the
+coefficients at fixed cap give $\hn_x\le C_K\hn_y$, and
+$\|H_x^{-1/2}H_y^{1/2}\|_{\mathrm{op}}\le\sqrt2$. The chain rule
+and locality of weak derivatives on level sets now give
+\begin{equation}
+ |\nabla_y e_x(y)|^2\le C_K\hn_y |Y_y|^2=:g_*(y)\in L^1_{\loc}.
+ \eqn{4.12}
+\end{equation}
+This majorant is independent of the choice of $x$. For each small
+fixed displacement $h$ and almost every $x$,
+\begin{equation}
+           e_x(x+h)^2\le |h|^2\int_0^1 g_*(x+sh)\dd s .
+           \eqn{4.13}
+\end{equation}
+Indeed, mollify in $y$ with a probability kernel $\rho_\epsilon$.
+Jensen's inequality bounds the squared gradient by
+$\rho_\epsilon*g_*$. Integrate along the segment joining $x$ to
+$x+h$ inside the intermediate chart. At every Lebesgue point of $H$,
+mollification of any fixed Lipschitz function of $H$ converges to its
+value there. Thus the two endpoint values tend to $0$ and $e_x(x+h)$
+for almost every $x$. The segment averages on the right converge in
+$L^1(\dd x)$ by local continuity of translations, so we can pass to a
+subsequence. This gives the measurable inequality \eq{4.13} for each
+fixed $h$. Fubini's theorem then allows the exceptional set of $x$ to
+depend on $h$.
+
+Extend $g_*$ by zero and set $h=\sqrt t\,z$. The contribution to
+$\mathfrak q_t$ from small displacements is bounded by
+\[
+ \int P_1(z)|z|^2\int_0^1g_*(x+s\sqrt t\,z)\dd s\dz .
+\]
+By translation continuity and the second moment bound, this expression
+converges in $L^1$ to a constant multiple of $g_*$. The contribution
+from the remaining displacements tends to zero in \(L^1\):
+for a fixed separation \(\delta>0\),
+\[
+\frac1t\int_{|z|>\delta/\sqrt t}P_1(z)\,dz=O(t^b),
+\]
+and \(e_x(y)^2\le\widehat N_x\in L^1\).
+The near contribution is dominated by the displayed family converging
+in \(L^1\), and the far contribution converges to zero in \(L^1\).
+This proves uniform integrability.
+\end{proof}
+
+\subsection{One-sided limits and the direction of the inequality}
+\begin{proof}[Proof of Proposition~\ref{prop:weighted-variation}]
+
+Choose a common subsequence $t_\nu\downarrow0$ of the times in
+\eq{4.5}. All limits in the remainder of this section are taken along
+this subsequence. We can arrange in each of the finitely many charts
+that $(H(x+\sqrt t\,z)-H_x)/\sqrt t$ converges almost everywhere
+to $D_zH$. This follows from strong convergence of the localized
+difference quotients in $L^2(\dd x\,P_1(z)\dd z)$. For almost every
+$(x,z)$ at which this convergence holds and $H_x>0$, the second-order
+expansion of \eq{3.7} gives
+\[
+ \begin{gathered}
+ \lim_{\nu\to\infty}\frac{D(x,x+\sqrt{t_\nu}\,z)}{t_\nu}
+ =\frac12\sum_\ell c_\ell W_\ell
+       \bigl(\tr(Y_z^2)+\mu_\ell(\tr Y_z)^2\bigr),\\
+ Y_z=H_x^{-1/2}(D_zH)H_x^{-1/2}.
+ \end{gathered}
+\]
+The variance of each real coordinate is $1/2$. Together with the
+Taylor coefficient $1/2$ this gives precisely the complex derivative
+norms in $\mathcal E$. Fatou's lemma in $z$ yields
+\begin{equation}
+ \liminf_{\nu\to\infty}\frac{D_{t_\nu}^a(x)}{t_\nu}
+                \ge\mathcal E(x)\qquad\text{for almost every }x .
+ \eqn{4.14}
+\end{equation}
+
+By \eq{4.3},
+\[
+ f(u)+\varrho t\dot u-\varrho tB_t
+     =f(u)-u\varrho+o_K(1),\qquad f(u)-u\varrho\ge f(u)/J .
+\]
+At fixed cap the right side has a strictly positive lower bound for
+small $t$. As $tB_t$ is bounded, we can increase the subtracted term
+to $(1+\delta_K)\varrho tB_t$ for some $\delta_K>0$ while preserving
+nonnegativity. Squaring \eq{4.10} and applying Young's inequality gives
+\begin{equation}
+ \varrho|v|_{\ha}^2-(f(u)+\varrho t\dot u)\,D_t^a/t
+                            \le C_K\mathfrak q_t .
+                            \eqn{4.15}
+\end{equation}
+For the singular part $\Lo$, apply \eq{4.4} with $\gamma=1$ and
+the polar matrix of $\Lo$. The corresponding difference is nonpositive
+and no value of $H_x$ on the support of this measure is needed.
+
+Almost everywhere with respect to $\dd x$, we have $u\to q$,
+$v\to p$ and $\partial u\to\partial q$. The zero integral of
+$t\dot L_t$ and the kernel bounds imply $t\dot u\to0$. It follows
+from \eq{4.14} that the pointwise upper limit of the left side of
+\eq{4.15} is at most
+$\varrho(q)|p|_{\ha}^2-f(q)\mathcal E$. The same upper bound holds
+after multiplication by $\psi$ and integration. Indeed, truncate from
+above, apply the reverse Fatou lemma and then remove the truncation
+by uniform integrability of the positive parts.
+
+Complete the square in the remaining negative term and the term
+involving the partition derivative in \eq{4.7}. For $z=v-\partial u$,
+\[
+ -\psi\varrho|z|_{\mathfrak A}^2-2f(\partial\psi,z)_{\mathfrak A}
+ \le C\frac{|\partial\psi|^2}{\psi}\,\dd\tr\mathfrak A .
+\]
+This is an inequality of measures, with the quotient defined as zero
+where $\psi=0$. Use the bound directly on $\Lo$ and apply the reverse
+Fatou lemma to the absolutely continuous part. If the limiting completed
+square had infinite integral, the upper limit of the sum of \eq{4.6}
+minus $\mathcal F(t)/t$ would be $-\infty$, contradicting \eq{4.5}.
+All other terms are finite. Indeed, in a flat unitary frame diagonalizing
+$H$, with eigenvalues $h_i'$, we have
+\[
+ \frac{p_i}{\sqrt{h_i'}}=\sum_k\sqrt{h_k'}Y_{k;ik},
+ \qquad |p|_{\ha}^2\le q\hn |Y|^2 ,
+\]
+and we can apply \eq{3.9} and \eq{4.9}. The shift in the completed
+square is integrable in the squared norm by the preceding measure
+bound. We can therefore expand the square. Substitution and
+rearrangement give \eq{4.1}. The constants depending on $K$ were
+needed only to justify passage to the limit. They do not occur in
+the final upper bound.
+\end{proof}
+
+
+For the Sobolev operations used here see
+\cite[Theorem~9.2 and Propositions~9.3--9.5]{Brezis}. The kernel pair,
+the joint estimate of the directed deficit and the negative square,
+and the truncation at a fixed Lebesgue point are established in
+Lemmas~\ref{lem:coupled-kernels}, \ref{lem:scalar-pairing}, and
+\ref{lem:deficit-square}. The classical difference quotient
+theorems alone do not give these weighted estimates.
+
+
+
+\section{The primitive identity and two truncations}\label{sec:primitive}
+We apply the smooth primitive identity only after spectral
+localization. The order of removing the two cutoffs gives an estimate
+whose final constants are independent of the cap.
+
+
+\subsection{From the smooth identity to a weighted estimate}\label{sec:primitive-start}
+Return to the invariant notation $\HH=\ee^T H$ and
+$P_{\HH}=\HH^{n-2}/(n-2)!$. Put
+\[
+ \begin{gathered}
+ \mathcal D=(\det_\om\HH)|\partial\HH|_{\HH}^2,\qquad
+ \G=\int_X|\partial\log\tau|_A^2\dV,\\
+ \Omega=\{\tau\le K^{1/3}\},\qquad \eta_0=\chi_0(\log\tau/J),
+ \end{gathered}
+\]
+where $0\le\chi_0\le1$ is smooth, equal to one on
+$(-\infty,2/5]$ and zero on $[4/5,\infty)$. The symbols
+$\partial H$ and $\partial\HH$ denote the $(2,1)$ components of the
+exterior derivatives. We write $\partial_k H$ for the componentwise
+derivative of the matrix.
+
+\begin{lemma}[Finiteness of the weighted trace energy]\label{lem:finite-G}
+For each fixed cap, \(\mathcal G<\infty\).
+\end{lemma}
+\begin{proof}
+At fixed $K$, the bound on $p$ at the end of Section~\ref{sec:weighted} and
+\eq{4.1} imply $\int\psi_j|\partial q_j|_{\ha}^2\dx<\infty$,
+since $\varrho(q_j)$ is bounded away from zero. Differentiate
+$\log\tau$, use Jensen's inequality for the terms involving
+$\partial q_j$ and subtract the common logarithm $\log(4+Q)$ in
+the terms involving $\partial\psi_j$. The mass bound \eq{2.6}
+then gives $\G<\infty$.
+\end{proof}
+
+\begin{proposition}[Weighted primitive estimate]\label{prop:primitive-estimate}
+Under either law,
+\begin{equation}
+ \begin{aligned}
+ &\int_\Omega (N|\partial H|_H^2+|\partial T|_A^2)\dV\\
+ &\quad+\int_X\bigl(|\partial\eta_0|_A^2+\eta_0^2|\partial T|_A^2\bigr)\dV
+            \le C J^{-2}\G ,
+ \end{aligned}\eqn{5.1}
+\end{equation}
+where $C$ is independent of $\ba$. The second integral controls the
+entire transition region of $\eta_0$.
+\end{proposition}
+
+
+For the integral orthogonality of smooth SKT and balanced
+metrics see Dinew--Popovici \cite[Proposition~6.1, (87)--(90)]{DP2}.
+The Hodge star formula for primitive forms is due to Weil
+\cite[Ch.~I, Theorem~2]{Weil}. See also Voisin
+\cite[Proposition~6.29]{Voi}. Here the balanced condition for
+$\HH$ holds only in the localized sense of \eq{3.10}, so we give
+a separate truncation argument.
+
+
+\subsection{Two nonnegative squares}
+\begin{lemma}[Localized primitive inequality]\label{lem:primitive-cutoff}
+Let $\eta$ be a smooth function of $\tau$, supported where
+$\tau\le K^{4/5}$, for which the right side below is finite.
+Then
+\begin{equation}
+   \int_X\eta^2\left(\mathcal D+\tfrac m2|\partial T|_A^2\right)\dV
+           \le 2m\int_X|\partial\eta|_A^2\dV .
+   \eqn{5.2}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $M>0$, put $\Lambda_M=(1+\ee^{T-M})^{-1}$ and
+$\Phi_M=\ee^T\Lambda_M$, so that
+$\ee^{-T}\Phi_M'=\Lambda_M^2$. Also take
+$\zeta=\zeta_l(\log\tr A)$, where $0\le\zeta_l\le1$ equals one
+below $l$, vanishes above $2l$ and satisfies $|\zeta_l'|\le C/l$.
+The test form is $\eta^2\zeta^2\Phi_M P_{\HH}$.
+On the spectral range where the cutoff product or its derivatives
+can be nonzero, almost everywhere we have
+\[
+ \kappa(H)\le2Q\le 2\tau/(1-\eps)<K,\qquad
+ N\ge c_K>0,\qquad \tr A\le\ee^{2l}.
+\]
+It follows that $H^{-1}$ is bounded there. At fixed $K,M,l$
+we can smoothly extend the coefficients off this compact spectral
+range in the positive definite cone, obtaining a test form in
+$W^{1,2}$. Since $H\in W^{1,2}$, one integration by parts and smooth
+approximation justify testing $\ddc H=0$ with this form.
+
+On this spectral range \eq{3.10} gives
+$\dd\HH\wedge P_{\HH}=0$ and $\HH\wedge\dd P_{\HH}=0$, together
+with the corresponding $\dc$ identities. In particular
+$\alpha=\partial\HH$ is primitive. With our conventions the
+primitive identity reads
+\[
+ -\dd\HH\wedge\dc P_{\HH}
+   =-\ii\,\alpha\wedge\bar\alpha\wedge\frac{\HH^{n-3}}{(n-3)!}
+   =\mathcal D\,\dd V .
+\]
+We also have $\HH\wedge P_{\HH}=m\Theta_A$ and
+$\dd T\wedge\dc T\wedge\Theta_A=|\partial T|_A^2\dd V$.
+Substitute $\dd H=\ee^{-T}(\dd\HH-\dd T\wedge\HH)$ into
+\[
+ \int_X\dd H\wedge\dc(\eta^2\zeta^2\Phi_M P_{\HH})=0 .
+\]
+Primitivity eliminates the two mixed terms. After rearranging, we
+obtain
+\begin{equation}
+\begin{aligned}
+ &\int_X\eta^2\zeta^2
+          (\Lambda_M\mathcal D+m\Lambda_M^2|\partial T|_A^2)\dV\\
+ &\quad=-2m\int_X\eta\zeta^2\Lambda_M(\partial T,\partial\eta)_A\dV\\
+ &\qquad\quad-2m\int_X\eta^2\zeta\Lambda_M(\partial T,\partial\zeta)_A\dV .
+\end{aligned}\eqn{5.3}
+\end{equation}
+Young's inequality bounds the first term on the right by half the
+scalar square on the left plus the right side of \eq{5.2}.
+
+\smallskip\noindent\emph{Order of removal of the cutoffs.}
+For the second term, keep $K$ and $M$ fixed. In each chart the
+logarithmic derivative of $N$ is a convex combination of the logarithmic
+derivatives of its positive summands. The logarithmic derivative of the
+trace of the inverse involves contraction of the relative derivative
+with a positive matrix of trace one. Hence
+\[
+ |\partial T|+|\partial\log\tr A|\le C_K(1+|Y|).
+\]
+Law~I gives $\ee^{-T}=\Delta/r$ and Law~II gives
+$\ee^{-T}\le\Delta$. Since $\Delta\tr H^{-1}=\sigma_{n-1}(H)$
+is bounded at fixed cap, we have
+\[
+   \Lambda_M\tr A\le\ee^M\ee^{-T}\tr A
+              \le C_{K,M}N\Delta\tr H^{-1}\le C'_{K,M}N .
+\]
+The absolute value of the second term is thus bounded by a sum over
+finitely many charts of quantities
+$C_{K,M}l^{-1}\int\hn(1+|Y|^2)\dx$. This tends to zero by \eq{3.9}.
+First let $l\to\infty$ using Fatou's lemma, then let $M\to\infty$
+using monotone convergence. This proves \eq{5.2}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:primitive-estimate}]
+Take $\eta=\eta_0$. The chain rule gives
+$\int_X|\partial\eta_0|_A^2\dV\le C\G/J^2$. On $\Omega$ we have
+$\eta_0=1$, and scaling the metric and using the exterior-power
+norms yields
+\[
+ \begin{gathered}
+ \mathcal D=N|\partial H+\partial T\wedge H|_H^2,\\
+ N|\partial T\wedge H|_H^2=m|\partial T|_A^2 .
+ \end{gathered}
+\]
+The triangle inequality now gives \eq{5.1}.
+\end{proof}
+
+
+\begin{remark}[Fixed-cap localization and uniform estimates]
+The cap $K$ is still fixed. The next section uses only
+\eq{5.1} with constants independent of $K$ and $M$. The bounds for
+inverse matrices obtained on the truncated spectral ranges depend
+on the cutoffs and cannot be used in that step.
+\end{remark}
+
+
+
+\section{The trace estimate on a fixed atlas}\label{sec:trace}
+The distortion is chosen before the atlas is fixed, the slope
+parameter is chosen next, and the cap is then allowed to increase.
+The estimates below keep this order of choices explicit.
+
+
+\begin{theorem}[Uniform trace estimate]\label{thm:trace-estimate}
+Choose the distortion $\eps$ sufficiently small, fix the atlas, and then
+choose $\ba$ sufficiently large. With these choices fixed, both laws satisfy
+\begin{equation}
+                   \G\le C J \eqn{6.1}
+\end{equation}
+for all sufficiently large $K$. For Law~I the constant $C$ may depend on
+the prescribed density $r$.
+\end{theorem}
+
+\subsection{Linear changes of frame and expansion of the squares}
+
+At each point take the first chart for which $\psi_j>0$ as the reference
+chart. This choice is measurable. We always differentiate with the frame
+frozen at the point in question, so no derivative of the choice of chart
+arises. Make a linear change of frame so that $\om=I$ at the point,
+then diagonalize $H$ by a unitary transformation. Write
+$h_i=Q\lambda_i$ and $\Lambda=\operatorname{diag}(\lambda_i)$, so that
+$\sum_i\lambda_i=1$. Define
+\[
+ \begin{gathered}
+ Y_{k;ij}=\frac{\partial_kH_{i\bar j}}{\sqrt{h_i h_j}},
+ \qquad L_k=\sum_iY_{k;ii},\\
+ \Z(u)_{k;ij}=\delta_{kj}\sqrt{\lambda_k/\lambda_i}\,u_i,\qquad
+ |\Z(u)|^2=\sum_i|u_i|^2/\lambda_i .
+ \end{gathered}
+\]
+For a positive definite inverse metric $G$ set
+\[
+ \begin{gathered}
+ q_G=G:H,\qquad
+ D_{G,k}=\frac{1}{q_G}\sum_{i,l}G_{li}\sqrt{h_i h_l}\,Y_{k;il},
+ \qquad p_{G,i}=\sum_{k,l}G_{lk}\partial_k H_{i\bar l},\\
+ X_G=Y-\Z(D_G),\qquad
+ |Y|_G^2=\sum_{i,l}\big|(Y_{k;il})_{k=1}^n\big|_G^2 .
+ \end{gathered}
+\]
+In the last norm \(G\) contracts only the differentiation index.
+
+\begin{lemma}[Frame identities]\label{lem:frame-identities}
+The normalized arrays just defined satisfy
+\begin{equation}
+ \begin{aligned}
+ |X_G|_G^2&=|Y|_G^2+
+       \frac{|p_G-q_GD_G|_A^2-|p_G|_A^2}{q_G N},\\
+ |p_G-q_GD_G|_A^2&\le q_G N |X_G|_G^2,\qquad
+ |L-D_G|_G^2\le n|X_G|_G^2 .
+ \end{aligned}\eqn{6.2}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Before division by \(\sqrt{h_ih_l}\), the entries of \(X_G\) are
+\(\partial_kH_{i\bar l}-D_{G,i}H_{k\bar l}\).
+A direct contraction gives
+\[
+|\mathcal Z(u)|_G^2=q_G|u|_A^2/N,\qquad
+\operatorname{Re}\langle\mathcal Z(u),Y\rangle_G=(u,p_G)_A/N.
+\]
+Expanding the square proves the identity in \eq{6.2}. Its two
+inequalities follow from Cauchy--Schwarz, first by contracting the
+differentiation index with the last matrix index, and then by taking
+the matrix trace in each slice.
+
+To specify the conjugations, factor $G=VV^*$. The linear change of
+coordinates $z=\bar V w$ sends the form matrix to $V^*HV$ and the
+complementary density to $|\det V|^2 V^{-1}\ha(V^*)^{-1}$. In the new
+coordinates $p$ and $\partial q$ are $V^*p_G$ and $V^*q_GD_G$,
+respectively. The matrix indices of the relative derivative transform by
+conjugation with the unitary matrix $H^{1/2}V(V^*HV)^{-1/2}$. The factor
+$|\det V|^2$ acquired by $\hn$ cancels the change in the volume element.
+This brings all principal terms in \eq{4.1} into a single reference
+frame. We treat the errors from nonlinear changes of charts in
+Section~\ref{sec:coordinate-absorption}.
+\end{proof}
+
+\subsection{The principal quadratic form and the large-trace region}
+
+Use a subscript $j$ for $G=G_j$ and retain $t_j$ from Section~\ref{sec:introduction}. Put
+\[
+\begin{gathered}
+ D_j=D_{G_j},\qquad X_j=X_{G_j},\qquad v=\sum_j\psi_j t_jD_j,\qquad
+ \delta_j=t_jD_j-v,\\
+ f_j=f(q_j),\qquad b_j=\beta t_j,\qquad
+ R=(2N_1+mN_2)/N,\qquad a_*=\frac{2a(\tau)N_1}{RN},\\
+ E=a_*v-L,\qquad
+ t_*=\frac{Q}{4+Q},\qquad d_*=1-t_*+J^{-1},\\
+ M_X=\sum_j\psi_j|X_j|^2,\qquad
+ \pr=d_*|Y|^2+t_*M_X .
+\end{gathered}
+\]
+Here $d_*$ is a positive weight and $\dd$ denotes exterior differentiation.
+The covector $v$ collects the terms of $\partial\log\tau$ obtained by
+differentiating the matrix $H$. Thus $\partial\log\tau=v+O(1)$ and the
+identity $mT=\log(N/\Delta)$ gives $m\partial T=RE+O(1)$. We also have
+\[
+ 2\le R\le m,\qquad f_j\asymp f(Q)\asymp(4+Q)^{-1},\qquad
+ 1-b_j\asymp d_*,\qquad b_j\asymp t_* .
+\]
+
+Apply \eq{6.2} to \eq{4.1}. In the terms arising from
+$\partial W_\ell=-\mu_\ell W_\ell L$, the weighted mean of the exponents
+$\mu_\ell$ is $R-1$. Differentiation of $H$ in $\partial\log f_j$ gives
+$-b_j D_j$. Only Law~II has a nonzero first summand, for which the
+corresponding part of $\partial\log c_1$ is $2a(\tau)v$. Factoring out
+$\psi_j f_jN$ leaves the principal quadratic form
+\begin{equation}
+ \begin{aligned}
+ \mathcal Q_j={}&(1-b_j)|Y|_{G_j}^2+b_j|X_j|_{G_j}^2\\
+ &+(R-1)|L|_{G_j}^2+(L,\beta t_jD_j-Ra_* v)_{G_j}.
+ \end{aligned}
+ \eqn{6.3}
+\end{equation}
+Let $\mathbf 1$ be the indicator of $\Omega$ for Law~II and zero for
+Law~I.
+\begin{lemma}[Principal quadratic coercivity]\label{lem:principal-coercivity}
+With the notation and order of parameter choices above,
+\begin{equation}
+ \sum_j\psi_j f_j\mathcal Q_j
+ \ge f(Q)\left[c\pr-C\mathbf1
+       \left(Q|\partial H|_H^2+\frac{|E|^2}{d_*+\ba/J}\right)\right]
+ \eqn{6.4}
+\end{equation}
+where \(c,C\) are independent of \(\mathfrak b\).
+\end{lemma}
+\begin{proof}
+
+For Law~I, interpolate between $b_j=0$ and $b_j=1$ in each chart.
+At zero the expression is $|Y|_{G_j}^2+(n-2)|L|_{G_j}^2$. At one it is
+\[
+ |X_j|_{G_j}^2+(n-2)|L|_{G_j}^2+(L,D_j)_{G_j}.
+\]
+Substitute $\tr X_j=L-D_j$ and complete the square by subtracting $L/2$
+from each diagonal entry of $X_j$, viewed as a covector. The remaining
+terms are the off-diagonal squares and $(3n/4-1)|L|_{G_j}^2$.
+Together these squares control $|X_j|^2+|L|^2$.
+
+For Law~II outside $\Omega$, we have $a(\tau)=1/2+O(K^{-1/12})$.
+Split \eq{6.3} into two terms with weights $N_1/N$ and $N_2/N$.
+The second is handled as in Law~I. In the first, replace $2a(\tau)v$
+temporarily by $D_j$. The two endpoint expressions become
+\[
+ |Y|_{G_j}^2+|L|_{G_j}^2-(L,D_j)_{G_j},
+ \qquad |X_j|_{G_j}^2+|L|_{G_j}^2 .
+\]
+The first controls $|Y|^2+|L|^2$ since $|D_j|_{G_j}\le|Y|_{G_j}$.
+For any $k,j$, contracting $Y=X_j+\Z(D_j)$ gives
+\[
+ |D_k-D_j|\le C\eps(|X_j|+|D_j|).
+\]
+Indeed the contraction defining $D_{G_k}$ sends $\Z(u)$ to
+$\Lambda G_k u/(q_k/Q)$, and the two normalized contractions on $X_j$
+differ by $O(\eps)|X_j|$. Thus
+\[
+ |2a(\tau)v-D_j|\le C(\eps+K^{-1/12})(|X_j|+|D_j|).
+\]
+Since $|D_j|\le |L|+\sqrt n|X_j|$ and $b_j\ge1/2$ in this region,
+the second endpoint absorbs the perturbation for small $\eps$ and large
+$K$. This proves the required lower bound outside $\Omega$.
+
+\smallskip\noindent\emph{Cross terms between charts in the inner region.}
+
+For Law~II on $\Omega$, substitute $L=a_*v-E$ in the last two terms
+of \eq{6.3}. Their sum is exactly
+\begin{equation}
+\begin{aligned}
+ &a_*(\beta-a_*)|v|_{G_j}^2+
+      \beta a_* (v,\delta_j)_{G_j}+(R-1)|E|_{G_j}^2\\
+ &\qquad +(E,((2-R)a_*-\beta)v-\beta\delta_j)_{G_j}.
+\end{aligned}\eqn{6.5}
+\end{equation}
+Since $a_*\le a(\tau)\le1-\ba/J$, we have
+$\beta-a_*\ge(\ba-1)/J$. If $Q\le4$, then $d_*\ge1/2$.
+The bounds $|v|\le|Y|$ and $|\delta_j|\le2|Y|$, together with
+$\sum_j\psi_j\delta_j=0$, allow us to subtract $f(Q)I$ from $f_jG_j$
+in the averaged cross term. Its absolute value is at most
+$C\eps f(Q)|Y|^2$. Young's inequality bounds the contribution of the last
+term by $C f(Q)|E|^2$ plus an arbitrarily small multiple of $f(Q)|Y|^2$.
+
+Now suppose $Q>4$, so $t_*\ge1/2$. Set
+$S^2=\sum_i(1-\lambda_i)|v_i|^2$. We shall use
+\begin{equation}
+ \begin{aligned}
+ S^2&\lesssim M_X+Q|\partial H|_H^2,\\
+ \sum_j\psi_j|\delta_j|_{\Lambda^{-1}}^2
+ &\lesssim M_X+(1-t_*)^2|Y|^2 .
+ \end{aligned}\eqn{6.6}
+\end{equation}
+For the first bound Jensen's inequality reduces the claim to each chart.
+With $u=D_j$ and $i\ne k$, we have
+\[
+ \begin{aligned}
+ \sqrt{\lambda_k}u_i
+ ={}&\sqrt{\lambda_i\lambda_k}
+ \left(\frac{Y_{k;ik}}{\sqrt{\lambda_k}}-
+       \frac{Y_{i;kk}}{\sqrt{\lambda_i}}\right)\\
+ &+\sqrt{\lambda_k}(X_j)_{i;kk}-\sqrt{\lambda_i}(X_j)_{k;ik}.
+ \end{aligned}
+\]
+The parenthesis is $\sqrt Q$ times a component of the exterior derivative
+normalized in the $H$-metric. Squaring and summing proves the first
+bound. For the second, the weighted variance of the arrays
+$\Z(t_jD_j)=t_j(Y-X_j)$ is bounded by their mean square distance to $Y$.
+Use $|\Z(u)|^2=|u|_{\Lambda^{-1}}^2$.
+
+Put $r_j=q_j/Q$. The $i$th diagonal entry of $G_j/r_j-I$ is
+$O(\eps(1-\lambda_i))$. In the same column, after weighting row $k$ by
+$\sqrt{\lambda_k}$, the squared off-diagonal entries sum to
+$O(\eps^2(1-\lambda_i))$. It follows that
+\[
+ |\Lambda^{1/2}(G_j/r_j-I)v|\le C\eps S,\qquad
+ \left|r_jf_j/f(Q)-1\right|\le C\eps d_* .
+\]
+The second inequality follows by logarithmic differentiation,
+$\dd\log(q f(q))/\dd\log q=1-\beta q/(4+q)$. Subtracting the common
+term using $\sum_j\psi_j\delta_j=0$ and applying \eq{6.6}, we obtain
+\[
+ \begin{aligned}
+ \left|\sum_j\psi_j f_j(v,\delta_j)_{G_j}\right|
+ &\le C\eps f(Q)(S+d_*|v|)(\sqrt{M_X}+(1-t_*)|Y|)\\
+ &\le C'\eps f(Q)(\pr+Q|\partial H|_H^2).
+ \end{aligned}
+\]
+After factoring out $f(Q)$, the averaged term involving $E,\delta_j$ in
+\eq{6.5} is bounded by an arbitrarily small multiple of $\pr$ plus
+$C|E|^2$. For the term involving $E,v$, first suppose $a_*\ge1/2$.
+Then $a_*(\beta-a_*)\ge\ba/(4J)$, so the first term of \eq{6.5} and
+$d_*|Y|^2$ together control $(d_*+\ba/J)|v|^2$. If $a_*<1/2$, we
+eliminate $v$ by
+\[
+ |v|\le |L|+\sqrt{nM_X}\le a_*|v|+|E|+\sqrt{nM_X}.
+\]
+In both cases Young's inequality leaves at most
+$C|E|^2/(d_*+\ba/J)$ and an arbitrarily small fraction of $\pr$,
+after reserving a fixed fraction of the positive squares. This proves
+\eq{6.4} for sufficiently small distortion.
+\end{proof}
+
+
+\subsection{Coordinate errors and absorption}\label{sec:coordinate-absorption}
+\begin{proof}[Proof of Theorem~\ref{thm:trace-estimate}]
+
+
+Let $\widetilde D_j$ denote $\partial\log q_j$ computed in the actual
+$j$th flat chart and pulled back to the reference coframe. In $D_j$
+only $H$ in the reference chart is differentiated. After freezing the
+Jacobian of the transition map at the point, the actual derivative
+$\partial_k H$ has an additional term $\Gamma_k H$, where $\Gamma_k$
+is uniformly bounded on the relevant compact overlaps of the fixed atlas.
+The normalized correction $H^{-1/2}\Gamma_k H^{1/2}$ has squared norm
+at most $C Q\tr H^{-1}$. Its trace is bounded and
+$|\tr(G_j\Gamma_kH)|/q_j\le C$. Thus $|\widetilde D_j-D_j|\le C$, and
+the corrections to $v,L$ are bounded as well. The squared error in $X_j$
+is still bounded by $C Q\tr H^{-1}$ since
+$\sum_i\lambda_i^{-1}=Q\tr H^{-1}$.
+
+Applying Young's inequality to the first two squares of \eq{6.3} bounds
+the resulting error by an arbitrarily small multiple of $f(Q)N\pr$
+plus $C\tr A$, since $Q f(Q)\lesssim1$. The errors from the scalar terms
+and from spatial derivatives of the coefficients are bounded by
+$C f(Q)N(1+|Y|)$, which we absorb using $f(Q)/d_*\lesssim1$.
+For the derivatives of the partition we need the separate estimate
+\[
+ f_jN|\partial\psi_j|\,|L|
+ \le\delta\psi_j f(Q)Nd_*|Y|^2+
+ C_\delta\frac{|\partial\psi_j|^2}{\psi_j}\frac{f(Q)}{d_*}N .
+\]
+The second term is needed where $\psi_j$ is small. The quotient is
+bounded by the choice of the partition, with value zero assigned on its
+zero set. For the other partition derivative in \eq{4.1}, apply
+\eq{6.2} in the actual chart and use $q_j f_j/b_j\lesssim1$. This
+yields an arbitrarily small fraction of $\psi_j f_j N b_j |X_j|_{G_j}^2$
+plus $C(|\partial\psi_j|^2/\psi_j)\tr A$. On returning to the reference
+frame, the sum of the first terms is bounded by a small fraction of
+$f(Q)N\pr$.
+
+All quantities in these absorptions are integrable for fixed $K$.
+For $Y$ this follows from \eq{3.9}. For $\Z(D_j)$ the bounded
+difference between the actual and frozen derivatives gives
+\[
+ \begin{aligned}
+ f(Q)Nt_*|\Z(D_j)|^2&=f(Q)t_*Q|D_j|_A^2\\
+ &\le C(4+Q)^{-2}|\partial q_j|_A^2+C\tr A .
+ \end{aligned}
+\]
+Here $\partial q_j$ is the actual derivative. After multiplication by
+$\psi_j$ the right-hand side is integrable by Section~\ref{sec:primitive-start}.
+
+Let $\I=\int_X f(Q)N\pr\dV$. To combine \eq{4.1} and \eq{6.4}
+with the preceding error estimates, first write
+$E=R^{-1}m\partial T+O(1)$. For the gradient term use
+$f(Q)NI\le C A$, where $I$ denotes the identity matrix. For the bounded
+term we need $f(Q)/(d_*+\ba/J)\lesssim1$. The coarser bound $J/\ba$
+on the reciprocal alone would lose uniformity in $K$. We obtain
+\begin{equation}
+ \begin{aligned}
+ \I&\le C_0+C_1\frac{J}{\ba}
+             \int_\Omega(N|\partial H|_H^2+|\partial T|_A^2)\dV\\
+    &\le C_0+\frac{C_2}{\ba J}\G .
+ \end{aligned}\eqn{6.7}
+\end{equation}
+The second line uses \eq{5.1}. For Law~I we can omit the derivative
+term on the right. Conversely, Jensen's inequality and
+$\Z(t_jD_j)=t_j(Y-X_j)$ yield
+\[
+ |v|_A^2=\frac NQ|\Z(v)|^2
+ \le C\frac NQ t_*^2(|Y|^2+M_X)\le CJ f(Q)N\pr .
+\]
+Including the bounded spatial correction to $v$ gives
+$\G\le C_3+C_4 J\I$. The coefficients $C_2,C_4$ are independent
+of $\ba$. Indeed, \eq{6.4} uses only $J\ge4\ba$, the margin in the
+slope on the inner region and the uniform asymptotic bound on the outer
+region. The constant in \eq{5.1} is also independent of $\ba$.
+At this stage we have yet to use the lower bound involving
+$\ee^{-\ba/5}$. Choose $\ba> \max(2,2C_2C_4)$, then take $K$
+sufficiently large. Substitution into \eq{6.7} leaves a coefficient
+of $\I$ less than $1/2$ on the right. Thus $\I\le C$ and
+$\G\le CJ$, proving \eq{6.1}.
+\end{proof}
+
+
+The matrix identities, averaging over the finite atlas, and
+absorption using the slope margin are the arguments proved above. Only the orders of growth proved above are needed. The separate
+discussion in the earlier draft of locally optimal coefficients and
+their analytic realization plays no role.
+
+
+
+\section{Volume bounds, a closed positive current and the geometric conclusion}
+\label{sec:geometry}
+We separate the two analytic laws in the limiting argument.
+The first establishes bounded mass, and the second produces the
+closed positive current needed by the geometric criterion.
+
+
+\begin{theorem}[Conditional global implication]\label{thm:conditional-global}
+Consider Law~I for each fixed smooth positive probability density $r$,
+and Law~II with the parameters chosen in Section~\ref{sec:trace}. Suppose that for
+each such choice and all sufficiently large $K$ there exists an almost
+everywhere positive definite $H_K\in\trunc$. Define $N,A,T$ by
+\eq{1.2} and the positive root relation. Assume that these fields satisfy
+\eq{1.1}, \eq{2.1}, \eq{2.6}, \eq{3.9}, \eq{5.1} and \eq{6.1}.
+The constants in \eq{2.6}, \eq{5.1} and \eq{6.1} must be uniform in $K$.
+It suffices that \eq{3.9} hold for each fixed $K$. Then $X$ admits a
+K\"ahler metric.
+\end{theorem}
+
+The argument proceeds without assuming either the existence of a smooth
+optimizer for the uncapped problem or conformal equivalence of the two
+given metrics.
+
+\subsection{Concentration of a scalar under Law I}
+
+\begin{lemma}[Scalar concentration under Law I]\label{lem:scalar-concentration}
+Under the hypotheses of Theorem~\ref{thm:conditional-global},
+the distributions of \(T\) are tight for both laws.
+For each fixed smooth positive probability density \(r\) in Law I,
+every convergent subsequence of those distributions has a Dirac
+limit at a finite number \(t_0\). In particular, along such a
+subsequence \(T\to t_0\) in measure.
+\end{lemma}
+\begin{proof}
+The positive root relation gives
+\begin{equation}
+ \begin{array}{ll}
+ \mathrm I &\Delta=r\ee^{-T},\qquad N=r\ee^{(n-2)T},\\[2pt]
+ \mathrm{II}&\ee^{mT}=F_K(\tau)^2/\Delta^2+\Delta^{-m}.
+ \end{array}\eqn{7.0}
+\end{equation}
+By \eq{2.6} and $n\ge3$, the quantities $Q,\Delta^{-1}$ are uniformly
+bounded in measure. Wherever they are both bounded by a fixed constant,
+$\Delta\le(Q/n)^n$ and \eq{7.0} give a bound for $|T|$, since
+$F_K(\tau)\lesssim4+Q$. Thus the distributions of $T$ with respect to
+$\dd V/\Vol_\om(X)$ are tight, where $\Vol_\om(X)=\int_X\dd V$.
+
+For Law~I take the cutoff $\eta_0$ of Section~\ref{sec:primitive}. By \eq{5.1},
+\eq{6.1} and the first moment bound,
+\[
+ \eta_0\longrightarrow1\ \text{in measure},\qquad
+ \int_X\big(|\partial\eta_0|_A^2+\eta_0^2|\partial T|_A^2\big)\dV\le C/J .
+\]
+For any $u\in C_c^\infty(\R)$, localization to a compact spectral range
+gives $\eta_0u(T)\in W^{1,2}$ for fixed $K$. On the set where
+$T\in\operatorname{supp}u$, the quantity $N$ has a positive lower
+bound. Using $A^{-1}=H/N$ and Cauchy--Schwarz, we have
+\[
+ \|\dd(\eta_0 u(T))\|_1
+ \le C_u J^{-1/2}
+ \left(\int_{\{T\in\operatorname{supp}u\}}\tr A^{-1}\dV\right)^{1/2}
+ \le C'_u J^{-1/2}.
+\]
+
+Cover $X$ by finitely many relatively compact coordinate balls and apply
+the $L^1$ Poincar\'e--Wirtinger inequality on each ball
+\cite[\S9.8, Comment 3.A]{Brezis}. Since $\dd V$ is comparable to
+Euclidean volume there, using the $\dd V$-mean changes only the constant.
+For intersecting balls $B_i,B_j$, denote the means of $w=\eta_0u(T)$
+by $\bar w_i,\bar w_j$. Integrating
+$|\bar w_i-\bar w_j|\le|w-\bar w_i|+|w-\bar w_j|$ over the intersection
+and dividing by its volume controls the difference of the means.
+Summation along paths in the connected intersection graph of the finite
+cover gives the global inequality. It follows that $w$ differs from its
+global mean by a quantity tending to zero in $L^1$. Since $w$ is uniformly
+bounded, its variance also tends to zero.
+
+Take any weakly convergent subsequence of the scalar distributions.
+Since $\eta_0\to1$ in measure, every $u\in C_c^\infty(\R)$ has zero
+variance under the limiting distribution. These functions separate points,
+so the limit must be a Dirac mass at a finite point $t_0$. In particular,
+$T\to t_0$ in measure along this subsequence.
+\end{proof}
+
+\subsection{A uniform volume bound for all bounded competitors}
+
+\begin{proposition}[Uniform volume bound]\label{prop:volume-bound}
+Under the Law I hypotheses of Theorem~\ref{thm:conditional-global},
+there is a constant $C_X$ depending only on the background data such that
+every essentially bounded field $U\ge0$ satisfying \eq{1.1} obeys
+\begin{equation}
+                       \int_X\det_\om U\dV\le C_X .
+                       \eqn{7.1}
+\end{equation}
+In particular $C_X$ is independent of $\|U\|_\infty$.
+\end{proposition}
+
+\begin{proof}
+Fix $r$ and put $V_r=\ee^{-t_0}$. By \eq{7.0}, on the subsequence
+selected above,
+\[
+ \Delta\longrightarrow V_r r,\qquad N\longrightarrow rV_r^{-(n-2)}
+ \qquad\text{in measure}.
+\]
+The latter convergence is strong in $L^1$. Indeed,
+\[
+ \tr A=N\tr H^{-1}\ge nN\Delta^{-1/n}
+     \ge c_r N^{1+1/(n(n-2))},
+\]
+so \eq{2.6} gives uniform integrability. Pass to a further subsequence
+with almost everywhere convergence. The first moment bound is independent
+of $r$. The arithmetic-geometric mean inequality and Fatou's lemma give
+\begin{equation}
+           V_r^{1/n}\int_X r^{1/n}\dV\le\liminf_K\frac1n\int_X Q\dV\le C .
+           \eqn{7.2}
+\end{equation}
+For sufficiently large $K$, the given $U$ lies in the same $\trunc$.
+Applying the arithmetic-geometric mean inequality to $H^{-1/2}UH^{-1/2}$
+and then using \eq{2.1}, we obtain
+\[
+ \int_X N\left(\frac{\det_\om U}{\Delta}\right)^{1/n}\dV
+       \le\frac1n\int_X A:U\dV\le\int_XN\dV.
+\]
+Use Fatou's lemma on the left and strong convergence on the right.
+Cancelling $V_r^{-(n-2)}$ yields
+\begin{equation}
+       \int_X r^{1-1/n}(\det_\om U)^{1/n}\dV\le V_r^{1/n}.
+       \eqn{7.3}
+\end{equation}
+
+Fix one smooth positive probability density $r_*$. For any smooth
+positive probability density $\rho$, take $r=(r_*+\rho)/2$.
+Since $r\ge r_*/2$, \eq{7.2} bounds the right-hand side of \eq{7.3}
+independently of $\rho$. If $M_U=\int_X\det_\om U\dV>0$, approximate
+$(\det_\om U)/M_U$ by such densities $\rho$ in $L^1$, then pass to a
+subsequence converging almost everywhere. The inequality $r\ge\rho/2$
+and Fatou's lemma give $2^{-(1-1/n)}M_U^{1/n}\le C_*$. This proves
+\eq{7.1}. Each fixed $r$ may have its own subsequence in $K$.
+\end{proof}
+
+\begin{corollary}[Bounded mass and a mixed determinant bound]
+\label{cor:bounded-mass}
+Under the same hypotheses, the smooth-potential mass bound
+\eq{7.4} holds. The Law II fields also satisfy the uniform bound
+\eq{7.5} for their second elementary symmetric function.
+\end{corollary}
+\begin{proof}
+We use two consequences. First, for any smooth real-valued $u$ with
+$U=\om+\ddc u\ge0$, Stokes' theorem gives \eq{1.1}. Hence
+\begin{equation}
+ \sup_{\substack{u\in C^\infty(X,\R)\\\om+\ddc u\ge0}}
+                  \int_X(\om+\ddc u)^n\le n!C_X .
+ \eqn{7.4}
+\end{equation}
+Second, if $H_K$ solves Law~II, its average with $\om$ still satisfies
+\eq{1.1}. Apply \eq{7.1} to $(\om+H_K)/2$ and expand $\det(I+H_K)$
+in an $\om$-unitary frame. Every term is nonnegative, so
+\begin{equation}
+                         \int_X\sigma_2(H_K)\dV\le 2^nC_X .
+                         \eqn{7.5}
+\end{equation}
+\end{proof}
+
+
+For the supremum of the masses see Guedj--Lu \cite{GL} and
+Boucksom--Guedj--Lu \cite[Definitions 1.16, 1.17]{BGL}. The bound
+\eq{7.1} is stronger than \eq{7.4}, which tests only smooth potentials.
+Xia and Zhang \cite[Theorem 1.1]{XZ} show that the bounded mass
+property fails on the Hopf threefold
+$(\CC^3\setminus\{0\})/\bk{z\mapsto\ee^{-1}z}$. This threefold admits
+no balanced metric. Indeed the dilation changes $\log|z|^2$ by a
+constant, so $\dc\log|z|^2$ descends to the quotient and
+$\ddc\log|z|^2$ descends to a nonzero semipositive $\dd$-exact form.
+Its pairing with the closed square of a balanced metric would be
+strictly positive and would vanish by Stokes' theorem.
+
+
+\subsection{Positive forms with vanishing exterior derivative in the limit}
+\label{sec:approximately-closed}
+\begin{proposition}[Positive truncations with vanishing exterior derivative]
+\label{prop:positive-truncations}
+Under the Law II hypotheses of Theorem~\ref{thm:conditional-global},
+there are positive \(W^{1,2}\) forms \(S_K\), uniformly bounded in
+\(L^1\), satisfying \eq{7.7}. There are also a fixed \(L_0\ge1\)
+and measurable sets \(E_K\) of volume at least
+\(\operatorname{Vol}_{\omega}(X)/2\) such that
+\(S_K\ge L_0^{-n}\mathbf1_{E_K}\omega\) for all sufficiently
+large \(K\).
+\end{proposition}
+\begin{proof}
+
+Use Law~II. By \eq{2.6} and $N\ge\Delta^{-(n-2)}$, there is a fixed
+$L_0\ge1$ such that for all sufficiently large $K$,
+\[
+ E_K=\{Q\le L_0,\ \Delta^{-1}\le L_0\},\qquad
+            \Vol_\om(E_K)\ge\tfrac12\Vol_\om(X).
+\]
+On $E_K$ each eigenvalue $h_i$ belongs to $[L_0^{-n},L_0]$, and
+\eq{7.0} bounds $|T|$ uniformly. Choose a smooth compactly supported
+function $0\le\phi\le1$ equal to one on this fixed interval of values
+of $T$. Take a smooth function $0\le\chi_1\le1$ equal to one up to
+$1/12$ and zero from $1/6$ onwards. Put
+\[
+ \eta=\chi_1(\log\tau/J),\qquad S_K=\eta\phi(T)H_K.
+\]
+By \eq{6.1}, $\int_X|\partial\eta|_A^2\dV\le C/J$. The fields $S_K$
+are uniformly bounded in $L^1$ and belong to $W^{1,2}$ for each fixed
+$K$ by localization to a compact spectral range. Wherever the product
+rule contributes a nonzero term, $\tau\le K^{1/6}$ and $T$ lies in a
+fixed bounded interval. It follows from \eq{7.0} and the lower bound for
+$F_K$ on this range that
+\begin{equation}
+ \Delta\ge\ee^{-mT/2}F_K(\tau),\qquad
+                 N=\ee^{mT}\Delta\ge c_\phi(1+Q).
+ \eqn{7.6}
+\end{equation}
+The parameter $\ba$ is now fixed and $c_\phi$ may depend on it.
+
+In an $\om$-unitary eigenframe of $H_K$, the coefficient of $|\alpha_i|^2$
+in $|\alpha\wedge H_K|_\om^2$ is $\sum_{j\ne i}h_j^2$, whereas its
+coefficient in $|\alpha|_A^2$ is $N/h_i$. The two holomorphic indices
+$i,j$ of $\partial H_K$ are distinct. Hence $h_i h_j h_l\le Q^2 h_2$
+even if $l$ repeats one of them. Thus
+\[
+ \begin{aligned}
+ |\alpha\wedge H_K|_\om^2&\le C \frac{Q^2 h_2}{N}|\alpha|_A^2,\\
+ |\partial H_K|_\om^2&\le\frac{Q^2 h_2}{N}\,N|\partial H_K|_{H_K}^2 .
+ \end{aligned}
+\]
+By \eq{7.6}, the common factor is bounded by
+$C_\phi Q h_2\le nC_\phi\sigma_2(H_K)$, with uniformly bounded integral
+by \eq{7.5}. Apply Cauchy--Schwarz separately to the three terms of
+$\partial S_K$. Use the cutoff bound above when the derivative falls
+on $\eta$, and \eq{5.1} and \eq{6.1} when it falls on $\phi(T)$ or
+$H_K$. Conjugating to handle the other type gives
+\begin{equation}
+                         \|\dd S_K\|_{L^1}\le C_\phi(\log K)^{-1/2}.
+                         \eqn{7.7}
+\end{equation}
+Both cutoffs equal one on \(E_K\) for all sufficiently large \(K\),
+so the asserted linear lower bound follows from the eigenvalue
+bounds on \(E_K\).
+\end{proof}
+
+\subsection{Positive volume of the absolutely continuous part}
+\begin{proposition}[A closed positive current with positive density mass]
+\label{prop:positive-density}
+A subsequence of the forms in Proposition~\ref{prop:positive-truncations}
+converges weakly to a closed positive \((1,1)\)-current \(S\).
+Its absolutely continuous density \(M=S_{\rm ac}\) satisfies
+\eq{7.8}, initially interpreted as an extended integral.
+\end{proposition}
+\begin{proof}
+
+For all sufficiently large $K$, both cutoffs equal one on $E_K$. Hence
+$S_K\ge L_0^{-n}\mathbf1_{E_K}\om$. Choose a common subsequence such that
+$\mathbf1_{E_K}\rightharpoonup^* g_0$ in $L^\infty$ and
+$S_K\rightharpoonup S$ as measures. By \eq{7.7}, $S$ is a closed
+positive $(1,1)$-current. We have $0\le g_0\le1$ and
+$\int_X g_0\dV\ge\Vol_\om(X)/2$. Test the linear lower bound against
+smooth positive complementary forms and pass to the limit. Taking
+absolutely continuous parts of the resulting measure inequality gives
+$M=S_{\ac}\ge L_0^{-n}g_0\om$ almost everywhere. Here $M$ is the form
+whose entries are the densities of the absolutely continuous parts of the
+measure coefficients of $S$. Jensen's inequality yields
+\begin{equation}
+                  \int_X M^n\ge n!L_0^{-n^2}2^{-n}\Vol_\om(X)>0 .
+                  \eqn{7.8}
+\end{equation}
+We initially interpret \eq{7.8} as an extended integral. Its finiteness
+will follow from \eq{7.9}. The power is taken only after extracting the
+absolutely continuous part. This avoids passing a nonlinear power through
+weak convergence and allows for additional mass from concentration.
+\end{proof}
+
+
+\subsection{From the absolutely continuous part to the non-pluripolar product}
+\label{sec:nonpluripolar}
+\begin{proposition}[Absolutely continuous mass and the non-pluripolar product]
+\label{prop:nonpluripolar-comparison}
+On a compact complex manifold with the bounded mass property,
+every closed positive \((1,1)\)-current \(S\) has a global
+non-pluripolar top product of finite mass, and
+\begin{equation}
+                    \bk{S^n}\ge (S_{\ac})^n .
+                    \eqn{7.9}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The global product and its finiteness follow from
+\cite[Theorem~2.2]{BGL}. In the present application the bounded
+mass property is provided by \eq{7.4}. The comparison is also
+recorded in \cite[Lemma~13.31.1]{Pome} when the non-pluripolar
+product is locally finite. We give the local proof so that its
+use on a general complex manifold is explicit.
+
+On a coordinate ball write $S=\ddc u$ with $u$ plurisubharmonic.
+On a smaller ball take smooth regularizations $u_\epsilon\downarrow u$
+using nonnegative radial probability kernels. For each fixed integer
+$j>0$ let
+\[
+        u_j=\max(u,-j),\qquad w_{j,\epsilon}=\max(u_\epsilon,-j).
+\]
+The functions $w_{j,\epsilon}$ are locally uniformly bounded and decrease
+to $u_j$. On the open set $\{u_\epsilon>-j\}$, Bedford--Taylor locality
+gives $(\ddc w_{j,\epsilon})^n=(\ddc u_\epsilon)^n$. This open set
+contains the Borel set $\{u>-j\}$. Apply the Lebesgue differentiation
+theorem for measures to each coefficient, treating its absolutely
+continuous and singular parts separately
+\cite[Theorems 7.10, 7.13]{Rudin}. Since the kernel is supported in a
+ball of radius $\epsilon$ and bounded by $C\epsilon^{-2n}$, the matrices
+$\ddc u_\epsilon$ converge almost everywhere to $M$. For any smooth
+nonnegative compactly supported test function $\chi$, Bedford--Taylor
+continuity along decreasing sequences \cite{BT} and Fatou's lemma give
+\[
+ \int\chi\,(\ddc u_j)^n
+ =\lim_{\epsilon\downarrow0}\int\chi\,(\ddc w_{j,\epsilon})^n
+ \ge\int_{\{u>-j\}}\chi\,M^n .
+\]
+
+Restrict this measure inequality to $\{u>-j\}$. This set is plurifinely
+open and need not be open in the ordinary topology. By locality and
+compatibility with the bounded-potential product in
+\cite[Theorem 2.2]{BGL},
+\[
+ \mathbf1_{\{u>-j\}}\bk{S^n}
+   =\mathbf1_{\{u>-j\}}(\ddc u_j)^n.
+\]
+More explicitly, start with the global representation
+$S=\alpha+\ddc\varphi$. On the smaller ball write $\alpha=\ddc h$
+with $h$ smooth and take $u=\varphi+h$. For $k>j+\sup|h|$ we have
+$\{u>-j\}\subset\{\varphi>-k\}$. Thus we may first truncate the global
+potential to $\max(\varphi,-k)$ and then apply locality for bounded
+potentials. Letting $j\to\infty$ gives \eq{7.9}, since $u$ is finite
+almost everywhere and the non-pluripolar product gives no mass to
+pluripolar sets. This order of operations avoids using a possibly
+discontinuous indicator as a test function for weak convergence.
+\end{proof}
+
+
+Products of locally bounded potentials and continuity along
+decreasing sequences are due to Bedford and Taylor \cite{BT}. See also
+Demailly \cite[III, Theorem 3.7]{Dem}. The non-pluripolar part for a
+single potential goes back to Bedford--Taylor \cite[p.~236]{BT87}.
+For the product of several potentials see Boucksom, Eyssidieux, Guedj
+and Zeriahi \cite[\S1]{BEGZ}. The Hermitian theory of Boucksom, Guedj and Lu \cite{BGL} gives
+global finiteness before we know whether $X$ is K\"ahler.
+
+
+\Needspace{25\baselineskip}
+\subsection{The two geometric criteria}\label{sec:geometric-criteria}
+\begin{proof}[Proof of Theorem~\ref{thm:conditional-global}]
+
+
+Combining \eq{7.8} and \eq{7.9} gives
+\[
+      \int_X\bk{S^n}\ge n!L_0^{-n^2}2^{-n}\Vol_\om(X)>0 .
+\]
+
+\smallskip\noindent\emph{Fujiki class.}
+By Boucksom, Guedj and Lu \cite[Corollary 3.23]{BGL}, a compact
+complex manifold belongs to Fujiki's class $\mathcal C$ if and only if it
+has the bounded mass property and admits a closed positive $(1,1)$-current
+whose top non-pluripolar product has positive mass. The two hypotheses
+follow from \eq{7.4} and \eq{7.7}--\eq{7.9}, respectively. Thus
+$X\in\mathcal C$, meaning that $X$ is bimeromorphic to a compact
+K\"ahler manifold.
+
+\smallskip\noindent\emph{Existence of a K\"ahler metric.}
+By Chiose \cite[Theorem 0.2]{Chi}, a compact complex manifold in
+$\mathcal C$ that admits a smooth strictly positive $\partial\bp$-closed
+$(1,1)$-form is K\"ahler. We apply this theorem to the originally given
+$\om$. The argument requires neither smoothness of $S$ nor membership
+of the weak limit in the original affine class. Thus, under the
+hypotheses at the beginning of Section~\ref{sec:geometry}, there exists $\om_{\rm K}>0$
+with $\dd\om_{\rm K}=0$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The cases \(n=1,2\) were settled in Section~\ref{sec:main-results}.
+For \(n\ge3\), Lemmas~\ref{lem:vi-existence} and \ref{lem:dual-masses}
+provide the capped fields, their variational inequality, and the
+uniform mass bounds for each of the two laws.
+Theorems~\ref{thm:quantitative-deficit} and \ref{thm:local-regularity}
+give the fixed-cap weak derivatives and localized closedness.
+Proposition~\ref{prop:weighted-variation} supplies the weighted
+first variation and the integrability required by
+Proposition~\ref{prop:primitive-estimate}.
+Choose the distortion, atlas, and slope parameter in the order of
+Theorem~\ref{thm:trace-estimate}. Its uniform trace bound and
+Proposition~\ref{prop:primitive-estimate} verify the remaining
+hypotheses of Theorem~\ref{thm:conditional-global}, first for each
+fixed density in Law I and then for Law II. That theorem gives a
+K\"ahler metric on \(X\).
+\end{proof}
+
+\begin{remark}[Scope of the geometric argument]
+Theorem~\ref{thm:conditional-global} depends only on the estimates
+listed in its statement. The proof of Theorem~\ref{thm:main}
+additionally uses every analytic result cited in the preceding
+paragraph, with the quantifiers and orders of limits stated there.
+This proposed proof uses no numerical input, no attainment
+assumption for an uncapped extremum, and no conformal relation
+between the two original metrics. It also does not use closedness
+of an untruncated weak limit or a restriction on torsion rank.
+\end{remark}
+
+\clearpage
+\appendix
+\section{Crosswalk for the local regularization estimates}
+\label{app:crosswalk}
+The left column gives the labels in the original R28 review
+manuscript. The right column uses the automatic equation numbering
+of this version. The original label keys are retained in the source,
+so cross-references remain stable under further revision.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Original label & Equation here & Result containing the argument\\
+\midrule
+P1 & \eq{P1} & Lemma~\ref{lem:radial-kernels}\\
+P2 & \eq{P2} & Proposition~\ref{prop:closed-l1}\\
+P3--P4 & \eq{P3}, \eq{P4} & Lemma~\ref{lem:exact-pairing}\\
+P5--P6 & \eq{P5}, \eq{P6} & Lemma~\ref{lem:commutator}\\
+P7--P8 & \eq{P7}, \eq{P8} & Lemma~\ref{lem:density-errors}\\
+P9 & \eq{P9} & Theorem~\ref{thm:quantitative-deficit}\\
+3.8--3.10 & \eq{3.8}--\eq{3.10} & Theorem~\ref{thm:local-regularity}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Attribution and scope of the argument}
+The middle column identifies the result or method used at each step.
+The last column specifies the argument supplied in this manuscript.
+An entry in that column makes no claim of priority.
+The reference labels are those of the bibliography below.
+
+
+\medskip
+\begingroup
+\fontsize{9.4}{11.9}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.07}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.335\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Location} & \textbf{Literature or method} & \textbf{Argument in this manuscript}\\
+\midrule
+Main assertion & Problem~3 and its reformulation \cite{FV15,FV16} & The two given metrics may differ. The asserted conclusion concerns a third metric.\\[5.3pt]
+Section~\ref{sec:main-results} & Coincident and conformal metrics \cite{AI,IP} & The low-dimensional cases are immediate. No conformal relation enters the argument for $n\ge3$.\\[5.3pt]
+Sections~\ref{sec:notation}--\ref{sec:affine-root} & Balanced metrics and the cohomological pairing \cite{Gau,Mic,Sch} & Define the affine constraint by testing against smooth closed forms. The balanced power gives the first moment bound.\\[5.3pt]
+\eq{1.1}--\eq{1.3} & Smooth volume variation \cite{DP1} & Define the two laws, the shifted trace and the cap. Check the two logarithmic slopes.\\[5.3pt]
+\eq{2.1}--\eq{2.2} & Monotonicity and segment tests \cite{Minty,Browder} & Prove invertibility almost everywhere and integrability at the boundary of the positive cone.\\[5.3pt]
+\eq{2.3}--\eq{2.6} & Separation, representation and geometric precedents \cite{Brezis,Rudin,Sull,Mic} & Quantify the support deficit. Construct the two multipliers and keep the factor $K$ in the upper mass estimate.\\[5.3pt]
+\eq{3.1}--\eq{3.3} & Monotonicity as a starting point \cite{Minty} & Estimate a noncommuting matrix increment uniformly as the normalized matrix approaches rank one.\\[5.3pt]
+\eq{P1}--\eq{P5} & Flat K\"ahler identities and smoothing of currents \cite{AK,Dem,dR} & Preserve bidegree and local support. Dominate the correction and the commutator by the same kernel.\\[5.3pt]
+\eq{P6}--\eq{P9} & Convolution and duality & Estimate the density and each multiplier separately to retain the second-order error bound.\\[5.3pt]
+\eq{3.7}--\eq{3.10} & Bregman divergence and difference quotients \cite{Breg,BBM,Brezis} & Extract weak derivatives with the weights frozen at the indicated endpoint. Identify closedness at strictly feasible points.\\[5.3pt]
+\eq{4.1}--\eq{4.8} & Basic Sobolev operations \cite{Brezis} & Couple the two kernels, differentiate the integrated deficit and estimate the upper multiplier contribution.\\[5.3pt]
+\eq{4.9}--\eq{4.15} & Strong convergence and Fatou's lemma \cite{Brezis} & Combine the negative square with the deficit. Pass to a common sequence of times and check the direction of the inequality.\\[5.3pt]
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\medskip
+\noindent\emph{Two quantifiers.}
+The nonnegative slack $s_K$ in \eq{P9} is retained at fixed $K$.
+In \eq{4.14} the lower bound holds along the chosen common subsequence.
+No pointwise limit along all positive times is assumed.
+\medskip
+The geometric implication uses only the bounds listed at the start of
+Section~\ref{sec:geometry}. The smooth identities used in Section~\ref{sec:primitive} are justified for the
+capped fields by the spectral and scalar cutoff argument.
+
+\medskip
+\begingroup
+\fontsize{9.4}{11.9}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.07}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.335\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Location} & \textbf{Literature or method} & \textbf{Argument in this manuscript}\\
+\midrule
+\eq{5.1}--\eq{5.2} & Primitive star formula and smooth orthogonality \cite{Weil,Voi,DP2} & Localize the positive root before using the primitive identity. Establish a weighted estimate for the weak field.\\[5.3pt]
+\eq{5.3} to \eq{5.1} & Products and chain rules \cite{Brezis} & At fixed $K$, remove the spectral cutoff before the scalar cutoff. Keep the transition term.\\[5.3pt]
+\eq{6.1}--\eq{6.3} & Matrix identities & Normalize the covectors in the reference frame and identify the positive squares.\\[5.3pt]
+\eq{6.4}--\eq{6.7} & Young, Jensen and Cauchy--Schwarz inequalities & Control the cross terms between charts and the derivatives of the partition. Check independence of the parameter chosen last.\\[5.3pt]
+\eq{7.0}--\eq{7.3} & Poincar\'e--Wirtinger inequality and compactness \cite{Brezis} & Use Law~I to obtain concentration and test a mixture of densities to remove dependence on the prescribed density.\\[5.3pt]
+\eq{7.4}--\eq{7.5} & Bounded mass and a counterexample in general \cite{GL,BGL,XZ} & Apply the volume bound to test potentials, then expand a mixed determinant to bound $\sigma_2$.\\[5.3pt]
+\eq{7.6}--\eq{7.7} & Weak compactness of currents & Construct the truncations for Law~II and show that their exterior derivatives tend to zero in $L^1$.\\[5.3pt]
+\eq{7.8} & Weak-star compactness and Lebesgue decomposition & Pass a linear lower bound to the limit on sets of controlled volume. Take powers only after extracting the density.\\[5.3pt]
+\eq{7.9} & Local products and differentiation of measures \cite{BT,BT87,BEGZ,Dem,Rudin} & Test against continuous functions before restricting the limiting measures to a superlevel set. The same inequality is recorded in \cite{Pome}.\\[5.3pt]
+Sections~\ref{sec:nonpluripolar}--\ref{sec:geometric-criteria} & Theorem~2.2 and Corollary~3.23 \cite{BGL} & Verify bounded mass and positivity of the non-pluripolar mass separately. Deduce membership in Fujiki's class.\\[5.3pt]
+Section~\ref{sec:geometric-criteria} & Theorem~0.2 \cite{Chi} & Use the original smooth pluriclosed metric to deduce K\"ahlerness.\\[5.3pt]
+Special cases & Nilmanifolds and parallel torsion \cite{FV16,ANil,CZ} & These results provide context. Their symmetry and torsion hypotheses are absent from the main assertion.\\[5.3pt]
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\medskip
+\noindent\emph{Order of choices.}
+Choose the chart distortion first, fix the atlas and the partition of
+unity, choose $\ba$, and only then let $K$ increase. The coefficient
+to be absorbed in \eq{6.7} must permit this order. The volume bound
+in Section~\ref{sec:geometry} must also be independent of $r$.
+
+\clearpage
+\section{Notation and relation to the earlier manuscript}
+
+\begingroup\small
+The table gives the correspondence with the R27 manuscript on local
+regularization. The reference metric throughout this article is the
+pluriclosed metric. In particular, traces, determinants and the reference
+volume are taken with respect to $\om$ unless a chart or another metric
+is explicitly specified.
+
+\medskip
+\begingroup
+\small
+\fontsize{9.5}{11.8}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.185\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{R27} & \textbf{Here} & \textbf{Meaning}\\
+\midrule
+$s,\ g,\ \nu$ & $\om,\ \ob,\ \dd V$ & Pluriclosed form, balanced form and reference volume. Here $g$ is the local matrix of $\om$.\\[3pt]
+$B_0,\ B_C$ & $\Theta_0,\ \Theta_A$ & The closed balanced power and the complementary form represented by $A$. Both have bidegree $(m,m)$.\\[3pt]
+$C,\ B$ & $A,\ \calB$ & The matrix $NH^{-1}$ and the closed current with multiplier corrections. $C$ denotes an estimate constant.\\[3pt]
+$P,\ R$ & $\Lo,\ \Up$ & Lower and upper multipliers. $R$ in Section~\ref{sec:trace} is a scalar.\\[3pt]
+$p(H),\ \xi,\ b$ & $\kappa(H),\ \tau,\ \HH$ & Cap function, geometric mean of shifted traces and positive root.\\[3pt]
+$C,N$ in a chart & $\ha,\ \hn$ & Local densities relative to $\dd x$. The factor $\det g$ is included.\\[3pt]
+$\lambda_\ell,\ A_\ell$ & $\mu_\ell,\ c_\ell$ & Exponents of inverse determinants and local coefficients. In Section~\ref{sec:trace} we use $\lambda_i=h_i/Q$.\\[3pt]
+$\omega(q)$ & $\varrho(q)$ & The weight $-f'(q)$. The symbol $\om$ is reserved for the reference form.\\[3pt]
+$A,d$ in \S6 & $a_*,\ d_*$ & Slope coefficient and positive weight. The roman $\dd$ denotes exterior differentiation.\\[3pt]
+$J_K$ & $S_K$ & Truncation for Law~II. We use $J=\log K$ and write $J_X$ for the complex structure.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+
+\paragraph{Currents and densities.}
+By \eq{2.5}, $\calB=\Cpl+\Lo-\Up$. The upper multiplier can have
+an absolutely continuous part. Consequently $\Theta_A$ cannot simply
+be identified with $\calB_{\ac}$. The positive root is taken only
+for $\Theta_A$. The notation $S_{\ac}$ refers to the absolutely
+continuous part of the limiting current, while $\bk{S^n}$ denotes a
+non-pluripolar product. Their relation is the content of \eq{7.9}.
+
+
+\paragraph{Differentiation.}
+In Section~\ref{sec:trace}, $D_j$ differentiates the matrix in the reference frame
+with the coordinate change frozen. The covector $\widetilde D_j$ is
+obtained by differentiating in the actual chart and then changing
+frame. The symbol $\partial H$ denotes the $(2,1)$ part of the
+exterior derivative, whereas $\partial_kH$ is a componentwise derivative.
+
+
+\paragraph{Scope of the comparison.}
+The original keys P1--P9 and 3.7--3.10 are retained as source
+labels; Appendix~\ref{app:crosswalk} gives their automatically
+numbered counterparts. This also permits comparison with R27. The proof uses
+the local regularization argument. It does not require a global heat
+flow or closedness of the untruncated weak limit.
+
+
+\paragraph{Special cases in the literature.}
+For nilmanifolds with invariant complex structure see Fino and Vezzoni
+\cite[Theorem~1.1]{FV16}. Arroyo and Nicolini
+\cite[Introduction and Theorem~1.2]{ANil} discuss and repair a gap in
+the nilpotency-step result on which that argument relies.
+Chen and Zheng \cite[Theorem~1.2]{CZ} assume the existence
+of a Hermitian connection with parallel torsion.
+
+
+\paragraph{Reference conventions.}
+Problem~3 in \cite{FV15} occurs on page~11 of the preprint.
+For \cite{DP1,DP2,CZ,ANil}, page and equation locators refer to
+the linked preprints where relevant. For \cite{BGL} the numbering
+is that of the journal article. The source at \cite{Pome} is a living
+reference identified by its stable tag. Its date records consultation.
+The attribution notes identify inputs and do not establish priority.
+
+
+\endgroup
+\clearpage
+
+
+\bibliographystyle{amsplain}
+\bibliography{FV_R28_Rewritten_References}
+\end{document}

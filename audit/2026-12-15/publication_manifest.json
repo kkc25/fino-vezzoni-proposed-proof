@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-15",
+  "repository": "kkc25/fino-vezzoni-proposed-proof",
+  "target_branch": "main",
+  "base_commit": "bcb80a2311eea8783386cf2a88bb4b826c4be99e",
+  "source_archive": {
+    "path": "FV_R28_Audit_and_Rewrite_20261215.zip",
+    "bytes": 1546948,
+    "sha256": "0397102acbb975efa09316f140f08b6f42c43241eb1e905d7dae50d15e9e432d"
+  },
+  "mathematical_content_changed_since_audit": false,
+  "publication_changes": [
+    "Add exact audited deliverables and component notes",
+    "Update repository README and reading links",
+    "Retain the December 13 manuscript and its compilation record",
+    "Add repository-path checksums and source-package mapping"
+  ],
+  "payloads": [
+    {
+      "source_bundle_path": "output/FV_R28_Research_Checkpoint_CN.md",
+      "repository_path": "FV_R28_Research_Checkpoint_CN.md",
+      "bytes": 31291,
+      "sha256": "fe3f0a3a452e749119b1d2bb342805c3c2ad2d8cf74a4d9d2d50ca09d9b1ad22",
+      "git_blob": "8c3bcba277f1b2fcb50922bfe9b73046315fc6cb"
+    },
+    {
+      "source_bundle_path": "output/FV_R28_Research_Checkpoint_CN.pdf",
+      "repository_path": "FV_R28_Research_Checkpoint_CN.pdf",
+      "bytes": 283195,
+      "sha256": "daad02e9104da500f1915bd668ebd2638362c6dc06ef6be8ce703f4b9d0841b0",
+      "git_blob": "141d6f56104eadfaacbb176196c27c70864730cd",
+      "pages": 12
+    },
+    {
+      "source_bundle_path": "output/FV_R28_Research_Checkpoint_CN.tex",
+      "repository_path": "FV_R28_Research_Checkpoint_CN.tex",
+      "bytes": 37660,
+      "sha256": "2430bd063653acee46249862a57b5c3e3906bfc968ce1a5d3e26ea514b52e0f4",
+      "git_blob": "50950e86cfa201c21ef501b65e67764d605a0fac"
+    },
+    {
+      "source_bundle_path": "output/FV_R28_Rewritten_EN.pdf",
+      "repository_path": "FV_R28_Rewritten_EN.pdf",
+      "bytes": 607184,
+      "sha256": "c12729091be9014af364c4f6888f09055aafd5febbea95a62a34b384879a4675",
+      "git_blob": "f12c30f8390540f794f63a691cdb6171051915d2",
+      "pages": 33
+    },
+    {
+      "source_bundle_path": "output/FV_R28_Rewritten_EN.tex",
+      "repository_path": "FV_R28_Rewritten_EN.tex",
+      "bytes": 120445,
+      "sha256": "869585bf474942743d4a2590c01894800d08d3c9fa43fee3c2cd89cc5ac6d1a7",
+      "git_blob": "782cac9d42088d715b2f251c3da2a472819a32ad"
+    },
+    {
+      "source_bundle_path": "output/FV_R28_Rewritten_References.bib",
+      "repository_path": "FV_R28_Rewritten_References.bib",
+      "bytes": 16023,
+      "sha256": "d8cb7b7132dca3c1253db72d333c5afbee9a248f1ade2fdaf655724de7763c14",
+      "git_blob": "27181dde06705059a19026b6225ce6116f092e38"
+    },
+    {
+      "source_bundle_path": "output/FV_R28_Section3_Supplement_EN.pdf",
+      "repository_path": "FV_R28_Section3_Supplement_EN.pdf",
+      "bytes": 475758,
+      "sha256": "c99c4ed386a4440cc544872a461bb9b2be8ba562b68b7d9f6fb72000492d341f",
+      "git_blob": "16bfd32dd9d648b74fe230ae5ede4cb0afcde074",
+      "pages": 15
+    },
+    {
+      "source_bundle_path": "output/FV_R28_Section3_Supplement_EN.tex",
+      "repository_path": "FV_R28_Section3_Supplement_EN.tex",
+      "bytes": 46282,
+      "sha256": "0f7a30ac0d06dbe96189f499599021bd849c258dafd8b34e374f4cd772156698",
+      "git_blob": "f2c7abefd12294fed1d6b57cfc4512b5b5368e48"
+    },
+    {
+      "source_bundle_path": "notes/downstream.md",
+      "repository_path": "audit/2026-12-15/notes/downstream.md",
+      "bytes": 18388,
+      "sha256": "84abc85c63de6d5812ea20a847ae7656b9eaa3e7ada9bdc3b72f0c3c1c3cecd4",
+      "git_blob": "d75388d4b62ffa93cbd894359e90f6fe176616d9"
+    },
+    {
+      "source_bundle_path": "notes/global_closure.md",
+      "repository_path": "audit/2026-12-15/notes/global_closure.md",
+      "bytes": 29463,
+      "sha256": "176acbdcf06ed58c86fbf2636f2b4200037cacedb9a4e7165f97741c81043935",
+      "git_blob": "2e5e034cd7b401a4d1556f619a4f41e21a488c85"
+    },
+    {
+      "source_bundle_path": "notes/kernels_pairings.md",
+      "repository_path": "audit/2026-12-15/notes/kernels_pairings.md",
+      "bytes": 22903,
+      "sha256": "75e1d8fd6f123e7f74792a9e7f9abba93d976156a107353ef9e779b6a62a17a2",
+      "git_blob": "d05a121811619ded1b52ce577cb71c30c1fa6119"
+    },
+    {
+      "source_bundle_path": "notes/matrix_multipliers.md",
+      "repository_path": "audit/2026-12-15/notes/matrix_multipliers.md",
+      "bytes": 18989,
+      "sha256": "adecceea33d6cd7ea7aa2d9bc143addd10e95ac8daa88a81939e2024fff57650",
+      "git_blob": "7bb5c286ef81a8cf106bd1d0274f960b57947b64"
+    },
+    {
+      "source_bundle_path": "notes/section4.md",
+      "repository_path": "audit/2026-12-15/notes/section4.md",
+      "bytes": 24510,
+      "sha256": "8da1565191f5747ae1fe3bcf2450c8aa461754eaa47f061ec51b579a2d2f99be",
+      "git_blob": "c461c6cb47df106fd304084e15b4711ba99d0639"
+    },
+    {
+      "source_bundle_path": "notes/section5.md",
+      "repository_path": "audit/2026-12-15/notes/section5.md",
+      "bytes": 16932,
+      "sha256": "54a199b600782c69fa4849e3e1a9df75f25bef0b2cfb96ae0ad57e53218eb3a9",
+      "git_blob": "a48c2bb2f012c31889a28ecf0ecff30092aa66fc"
+    },
+    {
+      "source_bundle_path": "notes/section6.md",
+      "repository_path": "audit/2026-12-15/notes/section6.md",
+      "bytes": 23376,
+      "sha256": "15f8936138ed12228607a049c75046a927fca28e99c4c5187fffabd40393f041",
+      "git_blob": "4ccc168809c68e1bbbd5d698244b95ba123cbb68"
+    }
+  ]
+}

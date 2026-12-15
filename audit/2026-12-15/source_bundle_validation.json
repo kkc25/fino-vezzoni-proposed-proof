@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-15",
+  "timezone": "Asia/Shanghai",
+  "reviewed_source": {
+    "url": "https://github.com/kkc25/fino-vezzoni-proposed-proof/blob/main/FV_R28_Proof_EN.tex",
+    "manuscript_date": "2026-12-13",
+    "git_blob": "d94e7020195de8a56be2492e0939a68f560855bc",
+    "sha256": "3a34f79623aafaaef9bed866e62cf84c59ad83f398a3b5f17d13692595b13492",
+    "bytes": 102755
+  },
+  "repository_modified": false,
+  "mathematical_status": "Proposed full proof; this mathematical audit identified no remaining gap. This is not a record of external peer review or formal proof-assistant verification.",
+  "preserved_original_equation_keys": 60,
+  "original_equation_keys_missing": [],
+  "documents": {
+    "FV_R28_Rewritten_EN": {
+      "pages": 33,
+      "pdf_compiled": true,
+      "undefined_references_or_citations": [],
+      "missing_glyphs": [],
+      "overfull_boxes": [],
+      "underfull_boxes": [
+        "Underfull \\hbox (badness 1107) in paragraph at lines 175--178"
+      ]
+    },
+    "FV_R28_Section3_Supplement_EN": {
+      "pages": 15,
+      "pdf_compiled": true,
+      "undefined_references_or_citations": [],
+      "missing_glyphs": [],
+      "overfull_boxes": [],
+      "underfull_boxes": []
+    },
+    "FV_R28_Research_Checkpoint_CN": {
+      "pages": 12,
+      "pdf_compiled": true,
+      "undefined_references_or_citations": [],
+      "missing_glyphs": [],
+      "overfull_boxes": [],
+      "underfull_boxes": []
+    }
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7627,
+      "sha256": "166ce0db2647316c0fcb4e6a9da2bda98fbc4ab5ad87d296e3b186542aaef283"
+    },
+    {
+      "path": "build_tex.py",
+      "bytes": 1905,
+      "sha256": "02eeedf573dca55c135f61b1628bfeae94377d77838673689fa777e537e02596"
+    },
+    {
+      "path": "input/FV_R28_Proof_EN.tex",
+      "bytes": 102755,
+      "sha256": "3a34f79623aafaaef9bed866e62cf84c59ad83f398a3b5f17d13692595b13492"
+    },
+    {
+      "path": "input/FV_R28_References.bib",
+      "bytes": 15325,
+      "sha256": "70cf6dd9bd51b0e5afd40ed8478b10d07b0b3b6780b7f6c3bdf7865e0229db29"
+    },
+    {
+      "path": "output/FV_R28_Rewritten_EN.tex",
+      "bytes": 120445,
+      "sha256": "869585bf474942743d4a2590c01894800d08d3c9fa43fee3c2cd89cc5ac6d1a7"
+    },
+    {
+      "path": "output/FV_R28_Rewritten_EN.pdf",
+      "bytes": 607184,
+      "sha256": "c12729091be9014af364c4f6888f09055aafd5febbea95a62a34b384879a4675"
+    },
+    {
+      "path": "output/FV_R28_Section3_Supplement_EN.tex",
+      "bytes": 46282,
+      "sha256": "0f7a30ac0d06dbe96189f499599021bd849c258dafd8b34e374f4cd772156698"
+    },
+    {
+      "path": "output/FV_R28_Section3_Supplement_EN.pdf",
+      "bytes": 475758,
+      "sha256": "c99c4ed386a4440cc544872a461bb9b2be8ba562b68b7d9f6fb72000492d341f"
+    },
+    {
+      "path": "output/FV_R28_Rewritten_References.bib",
+      "bytes": 16023,
+      "sha256": "d8cb7b7132dca3c1253db72d333c5afbee9a248f1ade2fdaf655724de7763c14"
+    },
+    {
+      "path": "output/FV_R28_Research_Checkpoint_CN.md",
+      "bytes": 31291,
+      "sha256": "fe3f0a3a452e749119b1d2bb342805c3c2ad2d8cf74a4d9d2d50ca09d9b1ad22"
+    },
+    {
+      "path": "output/FV_R28_Research_Checkpoint_CN.tex",
+      "bytes": 37660,
+      "sha256": "2430bd063653acee46249862a57b5c3e3906bfc968ce1a5d3e26ea514b52e0f4"
+    },
+    {
+      "path": "output/FV_R28_Research_Checkpoint_CN.pdf",
+      "bytes": 283195,
+      "sha256": "daad02e9104da500f1915bd668ebd2638362c6dc06ef6be8ce703f4b9d0841b0"
+    },
+    {
+      "path": "notes/downstream.md",
+      "bytes": 18388,
+      "sha256": "84abc85c63de6d5812ea20a847ae7656b9eaa3e7ada9bdc3b72f0c3c1c3cecd4"
+    },
+    {
+      "path": "notes/global_closure.md",
+      "bytes": 29463,
+      "sha256": "176acbdcf06ed58c86fbf2636f2b4200037cacedb9a4e7165f97741c81043935"
+    },
+    {
+      "path": "notes/kernels_pairings.md",
+      "bytes": 22903,
+      "sha256": "75e1d8fd6f123e7f74792a9e7f9abba93d976156a107353ef9e779b6a62a17a2"
+    },
+    {
+      "path": "notes/matrix_multipliers.md",
+      "bytes": 18989,
+      "sha256": "adecceea33d6cd7ea7aa2d9bc143addd10e95ac8daa88a81939e2024fff57650"
+    },
+    {
+      "path": "notes/section4.md",
+      "bytes": 24510,
+      "sha256": "8da1565191f5747ae1fe3bcf2450c8aa461754eaa47f061ec51b579a2d2f99be"
+    },
+    {
+      "path": "notes/section5.md",
+      "bytes": 16932,
+      "sha256": "54a199b600782c69fa4849e3e1a9df75f25bef0b2cfb96ae0ad57e53218eb3a9"
+    },
+    {
+      "path": "notes/section6.md",
+      "bytes": 23376,
+      "sha256": "15f8936138ed12228607a049c75046a927fca28e99c4c5187fffabd40393f041"
+    }
+  ],
+  "bibliography_note": "amsplain numeric labels. BibTeX reports missing pages for BGL, whose checked publisher metadata supplies an online-first publication and DOI; no unverified pagination has been invented."
+}
